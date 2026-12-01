@@ -32,8 +32,9 @@ Create a **classic** personal access token (starts with `ghp_`):
 
 ## 2. Set it in Trinity
 
-Open **Settings → Environment**, add a variable named exactly **`GITHUB_TOKEN`**,
-paste the token value, and save. It's stored against your account (per-tenant,
+Open **Settings → Environment**. Under **Quick presets**, click **GitHub Token**
+(or type the key **`GITHUB_TOKEN`** yourself), paste the token as the value, and
+click **Add variable**. It's stored against your account (per-tenant,
 never committed to a repo) and injected only when Trinity runs work on your
 behalf. → [Settings](settings.md#environment)
 
@@ -73,4 +74,4 @@ Generate a new one and replace the value in Settings → Environment.
 **Can read public repos but not your private ones.** The `repo` scope isn't
 selected — recreate the token with `repo` checked.
 
-Next: **[API access →](api-access.md)**
+Next: [API access & CLI](api-access.md)

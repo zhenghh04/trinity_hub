@@ -1,57 +1,94 @@
 # Files & projects
 
-Trinity gives you a workspace for the scripts, inputs, and outputs that flow through
-your sessions — browsable in the UI and reachable by the agent during a chat.
+A **project** is a folder that holds your chats and files. Projects keep related
+work together and can carry standing **instructions** that Trinity reads at the
+start of every chat in that project.
 
 ## Projects
 
-A **project** is a named workspace that groups related chats and files. Use the
-**Projects** view to create projects (and folders within them) so a campaign's
-sessions and data stay together — e.g. a `qe-screening` project for a DFT study, or
-`gpt2-aurora` for a training run.
+Open **Projects** (**⌘2**) to see all of them. Chats that don't belong to a
+project are listed under **Unfiled**.
 
-- Each chat belongs to a project workspace.
-- Files you upload or that jobs produce live under the project.
-- Your projects are **private to you** (tenant isolation); admins manage shared
-  spaces.
+![Projects view with a project list and the project home page](../assets/screenshots/v2/projects.png)
 
-![The Projects view — empty until your first chat creates one](../assets/screenshots/projects.png)
+Each project's home page shows:
 
-## The file browser
+- **Sessions, Tokens, Cost:** totals for the project
+- **Recent sessions**
+- **Active jobs** submitted from the project
+- **Files:** a browser for the project folder
+- **Instructions:** standing context for the project
 
-The **Files** view (and the file panel beside the chat) lets you:
+### Create a project
 
-- **Browse** the directory tree of your workspace.
-- **Open & read** files — logs, outputs, configs, source.
-- **Edit** text files in place.
-- **Upload** files from your computer.
-- **Download** results back to your machine.
-- **Create, move, rename, and delete** files and folders.
+1. In **Projects**, click **New project** (or the folder icon in the chat
+   sidebar).
+2. Choose a **Location**: **Top level**, or inside an existing project as a
+   subproject.
+3. Enter a **Name**, for example `battery-materials`.
+4. Optionally add **Instructions**, such as the codes you use, conventions to
+   follow, and where your data lives. They are saved as the project's
+   `.trinity.md` file and added to every chat in the project.
+5. Click **Create**.
 
-![The file panel open beside a chat](../assets/screenshots/files.png)
+![New project dialog](../assets/screenshots/v2/projects_new_dialog_crop.png){ width="520" }
 
-!!! tip "Edit while you chat"
-    Keep the file panel open next to the chat to inspect an input deck or a generated
-    `run.sh` without leaving the conversation. Artifacts from a response can be saved
-    straight into your workspace — see
-    [the Artifacts panel](chat.md#artifacts-panel).
+!!! example "Good project instructions"
+    ```text
+    Focus on Pt-based catalysts. Use Quantum ESPRESSO 7.3 on Polaris with
+    allocation CatalysisProj. Pseudopotentials: SSSP efficiency. Store outputs
+    under /eagle/CatalysisProj/runs/<date>/.
+    ```
 
-## Files and the agent
+### Organize sessions
 
-When you ask Trinity to *"run my `train.py`"* or *"fix the error in this log,"* it
-reads and writes files in your workspace as part of the task. Generated job scripts,
-inputs, and fetched outputs land there too, so everything for a run is in one place.
+- Start a chat in a project from the project's **New chat** button.
+- Move an existing session: right-click it in the sidebar, then **Move to →**
+  pick a project. You can also drag it onto a project folder.
+- Use the project's **⋯** menu to **Open**, start a **New chat**, **Copy path**,
+  **Rename**, add a **New subproject**, or **Delete** it.
 
-## Moving data between facilities
+## Files
 
-To get data **in or out** of an HPC system, ask Trinity to run a **Globus**
-transfer:
+There is no separate Files page. Files are in two places:
 
-> Transfer the `outputs/` folder from my last Polaris job to Perlmutter scratch.
+- **In a chat:** click **Show files & terminal** in the header (or press **⌘B**)
+  and open the **Files** tab. It shows the files of the session's project.
+- **On a project's home page:** the **Files** card.
 
-> Download the final checkpoint to my laptop.
+![Right panel Files tab next to a chat](../assets/screenshots/v2/right_panel_files.png)
 
-Trinity starts the transfer and reports its status (you can also watch it in
-**Jobs**).
+What you can do:
 
-Next: **[Settings →](settings.md)**
+- **New file**, **New folder**, **Upload file**, refresh, drag to move, delete.
+- **Download** a file, or a folder as a zip.
+- **Preview and edit**: code and text open in an editor with **Source**,
+  **Preview**, and **Split** views. Markdown, images, video, PDFs, and Office
+  documents preview in place. LaTeX files have **Compile this LaTeX file to PDF**.
+- **Attach to chat:** drag files onto the message box, paste them, or use the
+  paperclip. They are saved to the current project.
+
+### Files on the supercomputer
+
+The **Remote** tab browses HPC filesystems through Globus, for example
+`/eagle/<project>` at ALCF. You can navigate, create folders, upload, rename, and
+delete. To move large data, ask in chat:
+
+```text
+Copy /eagle/MyProject/runs/2026-11-30 to Perlmutter scratch and tell me when
+it's done.
+```
+
+### Artifacts
+
+The **Artifacts** tab collects plots, images, HTML, and PDFs this session
+produced, ready to preview and download.
+
+## Privacy
+
+Your projects and files are private to you. Other users see them only when you
+explicitly share: by inviting someone to [co-drive](../collaborate/co-drive.md)
+a session (they see that session) or by creating a
+[read-only link](../collaborate/share-links.md).
+
+Next: [Agents, skills & workflows](hubs.md)

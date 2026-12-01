@@ -5,8 +5,31 @@
 <link>https://docs.trinityscience.org/whats-new/</link>
 <description>Feature announcements for Trinity, the multi-tenant agentic HPC workspace.</description>
 <language>en</language>
-<lastBuildDate>Sun, 23 Aug 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
 <atom:link href="https://docs.trinityscience.org/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>2026-11-30 — A new, friendlier user guide</title>
+<link>https://docs.trinityscience.org/whats-new/#2026-11-30-a-new-friendlier-user-guide</link>
+<guid isPermaLink="true">https://docs.trinityscience.org/whats-new/#2026-11-30-a-new-friendlier-user-guide</guid>
+<pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+<description>&lt;p&gt;This site has a rewritten user guide, with fresh screenshots of the current
+interface:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Start here:&lt;/strong&gt; &lt;a href="using-trinity/what-is-trinity.md"&gt;What is Trinity?&lt;/a&gt;,
+  &lt;a href="using-trinity/capabilities.md"&gt;What can Trinity do?&lt;/a&gt;, a step-by-step
+  &lt;a href="using-trinity/getting-started.md"&gt;Getting started&lt;/a&gt;, an
+  &lt;a href="using-trinity/index.md"&gt;interface tour&lt;/a&gt;, and copy-and-paste
+  &lt;a href="using-trinity/examples.md"&gt;example prompts&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;New Collaborate section:&lt;/strong&gt; &lt;a href="collaborate/collaborators.md"&gt;Collaborators&lt;/a&gt;,
+  &lt;a href="collaborate/co-drive.md"&gt;Co-drive a session&lt;/a&gt;, &lt;a href="collaborate/rooms.md"&gt;Rooms&lt;/a&gt;,
+  &lt;a href="collaborate/share-links.md"&gt;read-only share links&lt;/a&gt;, and
+  &lt;a href="collaborate/reviews.md"&gt;Scientist review&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Accurate settings and job guides:&lt;/strong&gt; the 12 Settings panes, the
+  &lt;strong&gt;Dashboard → HPC jobs&lt;/strong&gt; panel, &lt;a href="using-trinity/credentials.md"&gt;Connecting facilities&lt;/a&gt;
+  (including which tokens you must renew by hand), and
+  &lt;a href="using-trinity/usage-and-costs.md"&gt;Usage &amp;amp; cost caps&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;</description>
+</item>
 <item>
 <title>2026-08-23 — Redesigned interface, attachments, artifact gallery &amp; more</title>
 <link>https://docs.trinityscience.org/whats-new/#2026-08-23-redesigned-interface-attachments-artifact-gallery-more</link>

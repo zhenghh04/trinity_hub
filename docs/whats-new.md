@@ -5,6 +5,25 @@ Subscribe via the [RSS feed](feed.xml) to get new entries in your reader.
 
 <div class="tx-timeline" markdown>
 
+## 2026-11-30 — A new, friendlier user guide
+
+This site has a rewritten user guide, with fresh screenshots of the current
+interface:
+
+- **Start here:** [What is Trinity?](using-trinity/what-is-trinity.md),
+  [What can Trinity do?](using-trinity/capabilities.md), a step-by-step
+  [Getting started](using-trinity/getting-started.md), an
+  [interface tour](using-trinity/index.md), and copy-and-paste
+  [example prompts](using-trinity/examples.md).
+- **New Collaborate section:** [Collaborators](collaborate/collaborators.md),
+  [Co-drive a session](collaborate/co-drive.md), [Rooms](collaborate/rooms.md),
+  [read-only share links](collaborate/share-links.md), and
+  [Scientist review](collaborate/reviews.md).
+- **Accurate settings and job guides:** the 12 Settings panes, the
+  **Dashboard → HPC jobs** panel, [Connecting facilities](using-trinity/credentials.md)
+  (including which tokens you must renew by hand), and
+  [Usage & cost caps](using-trinity/usage-and-costs.md).
+
 ## 2026-08-23 — Redesigned interface, attachments, artifact gallery & more
 
 A large batch of updates reaches the production server:

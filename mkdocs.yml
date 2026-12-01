@@ -81,7 +81,12 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.superfences
+  - def_list
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.highlight:
@@ -106,17 +111,34 @@ nav:
   - What's new: whats-new.md
   - Supported software: software/index.md
   - Using Trinity:
-      - Overview: using-trinity/index.md
-      - Getting started: using-trinity/getting-started.md
-      - The chat interface: using-trinity/chat.md
-      - Running HPC jobs: using-trinity/running-jobs.md
-      - Files & projects: using-trinity/files-and-projects.md
-      - Settings: using-trinity/settings.md
-      - Connecting GitHub: using-trinity/github-token.md
-      - Agents & rooms: using-trinity/agents-and-rooms.md
-      - API access: using-trinity/api-access.md
-      - Roles & access: using-trinity/roles-and-access.md
-      - FAQ: using-trinity/faq.md
+      - Start here:
+          - What is Trinity?: using-trinity/what-is-trinity.md
+          - What can Trinity do?: using-trinity/capabilities.md
+          - Getting started: using-trinity/getting-started.md
+          - Tour of the interface: using-trinity/index.md
+          - Example prompts: using-trinity/examples.md
+      - Everyday use:
+          - Chatting with Trinity: using-trinity/chat.md
+          - Running HPC jobs: using-trinity/running-jobs.md
+          - Files & projects: using-trinity/files-and-projects.md
+          - Agents, skills & workflows: using-trinity/hubs.md
+      - Account & settings:
+          - Settings: using-trinity/settings.md
+          - Connecting facilities: using-trinity/credentials.md
+          - Usage & cost caps: using-trinity/usage-and-costs.md
+          - Connecting GitHub: using-trinity/github-token.md
+          - API access & CLI: using-trinity/api-access.md
+          - Roles & access: using-trinity/roles-and-access.md
+      - Help:
+          - FAQ & troubleshooting: using-trinity/faq.md
+          - Glossary: using-trinity/glossary.md
+  - Collaborate:
+      - Overview: collaborate/index.md
+      - Collaborators: collaborate/collaborators.md
+      - Co-drive a session: collaborate/co-drive.md
+      - Rooms: collaborate/rooms.md
+      - Share a read-only link: collaborate/share-links.md
+      - Scientist review: collaborate/reviews.md
   - Science Campaigns:
       - Overview: campaigns/index.md
       - Trinity runs:

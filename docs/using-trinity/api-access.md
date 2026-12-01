@@ -1,6 +1,6 @@
-# API access — talk to Trinity over HTTP
+# API access & CLI
 
-Everything you do in the chat window is also available over a small HTTP API, so
+Most of what you do in the chat window is also available over a small HTTP API, so
 you can call Trinity from a script, a notebook, another agent, or CI. The endpoint
 speaks the [A2A](https://google.github.io/A2A/) `message/send` and `message/stream`
 shapes: you `POST` a text query and get either a single final answer (blocking) or
@@ -13,34 +13,37 @@ a live event stream (tokens + tool-call cards as they happen).
 
 ## 1. Get a token
 
-Every call carries a **bearer token**. Mint one from a logged-in Trinity session —
-it's scoped to calling an agent's `/query` endpoint and runs work **as you** ("talk
-to *my* Trinity"):
+The easiest way is in the web app:
 
-```bash
-# You need a Trinity user session cookie/JWT to mint an agent token.
-curl -sX POST "https://trinityscience.org/api/agents/trinity/token" \
-  -H "Authorization: Bearer $TRINITY_SESSION_JWT" \
-  -H "Content-Type: application/json" \
-  -d '{"ttl_hours": 168}'
-```
+1. Open **Settings → API Access**.
+2. Choose an expiry: **Expires in 1 day**, **7 days** (the default), or
+   **30 days (max)**.
+3. Click **Generate token** and **copy it now**. It is not stored and won't be
+   shown again.
+4. The pane also shows your **Base URL** and a ready-made **Try it (curl)**
+   snippet.
 
-Returns:
+![Settings, API Access pane](../assets/screenshots/v2/settings_api_access.png)
 
-```json
-{
-  "access_token": "eyJhbGciOi...",
-  "token_type": "Bearer",
-  "expires_in": 604800,
-  "scope": "agent:query agent:skills.read agent:knowledge.read",
-  "jti": "44055a4f53064582847acdac66ee338b"
-}
-```
+The token runs work **as you** ("talk to *my* Trinity"), with your credentials
+and cost caps.
 
-- `ttl_hours` defaults to 24, max 720 (30 days).
-- Save the `access_token` — that's the value you pass as `Authorization: Bearer …`.
-- The `jti` is the token's unique id; an operator can revoke this single token
-  without rotating the server secret. Keep the token secret; treat it like a password.
+??? note "Mint a token from the command line instead"
+    If you already have a Trinity session JWT, you can mint the same kind of token
+    with curl:
+
+    ```bash
+    curl -sX POST "https://trinityscience.org/api/agents/trinity/token" \
+      -H "Authorization: Bearer $TRINITY_SESSION_JWT" \
+      -H "Content-Type: application/json" \
+      -d '{"ttl_hours": 168}'
+    ```
+
+    `ttl_hours` defaults to 24, max 720 (30 days). The response includes
+    `access_token` (use it as the bearer token) and a `jti` that an operator can
+    use to revoke that single token.
+
+Treat the token like a password.
 
 Store it in an env var so you don't paste it into every command:
 
@@ -161,9 +164,19 @@ The body is an A2A Query. Only `parts` is required.
     This only affects same-host calls behind a proxy; remote HTTPS calls don't need it.
 
 - **`401 / not authenticated`** — the token is missing, expired, or from a different
-  server. Mint a fresh one (step 1). Agent tokens carry `agent:query`; a token without
+  server. Generate a fresh one (step 1). Agent tokens carry `agent:query`; a token without
   it is rejected.
 - **First call is slow (~10 s pause after `session_id`)** — Trinity's MCP tool servers
   are warming up on the first request; subsequent calls start faster.
 - **`404 Agent not found`** — check the agent id in the path (`trinity` is the
   general-purpose front-door agent).
+
+## Command-line client (preview)
+
+A `trinity` command-line client is under development. It is not yet published
+on PyPI and currently requires a checkout of the Trinity repository, so most
+users should use the web app or the HTTP API above.
+
+!!! note
+    **API Access** tokens are scoped to the query endpoint and do **not** work
+    for CLI sign-in.

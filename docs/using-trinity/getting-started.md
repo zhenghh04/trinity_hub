@@ -1,66 +1,117 @@
 # Getting started
 
-## 1. Open Trinity
+This guide takes you from no account to your first finished task in about ten
+minutes. You need a web browser, plus an account at any DOE facility you want to
+run jobs on.
 
-Go to **<https://trinityscience.org>** in your browser.
+## Step 1: Sign in
 
-## 2. Sign in with Globus
+Open **[trinityscience.org](https://trinityscience.org)**. The sign-in page has
+four buttons, one per identity provider. They show logos, not text:
 
-Click **Continue with Globus**. You authenticate with your existing DOE facility
-identity (the same Globus login you use for data transfer), so there is no separate
-Trinity password to manage. A username/password field is also available, for
-admin-provisioned accounts.
+![Trinity sign-in page with ALCF, NERSC, OLCF and Globus buttons](../assets/screenshots/v2/login_page.png){ width="420" }
 
-![Trinity login page](../assets/screenshots/login.png)
+| Button | Use it if… |
+|---|---|
+| **Argonne / ALCF** | You have an ALCF account. |
+| **NERSC** | You have a NERSC account. |
+| **Oak Ridge / OLCF** | You have an OLCF account. |
+| **globus** | Any other institutional identity that Globus supports. |
 
-On first sign-in, Trinity **auto-provisions** your account with the **editor**
-role — enough to chat, submit jobs, run tools, and browse your own files. (See
-[Roles & access](roles-and-access.md) for what each role can do.)
+All four sign you in through Globus. The **Username / Password** form underneath
+is only for local accounts that an administrator created for you.
 
-![Trinity Dashboard after login](../assets/screenshots/after-login.png)
+## Step 2: Request an account (first time only)
 
-!!! note "Sessions"
-    Your login is kept in a secure browser cookie that lasts ~24 hours. After it
-    expires, just sign in with Globus again.
+The first time you sign in, Trinity shows a short form titled **Almost there**:
 
-## 3. Authorize compute at OLCF / NERSC (only if you'll use them)
+1. Fill in your **Name**, **Email**, **Organization**, **Title**, and
+   **Purpose of using Trinity**.
+2. Optionally add your HPC usernames at ALCF, OLCF and NERSC.
+3. Read the **Data & Improvement Policy**. Tick **Do not use my data to improve
+   Trinity** if you want to opt out.
+4. Type your full name as an electronic signature, then click **Submit**.
 
-ALCF systems work as soon as you're signed in. For **OLCF (Frontier)** and
-**NERSC (Perlmutter)**, Trinity needs a separate compute authorization tied to
-*your* identity at that facility. In **Settings → Authentication** you'll find
-**Connect OLCF** / **Connect NERSC** buttons — click them once and complete the
-facility login. Trinity stores the resulting tokens per-user and refreshes them
-automatically.
+An administrator reviews the request. Until then the sign-in page says *"Your
+sign-up request is pending admin approval."* You'll get an email when you are
+approved.
 
-## 4. Set your HPC defaults
+!!! note "Your first role"
+    New accounts start with limited access. An administrator assigns your role
+    when approving you, usually **editor**, which can run tools and submit jobs.
+    See [Roles & access](roles-and-access.md).
 
-Before your first job, open **Settings → HPC & Compute** and fill in, **per
-system**:
+## Step 3: Look around
 
-- **Default system** — e.g. Polaris, Aurora, Perlmutter, Frontier, Crux
-- **Default queue** — e.g. `debug`, `prod`, `preemptable`
-- **Allocation** — the project/account your jobs are charged to
-- **HPC username** — your username on that facility
+After you sign in, Trinity opens the **Chat** view. Down the left is the
+navigation rail, next to it is your list of sessions, and on the right is the
+chat area with example tasks.
 
-These become the defaults Trinity uses when you don't specify them in chat, so you
-can just say *"submit a 2-node job"* and it knows where and under what allocation.
-→ [Settings](settings.md)
+![Chat view with the navigation rail, session sidebar and example task cards](../assets/screenshots/v2/chat_welcome.png)
 
-## 5. Say hello
+For a guided tour of each part of the screen, see
+[Tour of the interface](index.md).
 
-Open **Chat** and try something small to confirm everything is wired up:
+## Step 4: Try a task that needs no setup
 
-> **You:** Check whether Polaris is up and show me the current queue.
+Click the **System Status** card. It fills in the message box with a prompt (it
+doesn't send it yet):
 
-> **You:** Submit a 1-node `debug` job on Polaris that runs `hostname`, then tell me
-> when it finishes.
+![Example prompt filled in the composer](../assets/screenshots/v2/chat_composer_prefilled.png)
 
-Trinity will stream its reasoning and tool calls as it works; the **Jobs** view
-shows the live status of anything running in the background.
+Edit the text if you like, then press **Enter** or click **Send**. Trinity checks
+the live facility status and replies:
 
-!!! tip "Tell Trinity who you are"
-    Set **custom instructions** in **Settings → Personalization** once, and every
-    chat starts with that context — your default system, allocation, and how you
-    like answers. See [Settings](settings.md#personalization-custom-instructions).
+![Trinity's reply with a table of ALCF system status](../assets/screenshots/v2/chat_result.png)
 
-Next: **[The chat interface →](chat.md)**
+The line **"Worked · 1 step · 3 tool calls"** above the answer is collapsed by
+default. Click it to see exactly which tools Trinity used.
+
+## Step 5: Connect your facility accounts
+
+Running jobs requires facility credentials. Open **Settings → HPC & Compute**:
+
+![Settings, HPC & Compute pane, showing the facility connection buttons](../assets/screenshots/v2/settings_hpc.png)
+
+1. Under **Facility connection**, click **Connect ALCF**, **Connect NERSC**, or
+   **Connect OLCF** and complete the Globus sign-in.
+2. When it works, the banner reads **Connected to HPC**. These tokens refresh
+   automatically.
+3. **OLCF only:** paste an **OLCF IRI token** and an **OLCF S3M token** from
+   myOLCF → Projects → API Tokens. These expire and must be renewed by hand.
+4. Under **Allocation**, choose a **Default system**, **Default queue**, and
+   **Allocation** (your project name), and check your **HPC username**.
+
+Details and troubleshooting: [Connecting facilities](credentials.md).
+
+## Step 6: Run your first job
+
+Start a new chat (**⌘N**, or the **+** above the session list) and try:
+
+```text
+Submit a hello-world MPI job to the debug queue on Polaris with my default
+allocation, wait for it to finish, and show me the output.
+```
+
+Trinity writes the job script, submits it, and reports the job ID. Follow it on
+the **Dashboard → HPC jobs** panel. See [Running HPC jobs](running-jobs.md).
+
+## Step 7: Make it yours
+
+- **Organize work:** create a **Project** so related chats and files stay
+  together. Give it **Instructions** such as "use Quantum ESPRESSO on Polaris"
+  ([Files & projects](files-and-projects.md)).
+- **Standing preferences:** add **Custom instructions** under
+  **Settings → Assistant**.
+- **Spending limits:** set a daily cap under **Settings → Usage & limits**
+  ([Usage & cost caps](usage-and-costs.md)).
+- **Find collaborators:** turn on **Visible to others** under
+  **Settings → Account** so colleagues can find you
+  ([Collaborators](../collaborate/collaborators.md)).
+
+## Where to next
+
+- [Example prompts](examples.md): copy-and-paste starting points
+- [Chatting with Trinity](chat.md): Plan mode, queueing, stopping, files
+- [Collaborate](../collaborate/index.md): share sessions and work in rooms
+- [FAQ & troubleshooting](faq.md)

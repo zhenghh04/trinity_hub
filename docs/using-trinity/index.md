@@ -1,70 +1,103 @@
-# Using Trinity — overview
+# Tour of the interface
 
-Trinity is a **chat workspace for HPC**. Instead of SSHing into a login node,
-writing batch scripts, and babysitting the queue, you tell Trinity what you want
-in plain language and it does the mechanics for you — on **ALCF (Polaris, Aurora,
-Crux, Sophia, Sirius), NERSC (Perlmutter), and OLCF (Frontier)**.
+Trinity has three columns: the **navigation rail** on the far left, a
+**list** for the current view (your sessions, rooms, or settings), and the
+**main area**.
 
-!!! info "Where it lives"
-    Trinity runs in your browser at **<https://trinityscience.org>**. You sign
-    in with **Globus** using your existing DOE facility identity — no new password
-    required.
+![Trinity chat view](../assets/screenshots/v2/chat_result.png)
 
-<div class="grid" markdown>
+## The navigation rail
 
-<figure markdown>
-  ![Trinity login page](../assets/screenshots/login.png)
-  <figcaption>Sign in with Globus, or connect an ALCF/NERSC/OLCF facility in one step.</figcaption>
-</figure>
+The rail is grouped into four sections. Collapse it with the arrow at the top
+for more room.
 
-<figure markdown>
-  ![Trinity workspace after login](../assets/screenshots/after-login.png)
-  <figcaption>The Dashboard — your landing page after login, with quick links and system status.</figcaption>
-</figure>
+### Workspace: your day-to-day work
 
-</div>
+| Item | What it's for | Guide |
+|---|---|---|
+| **Chat** | Talk to Trinity. Each conversation is a *session* in the sidebar. | [Chatting with Trinity](chat.md) |
+| **Projects** | Folders that group sessions and files, with optional standing instructions. | [Files & projects](files-and-projects.md) |
+| **Dashboard** | HPC jobs Trinity is tracking for you, environment readiness, recent sessions. | [Running HPC jobs](running-jobs.md) |
 
-## What you can do
+### Build: the catalogs agents draw on
 
-- **Run jobs** — DFT/MD/ML/benchmarks and arbitrary batch work. Trinity writes the
-  job script, submits it, and monitors it. → [Running HPC jobs](running-jobs.md)
-- **Build & port software** — compile applications from source on a system, or port
-  CUDA → Intel/SYCL or HIP. → [The chat interface](chat.md)
-- **Browse & edit files** — a built-in file browser over your project workspace,
-  with upload/download. → [Files & projects](files-and-projects.md)
-- **Check system status** — availability, queues, allocations, incidents.
-- **Move data** — Globus transfers between facilities and your machine.
-- **Collaborate with agents** — bring domain agents into shared rooms and
-  `@mention` them. → [Agents & rooms](agents-and-rooms.md)
-- **Call Trinity from code** — query it over HTTP from a script, notebook, or CI,
-  with live streaming. → [API access](api-access.md)
+| Item | What it's for | Guide |
+|---|---|---|
+| **Agents** | AgentHub: specialist agents, plus external agents you can register. | [Agents, skills & workflows](hubs.md) |
+| **Workflows** | WorkflowHub: multi-step HPC recipes. **Draft workflow** opens an editable chat prompt. | [Agents, skills & workflows](hubs.md) |
+| **Skills** | SkillHub: reusable procedures. **Use in chat** starts a chat with that skill. | [Agents, skills & workflows](hubs.md) |
 
-## The interface at a glance
+### Collaborate: work with other people
 
-A left sidebar switches between views; the most-used ones:
+| Item | What it's for | Guide |
+|---|---|---|
+| **Rooms** | Group conversations with people and agents. | [Rooms](../collaborate/rooms.md) |
+| **Collaborators** | Find other Trinity users and manage your contacts. | [Collaborators](../collaborate/collaborators.md) |
 
-| View | What it's for |
+### Insights: look back at what happened
+
+| Item | What it's for |
 |---|---|
-| **Dashboard** | Landing page — greeting, quick links, system stats. |
-| **Chat** | The main workspace — ask for work, watch it happen, see results. |
-| **Projects** | Organize chats and files into project workspaces. |
-| **Files** | Browse / read / edit / upload files in your workspace. |
-| **Jobs** | Live status of background tasks and HPC submissions. |
-| **AgentsHub** | Browse available agents and their cards. |
-| **Agent Rooms** | Group conversations with people **and** agents. |
-| **SkillHub** | Browse the catalog of reusable HPC skills. |
-| **Knowledge Store** | Search validated HPC knowledge by system/topic. |
-| **Trace Timeline** | A detailed timeline of every action in a session. |
-| **Settings** | Custom instructions, HPC defaults, models, tokens, profile. |
+| **Knowledge** | Validated domain facts (K-atoms) that agents consult. Filter by status, scope, and domain. |
+| **Provenance** | Campaign traces and decision records. |
+| **Review** | Campaign reports that scientists review and comment on. See [Scientist review](../collaborate/reviews.md). Shown only when enabled for your account. |
+| **Activity** | Every agent Trinity delegated to or called across your sessions. |
+| **Usage** | Your token use and cost over time. See [Usage & cost caps](usage-and-costs.md). |
 
-## A typical first session
+At the bottom are **Settings** ([guide](settings.md)) and **Log out**.
+Administrators also see **Admin** and **Tests**.
 
-1. **[Log in](getting-started.md)** with Globus.
-2. Open **Settings → HPC & Compute** and set your default **system**, **queue**,
-   **allocation**, and **HPC username**. → [Settings](settings.md)
-3. In **Chat**, type what you want — e.g. *"Check if Polaris is up, then submit a
-   1-node debug job that runs `hostname`."*
-4. Watch progress stream in; open **Jobs** to track the submission.
-5. Read results in the chat or grab output from **Files**.
+## The session sidebar
 
-Next: **[Getting started →](getting-started.md)**
+In **Chat**, the second column lists your sessions.
+
+- **+** starts a new chat. The folder icon creates a project folder.
+- **By Project / By Recent** switches between grouping by project and a
+  timeline.
+- **Search sessions…** matches titles, and message content under
+  "Also mentioned".
+- **Active** shows only sessions that are running or need you. **Archived**
+  shows archived sessions.
+- **Shared with me** lists sessions other people have invited you to
+  [co-drive](../collaborate/co-drive.md).
+- Right-click a session (or use its **⋯** menu) to **Rename**, **Pin**,
+  **Archive**, **Move to** a project, or **Delete** it. You can also drag sessions
+  onto project folders.
+
+The color of a session's title tells you its state:
+
+| Title style | Meaning |
+|---|---|
+| **Red, bold** | Needs attention: an error, or a question waiting for you |
+| **Blue** | Live: a turn is running now |
+| **Amber** | A background agent is still working |
+| **Green** | Your turn: Trinity finished and is waiting for your reply |
+
+## The chat header
+
+Icons along the top of a chat, from left to right:
+
+- **Context meter and token count**: how full the model's context window is,
+  and what this session has used so far. Click the token count for a cost breakdown.
+- **Manage collaborators** (people icon): invite someone to
+  [co-drive](../collaborate/co-drive.md).
+- **Share (read-only link)**: create a [link](../collaborate/share-links.md)
+  anyone can view.
+- **Show/Hide thinking** (brain icon): show the model's reasoning.
+- **Collapse/Expand all activity**: fold or unfold tool-call details.
+- **Show files & terminal**: open the right panel with **Files**, **Remote**,
+  **Terminal**, and **Artifacts** tabs.
+
+## Keyboard shortcuts
+
+| Keys | Action |
+|---|---|
+| **Enter** / **Shift+Enter** | Send / new line |
+| **⌘N** (Ctrl+N) | New chat |
+| **⌘K** | Command palette: search sessions, views, and actions |
+| **⌘/** | Focus the message box |
+| **⌘1 / ⌘2 / ⌘3** | Chat / Projects / Dashboard |
+| **⌘,** | Settings |
+| **⌘B** | Toggle the right panel |
+
+You can rebind these under **Settings → Shortcuts**.
