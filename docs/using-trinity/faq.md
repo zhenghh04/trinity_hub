@@ -1,92 +1,127 @@
 # FAQ & troubleshooting
 
-### How do I get access?
+## Accounts and access
 
-Go to **<https://trinityscience.org>** and **Continue with Globus**. First
-sign-in auto-provisions you as an **editor**. If your organization runs a private
-Trinity, ask its administrator to add you.
+??? question "I signed in, but it says my request is pending."
+    New accounts are reviewed by an administrator. You'll get an email at the
+    address on your request form when you are approved. If it's been a while,
+    contact your Trinity administrator.
 
-### Do I need a new password?
+??? question "I can chat, but Trinity won't run tools or submit jobs."
+    Your account is probably a **viewer**. Ask your administrator to make you an
+    **editor**. See [Roles & access](roles-and-access.md).
 
-No. Trinity uses **Globus single sign-on** with your existing DOE facility identity.
+??? question "Which sign-in button should I use?"
+    The one for the facility where you have an account (ALCF, NERSC, or OLCF),
+    or **globus** for any other institutional identity. All of them sign you in
+    through Globus. See [Getting started](getting-started.md#step-1-sign-in).
 
-### Which systems can I use?
+??? question "How long does my login last?"
+    About 30 days on the same browser, unless your administrator configured a
+    shorter time. Click **Log out** at the bottom of the navigation rail to sign
+    out.
 
-ALCF **Polaris, Aurora, Crux, Sophia, Sirius**; NERSC **Perlmutter**; OLCF
-**Frontier**. ALCF works immediately; for OLCF/NERSC, connect compute once in
-**Settings → Authentication**.
+## Facilities and jobs
 
-### My job is stuck "queued" — is something broken?
+??? question "Which systems can Trinity use?"
+    ALCF Polaris, Aurora, Crux, Sophia, and Sirius; NERSC Perlmutter; and OLCF
+    Frontier, provided you have an account and allocation there.
 
-Usually not — that's the facility scheduler. Trinity submits to the queue you chose
-(`debug`, `prod`, `preemptable`, …) and your job waits for nodes like any batch job.
-Check the **Jobs** view for the live state; ask Trinity *"what's the queue on
-&lt;system&gt;?"* to gauge the wait.
+??? question "Trinity says it can't reach a facility."
+    Open **Settings → HPC & Compute** and read the banner:
 
-### Trinity says it can't submit a job / run a tool.
+    - **Not connected** or **Some tokens expired**: click **Connect …** for that
+      facility.
+    - **ALCF session expired**: click **Re-authenticate ALCF (high-assurance)**.
+    - **OLCF**: paste fresh **OLCF IRI** and **OLCF S3M** tokens from myOLCF.
+      They don't renew automatically.
 
-Three common causes:
+    See [Connecting facilities](credentials.md).
 
-1. **Capability** — your account may lack `submit_hpc_jobs` or `run_tools`. See
-   [Roles & access](roles-and-access.md); ask an admin.
-2. **Facility not connected** — for OLCF/NERSC, connect compute in
-   **Settings → Authentication**.
-3. **Missing defaults** — set your **system / queue / allocation / HPC username** in
-   **Settings → HPC & Compute**, or name them in the message.
+??? question "Where do I see my jobs?"
+    **Dashboard → HPC jobs**. It lists jobs Trinity submitted from your account,
+    with tabs for running, queued, completed, and failed jobs. See
+    [Running HPC jobs](running-jobs.md).
 
-### Which system/queue should I pick?
+??? question "A job I submitted myself, outside Trinity, isn't on the Dashboard."
+    The Dashboard shows only jobs Trinity submitted and monitors. Ask in chat
+    instead: *"List my jobs on Polaris."*
 
-Set sensible defaults in **Settings → HPC & Compute** and let Trinity use them. For
-quick tests use a `debug` queue; for real runs use `prod`/`preemptable`. If unsure,
-ask Trinity — *"which Polaris queue fits a 30-minute 2-node test?"*
+??? question "Which allocation gets charged?"
+    The one you name in your prompt, otherwise your default under
+    **Settings → HPC & Compute → Allocation**. In a co-driven session it's always
+    the owner's.
 
-### My OLCF/NERSC token expired.
+??? question "Does a job keep running if I close the browser?"
+    Yes. Jobs and monitoring run in the background. Come back later, and the
+    session and Dashboard show the latest state.
 
-Trinity refreshes tokens automatically, but if one lapses, reopen
-**Settings → Authentication** and reconnect that facility.
+## Chatting
 
-### Are my chats and files private?
+??? question "How do I stop Trinity in the middle of a task?"
+    Click **Stop** next to the message box. To change course without stopping,
+    type a correction, click **Queue**, then **Steer** on the queued message.
 
-Yes. Trinity enforces **strict per-user isolation** — your sessions, files,
-credentials, and traces are private to you. Only a read-only knowledge base and
-reusable workflows are shared. High-impact actions are audited by operators.
+??? question "Can I approve things before Trinity runs them?"
+    Yes. Turn on **Plan** to approve a plan first, or **Review** to approve each
+    file edit. See [Chatting with Trinity](chat.md#the-message-box).
 
-### Will Trinity spend my allocation without asking?
+??? question "How do I give Trinity standing instructions?"
+    For everything: **Settings → Assistant → Custom instructions**. For one
+    project: the project's **Instructions** ([Files & projects](files-and-projects.md)).
 
-It submits jobs under the **allocation you set**, which consumes real hours. Add a
-**custom instruction** (Settings → Personalization) like *"always confirm node count
-and walltime before submitting"* to keep a human in the loop. → [Settings](settings.md#personalization-custom-instructions)
+??? question "Where are my files?"
+    Click **Show files & terminal** in the chat header (or press **⌘B**) and open
+    **Files** for local project files, or **Remote** for HPC filesystems. Each
+    project's home page also has a file browser.
 
-### How do I get output files back?
+??? question "Can I export a conversation?"
+    **Settings → Data & History → Export as Markdown** (or JSON) exports all your
+    conversations. To show one conversation to someone, use a
+    [share link](../collaborate/share-links.md).
 
-Open the **Files** view to browse and download a run's outputs, or ask Trinity to
-**Globus-transfer** them to another facility or your laptop. →
-[Files & projects](files-and-projects.md)
+??? question "Where can I see what Trinity actually did?"
+    Click the **"Worked · N steps · M tool calls"** line above any answer. For
+    whole campaigns, see **Provenance** in the navigation rail.
 
-### Can I bring my own agent into Trinity?
+## Collaboration
 
-Yes — publish a small descriptor and your agent becomes `@mention`-able in rooms
-while running on your own infrastructure. See
-[Register an agent](../register-an-agent.md).
+??? question "How do I let a colleague work in my session?"
+    Click **Manage collaborators** in the chat header, enter their username,
+    choose **Driver** or **Viewer**, and click **Add**. See
+    [Co-drive](../collaborate/co-drive.md).
 
-### How do I export a room's conversation?
+??? question "My colleague can't find me in the Collaborators directory."
+    Turn on **Settings → Account → Visible to others**.
 
-Open **⚙ Manage room** and use **⬇ Markdown** or **⬇ JSON** — both download the
-room's full transcript, not just what's currently on screen. →
-[Exporting a room's transcript](agents-and-rooms.md#exporting-a-rooms-transcript)
+??? question "Why can't I add someone to a room?"
+    You can add only your [contacts](../collaborate/collaborators.md), and only
+    the room's creator (or an administrator) can change the member list.
 
-### How is room cost calculated, and can I cap it?
+??? question "An agent in a room isn't answering."
+    In **Mention only** rooms, agents reply only when you @mention them by ID,
+    for example `@dft-agent`. Also check whether the room's budget cap has been
+    reached.
 
-Cost is token usage priced against the same per-model table that backs the
-account-wide **Usage** view, shown live in the room header. Set a **max
-spend** when you create the room to stop agent replies once it's hit — the
-cap can't be changed after creation (start a new room for a different
-budget), and it only covers local Trinity agents, not externally-hosted
-ones. →
-[Tracking cost & setting a budget](agents-and-rooms.md#tracking-cost-setting-a-budget)
+??? question "Is co-drive safe?"
+    Co-drivers act with **your** credentials and allocation. Grant **Driver**
+    only to people you trust, use **Viewer** otherwise, and remove access with
+    **✕** when you're done. All co-drive actions are audited.
 
-### Something else?
+## Costs
 
-Use the **Trace Timeline** on a session to see exactly what Trinity did, export the
-session as Markdown to share, or open an issue on
-[GitHub](https://github.com/zhenghh04/trinity_hub/issues).
+??? question "How much am I spending?"
+    Open **Usage** in the navigation rail, or click the token count in a chat
+    header. Set caps in **Settings → Usage & limits**. See
+    [Usage & cost caps](usage-and-costs.md).
+
+??? question "Trinity stopped with a cost or budget message."
+    You reached a daily, per-conversation, or room cap. Raise your cap under
+    **Settings → Usage & limits** (up to the administrator's maximum), or wait for
+    the daily reset at midnight UTC.
+
+## Still stuck?
+
+- Ask Trinity itself: *"Why did my last job fail?"* often works.
+- Report a bug or request a feature in the
+  [Trinity Hub repository](https://github.com/zhenghh04/trinity_hub/issues).

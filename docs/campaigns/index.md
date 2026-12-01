@@ -7,7 +7,7 @@ and self-corrections), and what came out the other end.
 
 Every entry below is backed by a full execution trace and, for auditability, a
 provenance record of why each decision was made — the same "not just the agent said
-so" standard described in [What Trinity is](../index.md#what-trinity-is). Where an
+so" standard described in [What Trinity is](../using-trinity/what-is-trinity.md). Where an
 original prompt wasn't captured verbatim, the page says so plainly rather than
 presenting a paraphrase as a quote — and partial, mixed, or negative results are
 reported honestly, because a campaign that catches its own mistake is a better proof

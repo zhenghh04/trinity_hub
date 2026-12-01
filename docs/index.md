@@ -49,91 +49,106 @@ hide:
   </div>
 </div>
 
-**Trinity Hub** (this site) is the open front door to that platform. It documents
-**how to use Trinity** as a scientist, and **how to extend it** by publishing your
-own agents and reusable skills.
 
-## What Trinity is
+## Trinity in one minute
 
-Built at the Argonne Leadership Computing Facility, Trinity runs on the
-**Claude Agent SDK** for reasoning and tool use, and rides **Globus** for
-identity, data movement, and compute — so one authenticated conversation can
-reach every facility you're authorized to use.
+Trinity is an AI research assistant for supercomputers. You describe what you
+want in plain language. Trinity works out the steps, writes the input files and
+job scripts, submits the jobs to DOE facilities (ALCF, NERSC, OLCF), keeps an eye
+on them, and reports back with results you can check.
 
-It composes reusable building blocks rather than improvising from scratch each
-time:
+It is built for scientists. You don't need to know PBS, Slurm, Globus, or module
+systems to get work done, but you can see and edit everything Trinity produces.
 
-- **Agents** — domain specialists (DFT, molecular dynamics, performance
-  engineering, storage benchmarking, and more) that plan and run multi-step
-  campaigns, alone or together with people in a shared room.
-- **Workflows** — curated, parameterized HPC pipelines for common tasks (builds,
-  submissions, ports) that agents draw on instead of writing everything from
-  scratch.
-- **Skills** — atomic, reusable capabilities — a procedure, a tool wrapper, a
-  known fix — that any agent can load.
+![A Trinity chat: the user asks for ALCF system status and Trinity answers with a table](assets/screenshots/v2/chat_result.png)
 
-Every action is recorded as **Knowledge** (validated domain facts that improve
-future runs), **Traces** (a full timeline of tool calls and observations), and
-**Provenance** (why a decision was made) — so results stay auditable and
-reproducible, not just "the agent said so." See
-[How it works](architecture.md) for the registry-vs-runtime split that lets
-outside agents and skills plug in.
+<div class="grid cards" markdown>
+
+-   :material-chat-processing-outline: **Ask in plain language**
+
+    ---
+
+    "Relax this structure with Quantum ESPRESSO on Polaris." Trinity plans the
+    run, asks for anything missing, and shows its work step by step.
+
+-   :material-server-network: **Run on real supercomputers**
+
+    ---
+
+    Jobs go to Polaris, Aurora, Crux, Perlmutter, Frontier and more, using
+    your own allocation and credentials. Track them all on one
+    [Dashboard](using-trinity/running-jobs.md).
+
+-   :material-account-group-outline: **Work together**
+
+    ---
+
+    Bring colleagues into a live session ([co-drive](collaborate/co-drive.md)),
+    talk to several AI specialists at once in a [room](collaborate/rooms.md),
+    or send a [read-only link](collaborate/share-links.md).
+
+-   :material-shield-check-outline: **Check every step**
+
+    ---
+
+    Every tool call, file and job is recorded. Turn on **Plan** mode to approve
+    a plan before anything runs, or **Review** mode to approve each file edit.
+
+</div>
+
+## What you can ask for
+
+| You ask… | Trinity… |
+|---|---|
+| *"Is Polaris up? Which queue should I use for a quick test?"* | Checks live facility status and recommends a queue. |
+| *"Relax this structure with Quantum ESPRESSO on Polaris."* | Writes the input and PBS script, submits, monitors, and summarizes the converged result. |
+| *"Build NekRS on Aurora."* | Picks the right modules and compilers and iterates the build until it works. |
+| *"Port this CUDA kernel to Intel GPUs and compare performance."* | Ports, builds, runs on Aurora, and reports speed-ups with evidence. |
+| *"Reproduce Figure 3 of this paper."* | Reads the paper, sets up the calculation, runs it, and compares against the published numbers. |
+| *"Copy these outputs to my laptop."* | Starts a Globus transfer and reports when it's done. |
+
+More copy-and-paste prompts: **[Example prompts](using-trinity/examples.md)**.
+What it has already done end to end: **[Science campaigns](campaigns/index.md)**.
 
 ## Pick your path
 
 <div class="grid cards" markdown>
 
--   :material-rocket-launch: **Use Trinity** *(scientists)*
+-   :material-rocket-launch: **New to Trinity?**
 
     ---
 
-    Log in with Globus, ask for compute work in natural language, and watch jobs
-    run across ALCF, NERSC, and OLCF.
+    Sign up, connect your facility accounts, and run your first task in about
+    ten minutes.
 
     [:octicons-arrow-right-24: Getting started](using-trinity/getting-started.md)
 
--   :material-robot: **Extend Trinity** *(agent & skill authors)*
+-   :material-lightbulb-on-outline: **Want the big picture?**
 
     ---
 
-    Publish your own agent so others can `@mention` it in a room, or share a
-    reusable skill that any Trinity agent can load.
+    Sessions, projects, agents, skills, workflows, and rooms, explained in one
+    page.
+
+    [:octicons-arrow-right-24: What is Trinity?](using-trinity/what-is-trinity.md)
+
+-   :material-account-multiple-plus: **Working with a team?**
+
+    ---
+
+    Add collaborators, co-drive a session, open a room with people and agents.
+
+    [:octicons-arrow-right-24: Collaborate](collaborate/index.md)
+
+-   :material-robot: **Building agents or skills?**
+
+    ---
+
+    Publish an agent that others can `@mention`, or share a reusable skill.
 
     [:octicons-arrow-right-24: Register an agent](register-an-agent.md)
 
--   :material-server-network: **Operate Trinity** *(deployers)*
-
-    ---
-
-    Understand the registry-vs-runtime split, sync the registry into a running
-    server, and review the trust boundaries.
-
-    [:octicons-arrow-right-24: How it works](architecture.md)
-
--   :material-flask-outline: **See it in action** *(anyone)*
-
-    ---
-
-    Real DFT, molecular dynamics, GPU porting, and paper-reproduction campaigns run
-    end-to-end through Trinity — the prompt, what happened, and the result.
-
-    [:octicons-arrow-right-24: Browse Science Campaigns](campaigns/index.md)
-
 </div>
-
-## What Trinity does
-
-| You ask… | Trinity… |
-|---|---|
-| *"Relax this structure with Quantum ESPRESSO on Polaris."* | writes the input + PBS script, submits via the facility API, monitors to completion, returns results. |
-| *"Build NekRS on Aurora."* | picks the right modules/toolchain and iterates the build on a compute node. |
-| *"Train GPT-2 on 4 Aurora nodes."* | stages data, generates the distributed launch, submits, and tracks the run. |
-| *"Is Perlmutter up? What's the queue?"* | queries facility status and reports availability and load. |
-| *"Move these outputs to my laptop."* | runs a Globus transfer and reports the task status. |
-
-Day to day, Trinity runs an embedded coding agent with tools for the ALCF/NERSC/OLCF
-integrated research-infrastructure APIs, Globus transfer & compute, and experiment
-tracking — but you never touch those directly. You stay in the chat.
 
 ## Supported facilities
 
@@ -143,20 +158,16 @@ tracking — but you never touch those directly. You stay in the chat.
   <li><strong>OLCF</strong> Frontier</li>
 </ul>
 
-See the full [supported-software dashboard](software/index.md) — which
-applications are built, smoke-tested, and ready on each system.
+You need your own account and allocation at a facility to run jobs there.
+Jobs run under the credentials of the person who owns the session (in a room,
+the person who asked the agent). See the [supported-software dashboard](software/index.md) for what is
+built and tested on each system.
 
-## A platform built for many users
-
-Trinity serves many scientists at once under **strict tenant isolation**: every
-user has private sessions, files, credentials, and execution traces, while sharing
-a read-only knowledge base and a library of reusable workflows. Access is by
-**Globus single sign-on** — your existing DOE facility identity.
-
-!!! tip "New here?"
-    Start with **[Getting started](using-trinity/getting-started.md)** to log in,
-    then skim **[The chat interface](using-trinity/chat.md)** to learn how to ask
-    Trinity for work.
+!!! info "Getting access"
+    Trinity accounts are reviewed by an administrator. Sign in with your
+    institution or facility identity, fill in the short request form, and you'll
+    get an email when your account is approved. See
+    [Getting started](using-trinity/getting-started.md).
 
 ## Maintainer
 

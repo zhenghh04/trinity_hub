@@ -1,75 +1,124 @@
 # Settings
 
-Open **Settings** from the sidebar to configure how Trinity behaves for you. The
-panes you'll use most:
+Open **Settings** at the bottom of the navigation rail (or press **⌘,**). The
+panes are listed on the left. Here is what each one is for.
 
-## Personalization (custom instructions)
+![Settings with the list of panes on the left](../assets/screenshots/v2/settings_account.png)
 
-**Settings → Personalization** holds **custom instructions** that are injected into
-*every* chat. Set this once so you don't repeat yourself:
+| Pane | Use it to |
+|---|---|
+| [Account](#account) | Edit your profile, avatar, and password; control whether others can find you |
+| [Preferences](#preferences) | Pick a theme and fonts; turn on desktop notifications |
+| [Assistant](#assistant) | Set custom instructions, memory, and display options |
+| [Models & Providers](#models-providers) | Choose your default model; connect model providers |
+| [Usage & limits](#usage-limits) | Set daily and per-conversation spending caps |
+| [HPC & Compute](#hpc-compute) | Connect facilities; set default system, queue, and allocation; connect Globus |
+| [Environment](#environment) | Store personal keys, such as `GITHUB_TOKEN`, that are passed to your jobs and agents |
+| [API Access](#api-access) | Create tokens for scripts and CI |
+| [Data & History](#data-history) | Export or delete your conversations; data-use opt-out |
+| [Schedules](#schedules) | Run prompts on a timer |
+| [Shortcuts](#shortcuts) | Change keyboard shortcuts |
+| About | Version information |
 
-```
-I am an HPC researcher at ALCF working on molecular dynamics.
-Default to Polaris and the datascience allocation.
-Prefer concise answers with code examples.
-When submitting jobs, always confirm node count and walltime first.
-```
+## Account
 
-This is the single highest-leverage setting — it makes every session start with
-your context.
+- **Profile:** name, institution, department, website, and **Change avatar**.
+  Click **Save profile**.
+- **Visibility:** **Visible to others** lists you in the
+  [Collaborators](../collaborate/collaborators.md) directory. It is off by
+  default.
+- **Password:** set or change a local password (minimum 6 characters).
 
-![Settings — Assistant pane, with the custom instructions box](../assets/screenshots/settings.png)
+## Preferences
 
-## HPC & Compute (job defaults)
+- **Mode:** Light, Dark, or System. **Color theme:** named palettes such as
+  Nord, Dracula, GitHub Light, or High Contrast.
+- **Typography:** font and size for the interface, headings, and chat messages.
+- **Desktop notifications:** *Alert when a background session finishes.*
 
-**Settings → HPC & Compute** sets the defaults Trinity uses when you don't spell
-them out in chat. These are saved **per system**, so switching your default system
-restores that system's own queue/allocation/username:
+## Assistant
 
-| Field | Example | Used for |
-|---|---|---|
-| **Default system** | Polaris / Aurora / Perlmutter / Frontier / Crux | where jobs go |
-| **Default queue** | `debug`, `prod`, `preemptable`, `demand` | scheduler queue |
-| **Allocation** | your project/account | what jobs are charged to |
-| **HPC username** | your facility username | run-directory + identity |
+![Assistant pane with custom instructions, memory, and display toggles](../assets/screenshots/v2/settings_assistant.png)
 
-With these set, *"submit a 2-node job"* is enough — Trinity knows the rest.
+- **Custom instructions:** standing context added to every chat, for example
+  *"I am an HPC researcher working on molecular dynamics. Prefer Polaris."*
+  For project-specific context, use project instructions instead
+  ([Files & projects](files-and-projects.md)).
+- **Memory:** lets Trinity remember facts across chats. Turn it off for a clean
+  slate.
+- **Show thinking:** show the model's reasoning blocks. The brain icon in the
+  chat header toggles the same setting.
+- **Show sub-sessions:** list sub-agents a chat spawns as child rows in the
+  sidebar.
 
-## Models
+## Models & Providers
 
-**Settings → Models** sets your **default reasoning model** (Opus 4.8 / Sonnet 4.6 /
-Haiku 4.5), toggles whether extended thinking is shown, and lets you supply your own
-API key if your deployment allows it. You can still override the model per message in
-the chat. → [Choosing a model](chat.md#choosing-a-model)
+![Models & Providers pane](../assets/screenshots/v2/settings_models.png)
 
-## Authentication
+- **Default model** for new chats, or **Server default**.
+- **Connections:** cards for **Anthropic**, **OpenAI**, **Argo**,
+  **ALCF Inference**, **MAG**, and **Custom providers**. Each card shows a status
+  (**Connected**, **Setup incomplete**, **Not connected**, or **Built in**).
+  Expand a card to add a key or base URL.
+- **Your chat picker:** choose which models appear in the chat model menu.
 
-**Settings → Authentication** shows your Globus SSO status and lets you **connect
-OLCF and NERSC** compute (one-time, per facility) and review token expiry. Trinity
-refreshes tokens automatically; reconnect here if one lapses. → [Getting started](getting-started.md#3-authorize-compute-at-olcf-nersc-only-if-youll-use-them)
+Most users can leave this pane alone. The built-in providers work without your
+own keys.
+
+## Usage & limits
+
+Set **Daily limit** and **Per-conversation limit** caps on spending, and see
+**Spent today**. See [Usage & cost caps](usage-and-costs.md).
+
+## HPC & Compute
+
+This is where Trinity gets permission to use supercomputers for you. Full guide:
+[Connecting facilities](credentials.md).
+
+![HPC & Compute pane](../assets/screenshots/v2/settings_hpc.png)
+
+- **Facility connection:** **Connect ALCF**, **Connect OLCF**, **Connect NERSC**,
+  and a status banner. **Re-authenticate ALCF (high-assurance)** renews the ALCF
+  session that file access needs. **Show token details** lists each token's
+  status.
+- **OLCF tokens:** paste the **OLCF IRI token** and **OLCF S3M token**.
+- **Allocation:** **Default system**, **Default queue**, **Allocation**, and
+  **HPC username**, remembered per system.
+- **Globus:** **Connect Globus** for data transfers, and choose **Transfer email
+  notifications** (failures only, or all activity).
 
 ## Environment
 
-**Settings → Environment** stores **per-user environment variables** that your tools
-need — e.g. experiment-tracking tokens, service credentials, or API keys. They're
-scoped to your account and injected when Trinity runs work on your behalf. To let
-Trinity act on GitHub as you (private repos, issues, PRs), set a `GITHUB_TOKEN`
-here → [Connecting GitHub](github-token.md).
+![Environment pane with Add variable and quick presets](../assets/screenshots/v2/settings_environment.png)
 
-## Profile
+Personal variables that Trinity passes to agents and jobs you run. Values are
+write-only: you can replace or delete them, but not read them back.
 
-The **Profile** view holds your identity — name, email, institution, department, and
-an avatar. Your HPC username is set automatically after Globus login.
+1. Enter a **Key** (uppercase, e.g. `GITHUB_TOKEN`) and **value**.
+2. Click **Add variable**.
 
-## Other panes
+**Quick presets** fill in common keys: ClearML access and secret keys, ClearML
+host, Anthropic API key, **GitHub Token**, Materials Project key, and others. See
+[Connecting GitHub](github-token.md).
 
-**General** (theme, notifications, font sizes), **Security** (account), and
-**Data & History** (export your sessions) round out the settings.
+## API Access
 
-!!! warning "Allocations & queues are real"
-    Trinity submits jobs under the allocation you configure here — they consume your
-    real compute hours. Double-check **allocation** and **queue** before large runs,
-    and consider a custom instruction that asks Trinity to confirm node count and
-    walltime first.
+Create tokens to call Trinity from scripts, notebooks, or CI. See
+[API access & CLI](api-access.md).
 
-Next: **[Agents & rooms →](agents-and-rooms.md)**
+## Data & History
+
+- **Improve Trinity:** opt out of having your data used to improve Trinity.
+- **Export as JSON** / **Export as Markdown:** download all your conversations.
+- **Delete all chats** (danger zone): permanently delete every conversation.
+
+## Schedules
+
+Run a prompt automatically, for example every hour, every day, or monthly. Use
+schedules for routine checks such as *"Summarize my running jobs."* You can pause
+or delete a schedule at any time.
+
+## Shortcuts
+
+View and rebind keyboard shortcuts. The defaults are listed in
+[Tour of the interface](index.md#keyboard-shortcuts).
