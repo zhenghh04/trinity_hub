@@ -4,8 +4,8 @@ description: "PtyRAD's reproduction rewrites outdated configurations and matches
 ---
 # Does an open-source ptychography framework reproduce its own paper?
 
-**Reproducing:** *PtyRAD: A High-Performance and Flexible Ptychographic Reconstruction Framework with Automatic Differentiation* (Lee et al., Microscopy and Microanalysis, 2025). DOI: 10.1093/mam/ozaf070
-**Type:** Paper reproduction
+**Reproducing:** *PtyRAD: A High-Performance and Flexible Ptychographic Reconstruction Framework with Automatic Differentiation* (Lee et al., Microscopy and Microanalysis, 2025). DOI: 10.1093/mam/ozaf070 ·
+**Type:** Paper reproduction ·
 **System:** Polaris · **Status:** :material-sync: In progress
 
 <figure markdown>

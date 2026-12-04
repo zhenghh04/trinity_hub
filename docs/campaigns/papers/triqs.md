@@ -4,8 +4,8 @@ description: "TRIQS and its impurity solver build cleanly on Crux, and all eight
 ---
 # Building a quantum many-body toolkit from scratch — and an exact validation, phase 1 of 2
 
-**Reproducing:** *TRIQS: A toolbox for research on interacting quantum systems* (Parcollet et al., Computer Physics Communications 196, 2015), plus a companion continuous-time quantum Monte Carlo paper (Seth et al., 2016). DOI: 10.1016/j.cpc.2015.04.023
-**Type:** Paper reproduction
+**Reproducing:** *TRIQS: A toolbox for research on interacting quantum systems* (Parcollet et al., Computer Physics Communications 196, 2015), plus a companion continuous-time quantum Monte Carlo paper (Seth et al., 2016). DOI: 10.1016/j.cpc.2015.04.023 ·
+**Type:** Paper reproduction ·
 **System:** Crux · **Status:** :material-source-branch: Phase 1 of 2 completed
 
 <figure markdown>

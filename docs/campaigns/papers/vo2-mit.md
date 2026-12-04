@@ -4,8 +4,8 @@ description: "DFT and classical Monte Carlo reproduce VO2 phase-ordering and sus
 ---
 # Vanadium dioxide's metal-insulator transition, revisited
 
-**Reproducing:** *Computation of the Correlated Metal-Insulator Transition in Vanadium Dioxide from First Principles* (H. Zheng & L. K. Wagner, Physical Review Letters 114, 176401, 2015). DOI: 10.1103/PhysRevLett.114.176401
-**Type:** Paper reproduction
+**Reproducing:** *Computation of the Correlated Metal-Insulator Transition in Vanadium Dioxide from First Principles* (H. Zheng & L. K. Wagner, Physical Review Letters 114, 176401, 2015). DOI: 10.1103/PhysRevLett.114.176401 ·
+**Type:** Paper reproduction ·
 **System:** Local/HPC (DFT + Monte Carlo) · **Status:** :material-check-decagram: Completed
 
 <figure markdown>

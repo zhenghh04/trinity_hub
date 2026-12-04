@@ -36,8 +36,8 @@ def _load(kind: str) -> list[dict]:
 
 
 def _cell(value: str) -> str:
-    """Escape free text used as a Markdown pipe-table cell."""
-    return value.replace("|", "\\|")
+    """Normalize whitespace and escape free text for a Markdown table cell."""
+    return " ".join(value.split()).replace("\\", "\\\\").replace("|", "\\|")
 
 
 def _maint(e: dict) -> str:

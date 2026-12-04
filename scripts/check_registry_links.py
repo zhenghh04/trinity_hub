@@ -82,6 +82,10 @@ def _valid_https_url(value: object) -> bool:
     )
 
 
+class DNSResolutionError(URLError):
+    """A resolver failure, distinct from an unsafe-destination policy denial."""
+
+
 def _validate_public_destination(url: str) -> tuple[str, ...]:
     """Require public HTTPS and return the exact addresses validated for this hop."""
     if not _valid_https_url(url):
@@ -93,7 +97,7 @@ def _validate_public_destination(url: str) -> tuple[str, ...]:
     try:
         resolved = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
     except socket.gaierror as exc:
-        raise ValueError(f"DNS resolution failed for {hostname}: {exc}") from exc
+        raise DNSResolutionError(f"DNS resolution failed for {hostname}: {exc}") from exc
     addresses = tuple(dict.fromkeys(record[4][0].split("%", 1)[0] for record in resolved))
     if not addresses:
         raise ValueError(f"DNS resolution returned no addresses for {hostname}")
@@ -292,6 +296,11 @@ def check_url(
                 continue
             return Result("error", f"timeout after {attempt + 1} attempts: {exc}")
         except URLError as exc:
+            if isinstance(exc, DNSResolutionError):
+                if attempt < retries:
+                    sleep(_retry_delay(None, attempt))
+                    continue
+                return Result("error", f"{exc} after {attempt + 1} attempts")
             if isinstance(exc.reason, (TimeoutError, socket.timeout)):
                 if attempt < retries:
                     sleep(_retry_delay(None, attempt))

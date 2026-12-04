@@ -4,8 +4,8 @@ description: "A simulated oxygen-occupancy sweep directionally supports depth-re
 ---
 # Fact-checking an AI agent's claim about oxygen imaging in a nickelate superconductor
 
-**Reproducing:** *Direct imaging of residual oxygen disorder in an infinite-layer nickelate superlattice via multislice ptychography* (Yang et al., Nature Communications 16, 11076, 2025). DOI: 10.1038/s41467-025-67124-6
-**Type:** Paper reproduction
+**Reproducing:** *Direct imaging of residual oxygen disorder in an infinite-layer nickelate superlattice via multislice ptychography* (Yang et al., Nature Communications 16, 11076, 2025). DOI: 10.1038/s41467-025-67124-6 ·
+**Type:** Paper reproduction ·
 **System:** Polaris · **Status:** :material-file-document-check-outline: Completed for this scope
 
 <figure markdown>

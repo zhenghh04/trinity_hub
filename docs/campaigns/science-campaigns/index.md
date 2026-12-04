@@ -96,7 +96,7 @@ its scope and denominator without access to a private implementation repository.
 
     ---
 
-    DMRG matches exact full configuration interaction to nine decimal places, verified on three systems.
+    DMRG agrees with exact full configuration interaction to about 10⁻⁹ Hartree at equilibrium on three systems; Hartree–Fock fails by 0.6–0.8 Hartree at dissociation.
 
     [:octicons-arrow-right-24: Read the full campaign](c12-block2-n2.md)
 
@@ -132,7 +132,7 @@ its scope and denominator without access to a private implementation repository.
 
     [:octicons-arrow-right-24: Read the full campaign](t3-4-sic-phonons.md)
 
--   :material-check-decagram: **Verifying HPC applications actually run**
+-   :material-check-decagram: **Recording HPC application smoke checks**
 
     ---
 

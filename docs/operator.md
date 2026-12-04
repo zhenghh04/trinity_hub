@@ -31,7 +31,7 @@ super-ray: "the-token-super-ray-issued-to-us"
 ## Usage
 
 ```bash
-pip install pyyaml
+pip install -r requirements.txt
 
 # 1) Dry run — see exactly what would be POSTed (tokens redacted):
 python scripts/sync_to_trinity.py --trinity-url https://trinity-host --dry-run
@@ -73,6 +73,13 @@ A green probe means the agent answers. Ask the maintainer to flip their registry
 
 Re-running is safe: `POST /api/external-agents` upserts by id, so sync is the natural way to
 roll out registry updates (new agents, changed endpoints, added tokens).
+
+## Registry link-check failures
+
+The weekly `registry-links` GitHub Actions workflow checks public maintainer and skill-source
+links. Repository maintainers must review its scheduled results and investigate failures.
+Failures currently surface only as a failed Actions run; there is **no automatic issue or
+other notification channel**. Do not assume that a quiet week means a check ran or passed.
 
 ## Documentation toolchain lifecycle
 

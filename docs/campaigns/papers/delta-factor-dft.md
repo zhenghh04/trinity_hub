@@ -4,8 +4,8 @@ description: "A four-element DFT equation-of-state subset earns a 0.242 meV/atom
 ---
 # Do different DFT codes agree with each other? Testing 4 elements
 
-**Reproducing:** *Reproducibility in density functional theory calculations of solids* (Lejaeghere et al., Science 351, 2016). DOI: 10.1126/science.aad3000
-**Type:** Paper reproduction
+**Reproducing:** *Reproducibility in density functional theory calculations of solids* (Lejaeghere et al., Science 351, 2016). DOI: 10.1126/science.aad3000 ·
+**Type:** Paper reproduction ·
 **System:** Crux · **Status:** :material-scale-balance: Completed for this subset
 
 <figure markdown>

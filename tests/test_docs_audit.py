@@ -209,6 +209,9 @@ class FactualContentTests(unittest.TestCase):
         self.assertNotIn("49 of 65 recorded iteration failures", index)
         self.assertIn("C1–C7", index)
         self.assertNotIn("within 1% of experiment", index)
+        self.assertNotIn("to nine decimal places", index)
+        self.assertNotIn("Verifying HPC applications actually run", index)
+        self.assertIn("Recording HPC application smoke checks", index)
         self.assertIn("| C6b HACC | Perlmutter | 9 | 0 | 6", index)
         self.assertNotIn("agentic_workflows/blob", index)
         self.assertIn("Partial — runs completed; scientific interpretation unverified", trp)
@@ -407,6 +410,8 @@ class ContributorAndRegistryTests(unittest.TestCase):
         self.assertEqual(builder._cell("Agent | Skill"), "Agent \\| Skill")
         self.assertEqual(builder._cell("x-ray | materials"), "x-ray \\| materials")
         self.assertEqual(builder._cell("https://example.org/a|b"), "https://example.org/a\\|b")
+        self.assertEqual(builder._cell("First\nSecond\tThird"), "First Second Third")
+        self.assertEqual(builder._cell(r"A \| B"), r"A \\\| B")
 
 
 class PresentationAndMetadataTests(unittest.TestCase):
@@ -488,6 +493,16 @@ class PresentationAndMetadataTests(unittest.TestCase):
         self.assertIn("redirects:", config)
         self.assertIn("using-trinity/agents-and-rooms.md: using-trinity/hubs.md", config)
 
+    def test_paper_metadata_has_visible_field_separators(self):
+        for page in DOCS.glob("campaigns/papers/*.md"):
+            if page.name == "index.md":
+                continue
+            self.assertIn(
+                " ·\n**Type:** Paper reproduction ·\n**System:**",
+                page.read_text(),
+                page,
+            )
+
     def test_documentation_dependencies_and_material_eol_plan(self):
         requirements = [
             line.strip() for line in text("requirements.txt").splitlines()
@@ -498,6 +513,8 @@ class PresentationAndMetadataTests(unittest.TestCase):
         workflows = text(".github/workflows/validate.yml") + text(".github/workflows/pr-comment.yml")
         self.assertNotIn("pip install pyyaml jsonschema", workflows)
         operator = text("docs/operator.md")
+        self.assertIn("Repository maintainers must review", operator)
+        self.assertIn("no automatic issue", operator)
         self.assertIn("2027-05-05", operator)
         self.assertIn("Zensical", operator)
         self.assertIn("before 2027-04-15", operator)

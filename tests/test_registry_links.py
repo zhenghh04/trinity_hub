@@ -215,6 +215,21 @@ class RegistryLinkTests(unittest.TestCase):
         self.dns.assert_not_called()
         self.assertIs(connection.sock, tls_socket)
 
+    def test_dns_failures_retry_as_network_errors_not_policy_denials(self):
+        self.dns.side_effect = socket.gaierror("resolver unavailable")
+        sleep = Mock()
+        with patch.object(links, "_open_public") as opener:
+            result = links.check_url(
+                links.Target("dns", "https://example.com/"), retries=2, sleep=sleep
+            )
+        self.assertEqual(result.status, "error")
+        self.assertIn("DNS resolution failed", result.detail)
+        self.assertIn("after 3 attempts", result.detail)
+        self.assertNotIn("unsafe destination", result.detail)
+        self.assertEqual(self.dns.call_count, 3)
+        self.assertEqual(sleep.call_args_list, [call(1.0), call(2.0)])
+        opener.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
