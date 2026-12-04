@@ -114,10 +114,11 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
             # Python 3.12 stdlib integration, exercised by socket/TLS regression
             # tests in CI. Try only the already-validated addresses, in order.
             last_error = None
+            per_address_timeout = timeout / len(connect_addresses)
             for connect_address in connect_addresses:
                 try:
                     return create_connection(
-                        (connect_address, address[1]), timeout, source_address
+                        (connect_address, address[1]), per_address_timeout, source_address
                     )
                 except OSError as exc:
                     last_error = exc

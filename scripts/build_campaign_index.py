@@ -43,7 +43,7 @@ KIND_KEYS = (
 PAIR_RE = re.compile(r"\*\*([^*]+?):\*\*\s*([^·]*)")
 ICON_RE = re.compile(r":[a-z0-9_+-]+:\s*")
 STRONG_RE = re.compile(r"(\*\*|__)(.+?)\1")
-EMPHASIS_RE = re.compile(r"\*([^*]+)\*")
+EMPHASIS_RE = re.compile(r"(?<!\w)\*(?=\S)([^*]+?)(?<=\S)\*(?!\w)")
 UNDERSCORE_EMPHASIS_RE = re.compile(r"(?<!\w)_([^_]+)_(?!\w)")
 CODE_SPAN_RE = re.compile(r"`([^`]*)`")
 

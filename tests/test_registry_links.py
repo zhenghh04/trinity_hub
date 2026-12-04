@@ -208,8 +208,8 @@ class RegistryLinkTests(unittest.TestCase):
         self.assertEqual(
             create_connection.call_args_list,
             [
-                call(("2001:4860:4860::8888", 443), 4, None),
-                call(("93.184.216.34", 443), 4, None),
+                call(("2001:4860:4860::8888", 443), 2, None),
+                call(("93.184.216.34", 443), 2, None),
             ],
         )
         self.dns.assert_not_called()

@@ -92,6 +92,8 @@ class GeneratedDataTests(unittest.TestCase):
         )
         self.assertEqual(builder._clean("`__init__`"), "__init__")
         self.assertEqual(builder._clean("`a*b*c`"), "a*b*c")
+        self.assertEqual(builder._clean("5*3*2"), "5*3*2")
+        self.assertEqual(builder._clean("*emphasis*"), "emphasis")
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / "engineering" / "late-metadata.md"
             page.parent.mkdir()
@@ -219,8 +221,9 @@ class FactualContentTests(unittest.TestCase):
             "24 hours", "1–720 hours", '"cost_usd"', '"input_tokens"',
             "getpass.getpass", '"result_text":""', "no supported SSO-to-CLI token-copy",
             "non-sensitive contact-request issue",
-            'TRINITY_SESSION_JWT="$(python -', "export TRINITY_SESSION_JWT",
-            "only the JWT goes to captured stdout",
+            'TRINITY_SESSION_JWT="$(python3 -', "export TRINITY_SESSION_JWT",
+            "only the JWT goes to captured stdout", "unset TRINITY_SESSION_JWT",
+            "Login failed; no session JWT was set.",
         ):
             self.assertIn(phrase, page)
         self.assertNotIn("your-password", page)
@@ -230,7 +233,7 @@ class FactualContentTests(unittest.TestCase):
     def test_password_login_snippet_executes_with_mocked_endpoint(self):
         page = text("docs/using-trinity/api-access.md")
         match = re.search(
-            r"TRINITY_SESSION_JWT=\"\$\(python -c '\n(.*?)\n'\)\"",
+            r"TRINITY_SESSION_JWT=\"\$\(python3 -c '\n(.*?)\n'\)\"; then",
             page,
             re.S,
         )
@@ -322,6 +325,7 @@ class ContributorAndRegistryTests(unittest.TestCase):
                 if relative != ".github/PULL_REQUEST_TEMPLATE.md":
                     self.assertIn("build_registry_page.py", content)
         self.assertIn("127.0.0.1:8010", text("CONTRIBUTING.md"))
+        self.assertIn("dev_addr: 127.0.0.1:8010", text("mkdocs.yml"))
         self.assertNotIn("-a localhost:$(PORT)", text("Makefile"))
         spec = text("docs/agent-card-spec.md")
         self.assertIn("either `repo` or `url`", spec)
@@ -366,6 +370,13 @@ class ContributorAndRegistryTests(unittest.TestCase):
             "homepage": "https://example.org",
         })
         self.assertEqual(with_duplicate_homepage.count('href="https://example.org"'), 1)
+        with_email_contact = builder._agent_card({
+            "id": "example",
+            "name": "Example",
+            "maintainers": [{"contact": "team@example.org"}],
+        })
+        self.assertIn("team@example.org", with_email_contact)
+        self.assertNotIn('<a href="team@example.org"', with_email_contact)
 
 
 class PresentationAndMetadataTests(unittest.TestCase):
