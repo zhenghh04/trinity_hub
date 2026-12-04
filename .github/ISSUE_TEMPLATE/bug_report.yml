@@ -1,0 +1,76 @@
+name: Bug report
+description: Report a reproducible Trinity problem without sharing credentials or sensitive data.
+title: "[bug] <short summary>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a token**, password, private key, or any other secret here — this issue is public.
+        Redact credentials and sensitive data from every field and attachment. For security-reporting
+        guidance, see [Security & trust](../blob/main/docs/security.md).
+  - type: input
+    id: observed_at
+    attributes:
+      label: Observed at
+      description: Date and time, including your time zone.
+      placeholder: "2026-12-03 14:30 UTC"
+    validations: {required: true}
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: Include the browser name and version; write "CLI" or "API" if no browser was involved.
+      placeholder: "Firefox 145.0"
+    validations: {required: true}
+  - type: input
+    id: deployment_version
+    attributes:
+      label: Deployment and version
+      description: Hosted URL or local deployment, plus the version shown in Settings → About when available.
+      placeholder: "https://trinityscience.org — version from Settings → About"
+    validations: {required: true}
+  - type: input
+    id: facility
+    attributes:
+      label: Facility and system (optional)
+      description: Only if relevant, for example ALCF / Polaris. Do not include account credentials.
+      placeholder: "ALCF / Polaris"
+    validations: {required: false}
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the smallest sequence of actions that reproduces the problem, with secret-free example inputs.
+      placeholder: |
+        1. Open …
+        2. Select …
+        3. Observe …
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect Trinity to do?
+    validations: {required: true}
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include a redacted error message when available.
+      render: text
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs (optional)
+      description: Include only minimal relevant excerpts. Remove tokens, cookies, private paths, sensitive outputs, and personal data.
+      render: text
+    validations: {required: false}
+  - type: checkboxes
+    id: secrets_check
+    attributes:
+      label: Public-issue safety check
+      options:
+        - label: "I checked every field and attachment: this report contains no token, credential, secret, or sensitive data."
+          required: true

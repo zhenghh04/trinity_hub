@@ -1,3 +1,7 @@
+---
+description: "Explore documented Trinity runs for simulations, software builds, optimization, paper reproduction, debugging, and teamwork."
+---
+
 # What can Trinity do?
 
 This page lists what Trinity does today. Each capability links to a documented
@@ -76,6 +80,6 @@ Read a paper, rebuild the calculation, and compare against the published numbers
 - OLCF tokens expire and must be pasted in again by hand. See
   [Connecting facilities](credentials.md).
 - Long campaigns cost model tokens. Set daily and per-conversation caps under
-  [Usage & cost caps](usage-and-costs.md).
+  [Usage & limits](usage-and-costs.md).
 - Agents can be wrong. Expensive runs deserve **Plan** mode and a look at the
   evidence before you trust a number.

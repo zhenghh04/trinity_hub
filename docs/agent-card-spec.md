@@ -1,3 +1,6 @@
+---
+description: "Field reference for Trinity Hub registry descriptors and their relationship to runtime A2A Agent Cards."
+---
 # Field reference: registry entries & the A2A Agent Card
 
 There are **two related documents** in play. Don't confuse them:
@@ -21,7 +24,7 @@ This page documents the **registry entry**. For the A2A card fields, see
 | `id` | ✓ | string | `^[a-z0-9][a-z0-9-]*$`; unique; equals the filename; your `@mention` handle |
 | `name` | ✓ | string | Human-readable display name |
 | `owner` | ✓ | string | Organization or person responsible |
-| `maintainers` | ✓ | list | ≥1 `{github, contact}` — how a maintainer reaches you |
+| `maintainers` | ✓ | list | ≥1 object with at least one of `github` or `contact` — how a maintainer reaches you |
 | `type` | ✓ | enum | `external` (you host it) · `trinity-local` (ships with Trinity) |
 | `protocol` | ✓ | enum | `a2a` · `openai-chat` · `rest` · `trinity` |
 | `discovery` | ✓ | object | `card_url` **or** `endpoint` (HTTPS only); `card_url` preferred for `a2a` |
@@ -34,6 +37,10 @@ This page documents the **registry entry**. For the A2A card fields, see
 | `color` | – | string | Hex accent, e.g. `#0ea5e9` |
 | `status` | ✓ | enum | `pending` · `active` · `deprecated` |
 | `added` | ✓ | string | `YYYY-MM` you registered |
+
+Each maintainer object must contain at least one of `github` or `contact`; empty strings do
+not satisfy this requirement. Where no GitHub account is available, prefer a public HTTPS
+contact page (for example, a team or institutional page) over an email address.
 
 ### `discovery` object
 
@@ -62,7 +69,13 @@ out of band and stored only on the Trinity server. See [security.md](security.md
 ## Skill entry fields (`trinity.hub.skill/v1`)
 
 See [contribute-a-skill.md](contribute-a-skill.md) for the full template. Required:
-`schema, id, name, owner, maintainers, description, trigger, domains, source.repo, status, added`.
+`schema, id, name, owner, maintainers, description, trigger, domains, source, status, added`.
+Maintainers follow the same contact-only-capable model as agent entries.
+
+The source object accepts either `repo` or `url`. `path` is optional and identifies the skill's
+location within a repository. Optional `visibility` is `public` or `private`. A private source
+publishes capability metadata rather than a public copy of the implementation; the generated
+catalog displays `private source` and does not link to the implementation.
 
 ## Validation
 

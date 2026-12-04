@@ -94,12 +94,12 @@
   letter-spacing: 0.01em;
 }
 .md-typeset .md-button--primary {
-  background: linear-gradient(135deg, var(--tx-iris) 0%, var(--tx-iris-deep) 100%);
+  background: linear-gradient(135deg, #6d59f0 0%, var(--tx-iris-deep) 100%);
   border-color: transparent;
   box-shadow: 0 4px 14px rgba(124, 106, 247, 0.35);
 }
 .md-typeset .md-button--primary:hover {
-  background: linear-gradient(135deg, #8b7bf8 0%, var(--tx-iris) 100%);
+  background: linear-gradient(135deg, #6d59f0 0%, var(--tx-iris-deep) 100%);
   border-color: transparent;
   box-shadow: 0 6px 20px rgba(124, 106, 247, 0.45);
 }

@@ -1,3 +1,7 @@
+---
+description: "Configure your Trinity account, assistant, model providers, facility access, environment variables, exports, and schedules."
+---
+
 # Settings
 
 Open **Settings** at the bottom of the navigation rail (or press **⌘,**). The
@@ -53,7 +57,10 @@ panes are listed on the left. Here is what each one is for.
 
 ## Models & Providers
 
-![Models & Providers pane](../assets/screenshots/v2/settings_models.png)
+<figure markdown="1">
+![Models &amp; Providers pane in an isolated demo](../assets/screenshots/v2/settings_models.png)
+<figcaption>Isolated demo captured in a degraded or incompletely configured test state. These provider statuses are not evidence of healthy production operation.</figcaption>
+</figure>
 
 - **Default model** for new chats, or **Server default**.
 - **Connections:** cards for **Anthropic**, **OpenAI**, **Argo**,
@@ -68,7 +75,7 @@ own keys.
 ## Usage & limits
 
 Set **Daily limit** and **Per-conversation limit** caps on spending, and see
-**Spent today**. See [Usage & cost caps](usage-and-costs.md).
+**Spent today**. See [Usage & limits](usage-and-costs.md).
 
 ## HPC & Compute
 

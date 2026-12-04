@@ -1,3 +1,6 @@
+---
+description: "How the public Trinity Hub registry connects agent and skill descriptors to a running Trinity workspace."
+---
 # How Trinity Hub works
 
 Trinity Hub is a **registry**, not a runtime. It holds public descriptors of agents and

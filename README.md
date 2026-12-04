@@ -7,7 +7,7 @@ in shared rooms. **Trinity Hub** is the open front door to it: a place to **publ
 agent** so others can `@mention` it in a room, and to **share reusable skills**.
 
 You do not need to run Trinity to contribute. If your agent speaks the
-[A2A protocol](https://github.com/google/A2A) (or OpenAI-chat / plain REST), you can
+[A2A protocol](https://github.com/a2aproject/A2A) (or OpenAI-chat / plain REST), you can
 register it here and it becomes addressable inside Trinity rooms.
 
 ---
@@ -45,8 +45,11 @@ cp registry/agents/_TEMPLATE.yaml registry/agents/<your-agent-id>.yaml
 $EDITOR registry/agents/<your-agent-id>.yaml      # fill in name, discovery, protocol, skills
 
 python scripts/validate_registry.py               # check it passes the schema
+python scripts/build_index.py                     # refresh registry/INDEX.md
+python scripts/build_registry_page.py              # refresh docs/registry/index.md
 git checkout -b add-<your-agent-id>
-git commit -am "register <your-agent-id>" && git push
+git add registry/agents/<your-agent-id>.yaml registry/INDEX.md docs/registry/index.md
+git commit -m "register <your-agent-id>" && git push
 # open a Pull Request — CI re-validates; a maintainer reviews and merges
 ```
 

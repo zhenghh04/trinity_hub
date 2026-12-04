@@ -1,9 +1,12 @@
+---
+description: "Log-only remote debugging resolves four HACC build failures on Polaris before a 67-million-particle force calculation runs across four GPUs."
+---
 # Building a cosmology simulation code with no direct system access
 
 **Build + run:** HACC cosmology proxy application · **System:** Polaris · **Status:** :material-orbit: Completed
 
 <figure markdown>
-  ![hacc-build system schematic](../../assets/campaigns/hacc-build-system.png)
+  ![A cosmological N-body particle distribution.](../../assets/campaigns/hacc-build-system.png)
   <figcaption>A cosmological N-body particle distribution.</figcaption>
 </figure>
 
@@ -22,7 +25,7 @@ The environment-loading mechanism used by the job-submission API doesn't behave 
 ## Results
 
 <figure markdown>
-  ![hacc-build chart](../../assets/campaigns/hacc-build.png)
+  ![Every fix came from reading logs alone — no direct terminal access to the system.](../../assets/campaigns/hacc-build.png)
   <figcaption>Every fix came from reading logs alone — no direct terminal access to the system.</figcaption>
 </figure>
 

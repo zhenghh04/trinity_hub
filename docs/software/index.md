@@ -1,11 +1,15 @@
+---
+description: "Explore Trinity software recipes, system coverage, and functional smoke-test results from the generated software-card snapshot."
+---
 # Supported software
 
-*Auto-generated from Trinity's internal software cards on 2026-09-08T09:00:42Z. Do not edit
-by hand — regenerate with `scripts/build_software_dashboard.py`.*
+*Auto-generated from Trinity's software cards on 2026-12-04T05:41:32Z. Maintainers refresh
+this page from an authorized Trinity implementation checkout; it cannot be regenerated
+from the public Hub repository alone.*
 
 Trinity maintains verified build + run recipes ("software cards") for HPC
-applications across DOE systems. This dashboard shows **62 applications** with
-**263 recipes** across **10 systems**, and the **71 functional
+applications across DOE systems. This dashboard shows **63 applications** with
+**266 recipes** across **10 systems**, and the **71 functional
 smoke tests** (71 passing) that confirm an app doesn't just compile but
 produces a physically sensible result.
 
@@ -44,14 +48,18 @@ produces a physically sensible result.
   <noscript>This dashboard needs JavaScript. Raw data: <a href="software.json">software.json</a>.</noscript>
 </div>
 
-## Supported systems
+## Systems represented in this software-card snapshot
+
+This table describes recipe and smoke-test coverage, not whether your account can
+currently submit jobs. See [Running HPC jobs](../using-trinity/running-jobs.md#supported-systems)
+for the user-facing system inventory and its access qualifications.
 
 | System | Facility | Description | Recipes |
 |---|---|---|---|
-| **Aurora** | ALCF | 10,624-node Intel Data Center GPU Max Series exascale supercomputer at Argonne National… | 36 |
+| **Aurora** | ALCF | 10,624-node Intel Data Center GPU Max Series exascale supercomputer at Argonne National… | 37 |
 | **Crux** | ALCF | 256-node AMD EPYC CPU-only cluster at Argonne National Laboratory | 22 |
 | **Polaris** | ALCF | 560-node A100 GPU cluster at Argonne National Laboratory | 47 |
-| **Sirius** | ALCF | ALCF staging cluster | 16 |
+| **Sirius** | ALCF | ALCF staging cluster | 18 |
 | **Sophia** | ALCF | 24-node DGX A100 GPU cluster at Argonne National Laboratory | 11 |
 | **Sunspot** | ALCF | 128-node Intel Data Center GPU Max Series testbed for Aurora at Argonne National Labora… | 19 |
 | **Tara** | ALCF | ALCF Tara North — GH200 (Grace-Hopper) inference cluster; cabinet-isolated, max 112-nod… | 28 |

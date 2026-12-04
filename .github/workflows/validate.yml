@@ -2,7 +2,17 @@ name: validate-registry
 
 on:
   pull_request:
-    paths: ["registry/**", "schemas/**", "scripts/**", ".github/workflows/validate.yml"]
+    paths:
+      - "docs/**"
+      - "registry/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "tests/**"
+      - "overrides/**"
+      - "Makefile"
+      - "mkdocs.yml"
+      - "requirements.txt"
+      - ".github/workflows/validate.yml"
   push:
     branches: [main]
 
@@ -14,8 +24,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install deps
-        run: pip install pyyaml jsonschema
+      - name: Install locked dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m pip check
+      - name: Run offline regression tests
+        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
       - name: Validate registry entries against schemas
         run: python scripts/validate_registry.py
       - name: Check INDEX.md is up to date
@@ -32,5 +46,14 @@ jobs:
           if ! git diff --quiet -- docs/registry/index.md; then
             echo "::error::docs/registry/index.md is stale. Run 'python scripts/build_registry_page.py' and commit the result."
             git --no-pager diff -- docs/registry/index.md
+            exit 1
+          fi
+      - name: Check campaign index and home statistics are up to date
+        run: |
+          python scripts/build_campaign_index.py
+          python scripts/build_home_stats.py
+          if ! git diff --quiet -- docs/campaigns/campaigns.json docs/index.md; then
+            echo "::error::Campaign data or home statistics are stale. Run 'python scripts/build_campaign_index.py && python scripts/build_home_stats.py' and commit the result."
+            git --no-pager diff -- docs/campaigns/campaigns.json docs/index.md
             exit 1
           fi

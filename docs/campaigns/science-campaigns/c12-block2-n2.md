@@ -1,9 +1,12 @@
+---
+description: "Block2 DMRG maps N2 dissociation and matches exact equilibrium references within 1.8×10⁻⁹ Hartree on Aurora, Crux, and Frontier."
+---
 # Breaking a nitrogen molecule apart, three ways, across three supercomputers
 
 **System(s):** Aurora, Crux & Frontier · **Code:** block2 (DMRG) · **Outcome:** :material-molecule: Success
 
 <figure markdown>
-  ![c12-block2-n2 system schematic](../../assets/campaigns/c12-block2-n2-system.png)
+  ![A nitrogen molecule's triple bond, bound and dissociated.](../../assets/campaigns/c12-block2-n2-system.png)
   <figcaption>A nitrogen molecule's triple bond, bound and dissociated.</figcaption>
 </figure>
 
@@ -20,11 +23,11 @@ Breaking a nitrogen molecule's very strong triple bond is a classic hard test fo
 ## Results
 
 <figure markdown>
-  ![c12-block2-n2 chart](../../assets/campaigns/c12-block2-n2.png)
+  ![DMRG stays exact at dissociation where a simpler mean-field method breaks down by ~9 orders of magnitude.](../../assets/campaigns/c12-block2-n2.png)
   <figcaption>DMRG stays exact at dissociation where a simpler mean-field method breaks down by ~9 orders of magnitude.</figcaption>
 </figure>
 
-- DMRG matched the numerically exact reference method to within 1.8×10⁻⁹ Hartree at the equilibrium bond length — essentially exact agreement.
+- At the equilibrium bond length, DMRG's differences from the numerically exact reference were 1.8×10⁻⁹ Hartree on Aurora, 1.1×10⁻⁹ Hartree on Crux, and 1.5×10⁻⁹ Hartree on Frontier.
 - A simpler mean-field method (Hartree-Fock) was shown to fail by 0.6–0.8 Hartree at full dissociation, the expected qualitative breakdown this study set out to demonstrate.
 - Successfully run and cross-checked on three different systems (Aurora, Crux, Frontier), confirming portability of the method across facilities.
 

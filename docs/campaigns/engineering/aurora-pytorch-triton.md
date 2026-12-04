@@ -1,9 +1,12 @@
+---
+description: "PyTorch and Intel-GPU Triton builds pass 8 of 9 Aurora checks and isolate the GPU work-grid patterns that still trigger a known compiler bug."
+---
 # Building a GPU compiler stack — and confirming a known Intel compiler bug still exists
 
 **Build + diagnosis:** PyTorch + Triton compiler, Intel GPU backend · **System:** Aurora · **Status:** :material-bug-outline: Completed
 
 <figure markdown>
-  ![aurora-pytorch-triton system schematic](../../assets/campaigns/aurora-pytorch-triton-system.png)
+  ![A GPU feeding a compiled neural network.](../../assets/campaigns/aurora-pytorch-triton-system.png)
   <figcaption>A GPU feeding a compiled neural network.</figcaption>
 </figure>
 
@@ -22,7 +25,7 @@ Along the way, a subtlety in the compiler's own internals meant an initial quick
 ## Results
 
 <figure markdown>
-  ![aurora-pytorch-triton chart](../../assets/campaigns/aurora-pytorch-triton.png)
+  ![Just-in-time compilation delivers a modest, real speedup on top of a working build.](../../assets/campaigns/aurora-pytorch-triton.png)
   <figcaption>Just-in-time compilation delivers a modest, real speedup on top of a working build.</figcaption>
 </figure>
 

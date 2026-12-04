@@ -5,7 +5,7 @@ One YAML file per skill, named `<id>.yaml`, validated against
 
 A skill is a reusable capability an agent *loads* — it has no endpoint and is not a
 conversational participant (that's an [agent](../agents/)). The entry here is a **pointer** to
-where the skill actually lives (`source.repo`).
+where the skill actually lives (`source.repo` or `source.url`).
 
 ## Add yours
 
@@ -14,6 +14,7 @@ cp _TEMPLATE.yaml <your-id>.yaml
 $EDITOR <your-id>.yaml
 python ../../scripts/validate_registry.py
 python ../../scripts/build_index.py            # refresh ../INDEX.md
+python ../../scripts/build_registry_page.py     # refresh ../../docs/registry/index.md
 ```
 
 Then open a PR. Full guide: **[../../docs/contribute-a-skill.md](../../docs/contribute-a-skill.md)**.
@@ -22,7 +23,9 @@ Then open a PR. Full guide: **[../../docs/contribute-a-skill.md](../../docs/cont
 
 - Filename **must** equal `id`.
 - **No secrets.** Never commit keys/tokens; list them as `requirements:` instead.
-- `source.repo` must be an **HTTPS** URL.
+- `source.repo` or `source.url` must be an **HTTPS** URL; `source.path` is optional with `repo`.
+- Optional `source.visibility` is `public` or `private`. Private sources publish capability
+  metadata, not a public implementation copy.
 - Files starting with `_` are ignored by the validator/index.
 
 ## Examples

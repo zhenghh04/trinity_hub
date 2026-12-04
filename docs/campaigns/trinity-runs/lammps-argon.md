@@ -1,9 +1,12 @@
+---
+description: "Trinity catches its own supercritical-fluid setup, reruns LAMMPS argon near 90 K, and verifies liquid-like density and pressure on Polaris."
+---
 # Liquid argon MD — catching its own supercritical-fluid mistake
 
 **System:** Polaris · **Type:** Molecular dynamics (LAMMPS) · **Outcome:** :material-bug-outline: Success, self-corrected
 
 <figure markdown>
-  ![lammps-argon system schematic](../../assets/campaigns/lammps-argon-system.png)
+  ![Argon atoms in a simulation box.](../../assets/campaigns/lammps-argon-system.png)
   <figcaption>Argon atoms in a simulation box.</figcaption>
 </figure>
 
@@ -22,7 +25,7 @@ After the run completed, prompted to double check the result, Trinity caught a r
 ## Results
 
 <figure markdown>
-  ![lammps-argon chart](../../assets/campaigns/lammps-argon.png)
+  ![The first attempt landed above argon's critical temperature; the corrected run didn't.](../../assets/campaigns/lammps-argon.png)
   <figcaption>The first attempt landed above argon's critical temperature; the corrected run didn't.</figcaption>
 </figure>
 

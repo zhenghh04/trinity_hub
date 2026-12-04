@@ -8,4 +8,4 @@ contact_links:
     about: Share a reusable capability that any Trinity agent can load.
   - name: Security / report a problem
     url: https://github.com/zhenghh04/trinity_hub/blob/main/docs/security.md
-    about: Auth model, the no-secrets rule, and how to report a leaked credential privately.
+    about: Auth model, the no-secrets rule, and how to request contact without posting sensitive details.

@@ -1,3 +1,6 @@
+---
+description: "Nine trace-backed Trinity chat campaigns span DFT, molecular dynamics, ML storage benchmarking, GPU builds, and cross-facility infrastructure verification."
+---
 # Trinity science campaigns
 
 These are real campaigns run end-to-end through Trinity's chat interface — DFT, molecular dynamics, ML benchmarking, and infrastructure verification — each backed by a full execution trace and, for auditability, a plain-language scientist report.

@@ -1,3 +1,6 @@
+---
+description: "Trinity Hub credential boundaries, automated registry checks, HTTPS rules, and security-reporting guidance."
+---
 # Security model
 
 Trinity Hub is a **public** registry. Treat everything in it as world-readable. This page
@@ -5,9 +8,18 @@ explains how authentication and trust work, and what you must never do.
 
 ## The golden rule: no secrets in the registry
 
-Never commit a bearer token, API key, password, private endpoint, or `.env` file. The schema
-intentionally has **no token field**. CI and reviewers will reject anything secret-shaped, and
-`.gitignore` blocks common secret files — but the responsibility is yours.
+Never commit a bearer token, API key, password, private endpoint, or `.env` file.
+The registry schemas disallow undeclared fields, so a credential placed at
+`auth.token` is rejected rather than stored. `.gitignore` blocks common secret
+files, but the responsibility for keeping secrets out is still yours.
+
+The local `validate_registry.py` secret check is deliberately limited: it scans
+lines in **non-underscore YAML files** directly under `registry/agents/` and
+`registry/skills/` for common secret-assignment names and private-key PEM markers.
+It does **not** scan every file, nested directory, data format, or possible secret
+encoding. Separately, **GitHub secret scanning** and **push protection** cover the
+secret patterns those GitHub features support; neither layer is a guarantee that
+every leaked secret will be detected.
 
 If you accidentally commit a secret: **rotate it immediately** on your side (it must be assumed
 public the moment it's pushed), then open a PR removing it and notify a maintainer to help
@@ -35,9 +47,16 @@ The second never touches your agent.
 
 ## Transport
 
-All registered URLs must be **HTTPS**. Trinity sends conversation transcripts to your endpoint,
-so the channel must be encrypted end to end (terminate TLS at your proxy if needed). HTTP
-entries are rejected at review.
+**JSON Schema enforces** an `https://` prefix for the registered transport fields
+it covers: agent `discovery.card_url`, agent `discovery.endpoint`, agent
+`homepage`, and skill `source.repo` or `source.url`.
+This validation does not test the endpoint’s live TLS configuration. It also does
+not inspect certificate chains, redirects, or runtime behavior.
+
+Trinity sends conversation transcripts to your endpoint, so the actual connection
+must still be encrypted end to end (terminate TLS at your proxy if needed). Schema
+validation is a registry-input check, not a substitute for reviewing and testing
+the deployed service.
 
 ## Trust expectations for your agent
 
@@ -53,7 +72,11 @@ entries are rejected at review.
 
 ## Reporting a security problem
 
-For anything sensitive — a leaked credential in a PR, a malicious or hijacked endpoint, an
-agent exfiltrating data — **do not** open a public issue with details. Open a minimal issue
-asking a maintainer to contact you, or reach the Trinity Agent Hub team directly, and we'll
-take it from there (including removing or deprecating an entry immediately if warranted).
+There is currently **no monitored private reporting channel** for this public hub.
+Do not put sensitive details—such as a leaked credential, exploit steps, private
+endpoints, or evidence of data exfiltration—into a public issue. Instead, open a
+[minimal, non-sensitive public contact-request issue](https://github.com/zhenghh04/trinity_hub/issues/new)
+that only asks a maintainer to contact you; do not include the sensitive report
+itself. This is an interim
+process, not a confidential advisory channel. Rotate any exposed credential
+immediately rather than waiting for a reply.

@@ -1,3 +1,7 @@
+---
+description: "Browse AgentHub, WorkflowHub, and SkillHub, launch reusable procedures, and inspect Trinity's knowledge and provenance."
+---
+
 # Agents, skills & workflows
 
 Trinity doesn't improvise every step. Its agents draw on three catalogs, all of

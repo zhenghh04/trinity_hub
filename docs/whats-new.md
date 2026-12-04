@@ -1,3 +1,6 @@
+---
+description: "A dated timeline of new Trinity features and documentation, with an RSS feed for release updates."
+---
 # What's new
 
 Dates below are when each feature reached the production Trinity server.

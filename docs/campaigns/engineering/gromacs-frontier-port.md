@@ -1,9 +1,12 @@
+---
+description: "A work-in-progress GROMACS Frontier port gains 2.29× on one GPU but remains slower than CPU at production scale without proper multi-GPU distribution."
+---
 # Adding GPU support to GROMACS on Frontier — a work in progress
 
 **Port:** CPU-only GROMACS → GPU-accelerated (AMD MI250X) · **System:** Frontier · **Status:** :material-sync: In progress
 
 <figure markdown>
-  ![gromacs-frontier-port system schematic](../../assets/campaigns/gromacs-frontier-port-system.png)
+  ![A box of water molecules.](../../assets/campaigns/gromacs-frontier-port-system.png)
   <figcaption>A box of water molecules.</figcaption>
 </figure>
 
@@ -22,7 +25,7 @@ The backend that does build and run is an older, deprecated GPU standard (OpenCL
 ## Results
 
 <figure markdown>
-  ![gromacs-frontier-port chart](../../assets/campaigns/gromacs-frontier-port.png)
+  ![An honest result: a real win at small scale, and a real regression once work is spread across GPUs.](../../assets/campaigns/gromacs-frontier-port.png)
   <figcaption>An honest result: a real win at small scale, and a real regression once work is spread across GPUs.</figcaption>
 </figure>
 

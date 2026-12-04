@@ -1,3 +1,7 @@
+---
+description: "Create expiring read-only session links, control what external viewers see, and revoke shared access when needed."
+---
+
 # Share a read-only link
 
 A **share link** lets anyone view a session's conversation in their browser,
@@ -14,11 +18,16 @@ credentials.
 3. In the **Share** dialog, click **Generate link**.
 4. Click the copy icon next to the URL and send it.
 
-![Share dialog showing a link, its expiry date, and "Revoke all links"](../assets/screenshots/v2/share_dialog_crop.png){ width="520" }
+The dialog has three relevant fields or controls:
 
-The dialog shows when the link expires. By default links expire after
-**7 days**. A link with no expiry shows *"No expiry — link is permanent until
-revoked."*
+- **Share URL:** the generated read-only address. Its URL shape is
+  `https://trinityscience.org/share/<token>`, where `<token>` is a placeholder for
+  a newly generated value. This is a non-functional example, not a real link or
+  token.
+- **Expiry:** when the link stops working. By default links expire after **7
+  days**. A link with no expiry shows *"No expiry — link is permanent until
+  revoked."*
+- **Revoke all links:** invalidates every share link for this session.
 
 ## What viewers see
 

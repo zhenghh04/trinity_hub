@@ -1,9 +1,12 @@
+---
+description: "A LAMMPS heating ramp locates copper's solid-liquid discontinuity near 1,590 K and explains the expected bulk-crystal superheating artifact."
+---
 # Copper's melting point via a heating-ramp simulation
 
 **System(s):** Polaris · **Code:** LAMMPS · **Outcome:** :material-thermometer: Success
 
 <figure markdown>
-  ![t3-1-cu-melting system schematic](../../assets/campaigns/t3-1-cu-melting-system.png)
+  ![Copper atoms: ordered in the solid, disordered in the liquid.](../../assets/campaigns/t3-1-cu-melting-system.png)
   <figcaption>Copper atoms: ordered in the solid, disordered in the liquid.</figcaption>
 </figure>
 
@@ -20,7 +23,7 @@ Unlike the discrete-temperature argon study, this campaign heated a copper cryst
 ## Results
 
 <figure markdown>
-  ![t3-1-cu-melting chart](../../assets/campaigns/t3-1-cu-melting.png)
+  ![The simulated bulk crystal superheats past the true melting point — an expected artifact with no surface to nucleate melting.](../../assets/campaigns/t3-1-cu-melting.png)
   <figcaption>The simulated bulk crystal superheats past the true melting point — an expected artifact with no surface to nucleate melting.</figcaption>
 </figure>
 

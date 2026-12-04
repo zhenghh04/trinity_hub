@@ -37,7 +37,7 @@ def _load(kind: str) -> list[dict]:
 
 def _maint(e: dict) -> str:
     m = (e.get("maintainers") or [{}])[0]
-    return m.get("github", "—")
+    return m.get("github") or m.get("contact") or "—"
 
 
 def main() -> int:
@@ -67,7 +67,10 @@ def main() -> int:
               "| id | name | domains | status | source |",
               "|---|---|---|---|---|"]
     for e in skills:
-        src = (e.get("source") or {}).get("repo") or (e.get("source") or {}).get("url", "")
+        source = e.get("source") or {}
+        src = "private source" if source.get("visibility") == "private" else (
+            source.get("repo") or source.get("url", "")
+        )
         lines.append("| `{id}` | {name} | {domains} | {status} | {src} |".format(
             id=e["id"], name=e.get("name", ""),
             domains=", ".join(e.get("domains") or []),

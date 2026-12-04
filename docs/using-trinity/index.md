@@ -1,10 +1,14 @@
+---
+description: "Navigate Trinity's rail, session sidebar, chat header, and keyboard shortcuts, and understand session status colors."
+---
+
 # Tour of the interface
 
 Trinity has three columns: the **navigation rail** on the far left, a
 **list** for the current view (your sessions, rooms, or settings), and the
 **main area**.
 
-![Trinity chat view](../assets/screenshots/v2/chat_result.png)
+![Chat welcome view showing the navigation rail, session sidebar, and main example-task area](../assets/screenshots/v2/chat_welcome.png)
 
 ## The navigation rail
 
@@ -42,7 +46,7 @@ for more room.
 | **Provenance** | Campaign traces and decision records. |
 | **Review** | Campaign reports that scientists review and comment on. See [Scientist review](../collaborate/reviews.md). Shown only when enabled for your account. |
 | **Activity** | Every agent Trinity delegated to or called across your sessions. |
-| **Usage** | Your token use and cost over time. See [Usage & cost caps](usage-and-costs.md). |
+| **Usage** | Your token use and cost over time. See [Usage & limits](usage-and-costs.md). |
 
 At the bottom are **Settings** ([guide](settings.md)) and **Log out**.
 Administrators also see **Admin** and **Tests**.

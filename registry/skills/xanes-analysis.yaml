@@ -13,7 +13,8 @@ maintainers:
 description: >-
   Predict and benchmark Ti K-edge XANES spectra with LightshowAI and Materials Project,
   including Pearson/Spearman/cosine similarity metrics and energy-shift optimization
-  against experimental standards.
+  against experimental standards. The implementation is private; this entry publishes
+  capability metadata, not a public copy of the skill.
 
 trigger: >-
   "predict XANES for <material>", "benchmark XANES", "Ti K-edge spectrum", "compare XANES to experiment".
@@ -31,6 +32,7 @@ source:
   repo: https://github.com/zhenghh04/trinity
   path: .claude/skills/xanes-analysis
   license: MIT
+  visibility: private
 
 status: active
 added: "2026-06"

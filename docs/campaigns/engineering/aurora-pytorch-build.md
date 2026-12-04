@@ -1,9 +1,12 @@
+---
+description: "After abandoning a failed toolchain, 23 build iterations produce Intel-GPU PyTorch on Aurora, validated across precisions and distributed backends."
+---
 # Building PyTorch from source for Intel GPUs — 23 iterations to a working build
 
 **Build:** PyTorch source → Intel GPU (SYCL) build · **System:** Aurora · **Status:** :material-cpu-64-bit: Completed
 
 <figure markdown>
-  ![aurora-pytorch-build system schematic](../../assets/campaigns/aurora-pytorch-build-system.png)
+  ![A GPU feeding a neural network.](../../assets/campaigns/aurora-pytorch-build-system.png)
   <figcaption>A GPU feeding a neural network.</figcaption>
 </figure>
 
@@ -18,7 +21,7 @@ The first approach, following the documented compiler configuration, hit a wall 
 ## Results
 
 <figure markdown>
-  ![aurora-pytorch-build chart](../../assets/campaigns/aurora-pytorch-build.png)
+  ![One failed toolchain, then 23 iterations on a second approach, to a working build.](../../assets/campaigns/aurora-pytorch-build.png)
   <figcaption>One failed toolchain, then 23 iterations on a second approach, to a working build.</figcaption>
 </figure>
 

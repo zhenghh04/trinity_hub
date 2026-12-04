@@ -1,10 +1,14 @@
+---
+description: "A four-element DFT equation-of-state subset earns a 0.242 meV/atom mean consistency score while disclosing reference limits and an iron outlier."
+---
 # Do different DFT codes agree with each other? Testing 4 elements
 
 **Reproducing:** *Reproducibility in density functional theory calculations of solids* (Lejaeghere et al., Science 351, 2016). DOI: 10.1126/science.aad3000
+**Type:** Paper reproduction
 **System:** Crux · **Status:** :material-scale-balance: Completed for this subset
 
 <figure markdown>
-  ![delta-factor-dft system schematic](../../assets/campaigns/delta-factor-dft-system.png)
+  ![Four different crystal structures, one per element tested.](../../assets/campaigns/delta-factor-dft-system.png)
   <figcaption>Four different crystal structures, one per element tested.</figcaption>
 </figure>
 
@@ -19,7 +23,7 @@ Equation-of-state calculations (energy vs. volume) were run for aluminum, silico
 ## Results
 
 <figure markdown>
-  ![delta-factor-dft chart](../../assets/campaigns/delta-factor-dft.png)
+  ![Iron — the paper's own flagged hardest case — shows the largest deviation, exactly as expected.](../../assets/campaigns/delta-factor-dft.png)
   <figcaption>Iron — the paper's own flagged hardest case — shows the largest deviation, exactly as expected.</figcaption>
 </figure>
 

@@ -1,3 +1,6 @@
+---
+description: "Operator guide for syncing registry agents into Trinity, verifying them, and planning documentation-toolchain migrations."
+---
 # For Trinity operators: sync the registry into your server
 
 The registry is a curated list of *public descriptors*. To make those agents actually
@@ -70,3 +73,26 @@ A green probe means the agent answers. Ask the maintainer to flip their registry
 
 Re-running is safe: `POST /api/external-agents` upserts by id, so sync is the natural way to
 roll out registry updates (new agents, changed endpoints, added tokens).
+
+## Documentation toolchain lifecycle
+
+The documentation build uses the fully pinned Python 3.12 environment in
+`requirements.txt`. Refresh that lock only in a deliberate dependency-change PR, then run
+`python -m pip check`, the offline unit tests, the strict production build, and the internal
+link checker. Python pins do not make system libraries, GitHub Actions images, remote fonts,
+or social-card network inputs immutable.
+
+**Material for MkDocs reaches end of life on 2027-05-05.** Retain the pinned Material build
+while evaluating [Zensical](https://zensical.org/), the successor from the same team; do not
+replace the production toolchain in a content-only change.
+
+1. **Through January 2027:** create a non-deploying Zensical preview and a parity checklist.
+2. **During Q1 2027:** compare light/dark styling, navigation, search, social cards, custom
+   JavaScript, metadata, redirects, robots, and sitemap output. Keep the pinned Material
+   workflow as the rollback path. A successful build alone is insufficient because unsupported
+   plugins can be ignored.
+3. **By 2027-03-31:** resolve template and CLI differences and complete visual and behavioral
+   parity checks, including custom `overrides/` and instant navigation.
+4. Complete the production cutover **before 2027-04-15**, only after those checks pass and a
+   Material rollback artifact is retained. This leaves time for production observation before
+   the May EOL date.

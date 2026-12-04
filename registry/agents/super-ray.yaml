@@ -9,8 +9,7 @@ name: Super Ray
 owner: APS / Argonne X-ray Microscopy Group
 
 maintainers:
-  - github: aps-xray
-    contact: https://www.aps.anl.gov
+  - contact: https://www.aps.anl.gov
 
 type: external
 protocol: a2a

@@ -1,9 +1,12 @@
+---
+description: "From the single prompt to show PV=NRT, Trinity designs five LAMMPS gas-density runs that reproduce near-ideal behavior and real-gas deviations."
+---
 # Designing a physics experiment from a single sentence
 
 **Automation / physics verification:** LAMMPS ideal-gas-law check · **System:** Polaris · **Status:** :material-gas-cylinder: Completed
 
 <figure markdown>
-  ![lammps-pvnrt system schematic](../../assets/campaigns/lammps-pvnrt-system.png)
+  ![Gas molecules in a simulation box.](../../assets/campaigns/lammps-pvnrt-system.png)
   <figcaption>Gas molecules in a simulation box.</figcaption>
 </figure>
 
@@ -20,7 +23,7 @@ It also had to self-correct two job-submission failures caused by a scheduling-A
 ## Results
 
 <figure markdown>
-  ![lammps-pvnrt chart](../../assets/campaigns/lammps-pvnrt.png)
+  ![Near-ideal at low density, with the expected real-gas deviation appearing at higher density.](../../assets/campaigns/lammps-pvnrt.png)
   <figcaption>Near-ideal at low density, with the expected real-gas deviation appearing at higher density.</figcaption>
 </figure>
 

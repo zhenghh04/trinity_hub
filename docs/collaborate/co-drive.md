@@ -1,3 +1,7 @@
+---
+description: "Invite Drivers or Viewers into a live Trinity session, understand credential implications, and manage shared access."
+---
+
 # Co-drive a session
 
 **Co-driving** lets other Trinity users join one of your live chat sessions. A
@@ -5,11 +9,15 @@
 steering wheel of a running analysis: everyone sees the same transcript and
 running work.
 
-!!! warning "Co-drivers use your credentials"
-    Every turn in a co-driven session runs with the **session owner's** model,
-    facility credentials, and allocation, including turns a Driver starts. Give
-    **Driver** access only to people you would trust with your allocation. Use
-    **Viewer** when watching is enough. Every co-drive action is audited.
+!!! warning "Co-drivers can direct work with your credentials"
+    Every Driver-started turn executes with the **session owner's effective
+    environment**, including the owner's model, facility credentials, allocation,
+    `GITHUB_TOKEN`, and `GH_TOKEN`. Those environment variables are **not** copied
+    into the Driver's own Settings, but the Driver's prompts can direct tools that
+    use them—including `gh` and `git`—against repositories the owner can access.
+    Grant **Driver** only when you trust that indirect use of your credentials and
+    allocation; use **Viewer** when watching is enough. Every co-drive action is
+    audited.
 
 ## Invite someone (session owner)
 
@@ -50,6 +58,11 @@ Click the session to open it in the **co-drive pane**:
   currently running."*
 - **Drivers** type in **Drive this session…** and press **Send** (or Enter).
 - **Viewers** see **View-only access** instead of a message box.
+
+!!! note "Co-drive Viewer is session-scoped"
+    A co-drive **Viewer** can watch this shared session; this is not the same as the platform **viewer** role.
+    Co-drive access applies only to this session, while the platform role controls
+    account-wide capabilities such as tool execution and job submission.
 
 ## How turns work
 

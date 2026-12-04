@@ -1,9 +1,12 @@
+---
+description: "MATEY reaches four-GPU training on Polaris without model-code changes, after scheduler, network, and GPU-selection fixes in its launch infrastructure."
+---
 # Porting a spatiotemporal foundation model from AMD to NVIDIA GPUs — in under an hour
 
 **Port:** AMD ROCm / Slurm (Frontier) → NVIDIA CUDA / PBS (Polaris) · **System:** Polaris · **Status:** :material-sync: Completed
 
 <figure markdown>
-  ![matey-port system schematic](../../assets/campaigns/matey-port-system.png)
+  ![A spatiotemporal field with an attention mechanism over it.](../../assets/campaigns/matey-port-system.png)
   <figcaption>A spatiotemporal field with an attention mechanism over it.</figcaption>
 </figure>
 
@@ -22,7 +25,7 @@ The entire process — from first looking at the codebase to a working multi-GPU
 ## Results
 
 <figure markdown>
-  ![matey-port chart](../../assets/campaigns/matey-port.png)
+  ![Train and validation loss track each other closely — no sign of overfitting after the port.](../../assets/campaigns/matey-port.png)
   <figcaption>Train and validation loss track each other closely — no sign of overfitting after the port.</figcaption>
 </figure>
 

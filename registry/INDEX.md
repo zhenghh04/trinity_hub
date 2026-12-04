@@ -7,14 +7,14 @@
 
 | id | name | domains | protocol | status | maintainer |
 |---|---|---|---|---|---|
-| `super-ray` | Super Ray | x-ray-microscopy, ptychography, xrf-tomography | a2a | pending | aps-xray |
+| `super-ray` | Super Ray | x-ray-microscopy, ptychography, xrf-tomography | a2a | pending | https://www.aps.anl.gov |
 
 ## Skills
 
 | id | name | domains | status | source |
 |---|---|---|---|---|
-| `ptychohub-knowledge` | PtychoHub Knowledge | ptychography, x-ray-microscopy, electron-microscopy, coherent-diffractive-imaging, scientific-literature | experimental | https://www.ptychohub.com/api/v1/skills/ptychohub-knowledge |
-| `xanes-analysis` | XANES Analysis | materials-science, xanes, spectroscopy | active | https://github.com/zhenghh04/trinity |
+| `ptychohub-knowledge` | PtychoHub Knowledge | ptychography, x-ray-microscopy, electron-microscopy, coherent-diffractive-imaging, scientific-literature | active | https://www.ptychohub.com/api/v1/skills/ptychohub-knowledge |
+| `xanes-analysis` | XANES Analysis | materials-science, xanes, spectroscopy | active | private source |
 
 ---
 Add an agent: [docs/register-an-agent.md](../docs/register-an-agent.md) · Add a skill: [docs/contribute-a-skill.md](../docs/contribute-a-skill.md)

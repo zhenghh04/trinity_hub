@@ -1,9 +1,12 @@
+---
+description: "Chai-1 runs end-to-end protein-structure inference on an Aurora Intel GPU after fixes for CPU-only package selection, networking, and scheduling."
+---
 # Getting a lightweight protein-folding model running on Aurora
 
 **Port:** PyTorch/CUDA fork → PyTorch/Intel XPU · **System:** Aurora · **Status:** :material-dna: Completed
 
 <figure markdown>
-  ![chai-lab-aurora system schematic](../../assets/campaigns/chai-lab-aurora-system.png)
+  ![A folded peptide structure, schematically.](../../assets/campaigns/chai-lab-aurora-system.png)
   <figcaption>A folded peptide structure, schematically.</figcaption>
 </figure>
 
@@ -20,7 +23,7 @@ This is a more modest deployment story than the deep porting efforts elsewhere i
 ## Results
 
 <figure markdown>
-  ![chai-lab-aurora chart](../../assets/campaigns/chai-lab-aurora.png)
+  ![A full structure prediction completes in under 20 seconds once the model is warm.](../../assets/campaigns/chai-lab-aurora.png)
   <figcaption>A full structure prediction completes in under 20 seconds once the model is warm.</figcaption>
 </figure>
 

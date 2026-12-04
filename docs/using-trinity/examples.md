@@ -1,3 +1,7 @@
+---
+description: "Copy adaptable prompts for HPC status, simulations, builds, performance analysis, data movement, debugging, and paper reproduction."
+---
+
 # Example prompts
 
 Copy a prompt, change the details in *italics*, and send it. Good prompts say

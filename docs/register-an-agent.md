@@ -1,3 +1,6 @@
+---
+description: "Publish an Agent Card and register the descriptor needed to make an external agent callable in Trinity rooms."
+---
 # Register an agent
 
 This guide takes you from "I have an agent" to "it answers in Trinity rooms as `@your-agent`."
@@ -48,13 +51,19 @@ status: pending                    # pending | active | deprecated
 added: "2026-06"
 ```
 
-Then validate, refresh the index, and open a PR:
+Each maintainer must provide at least one of `github` or `contact`. If there is no GitHub
+account, prefer a public HTTPS contact page where one is available.
+
+Then validate, refresh both generated catalogs, and open a PR:
 
 ```bash
 pip install pyyaml jsonschema
 python scripts/validate_registry.py
-python scripts/build_index.py
-git checkout -b add-<id> && git commit -am "register <id>" && git push -u origin add-<id>
+python scripts/build_index.py                   # refresh registry/INDEX.md
+python scripts/build_registry_page.py            # refresh docs/registry/index.md
+git checkout -b add-<id>
+git add registry/agents/<id>.yaml registry/INDEX.md docs/registry/index.md
+git commit -m "register <id>" && git push -u origin add-<id>
 ```
 
 > **Never put a token in this file.** There is no token field. Credentials are exchanged out

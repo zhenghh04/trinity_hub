@@ -1,9 +1,12 @@
+---
+description: "A MOOSE/libCEED Intel-GPU port bypasses the framework's per-element loop for a 209.7× core kernel speedup, while an intermittent four-process crash remains open."
+---
 # Porting a multiphysics finite-element framework across GPU vendors — and a 209x kernel speedup
 
 **Port:** CUDA (NVIDIA A100, Polaris) → SYCL/oneAPI (Intel GPU, Sunspot) · **System:** Sunspot · **Status:** :material-chip: Completed
 
 <figure markdown>
-  ![moose-libceed system schematic](../../assets/campaigns/moose-libceed-system.png)
+  ![A finite-element mesh with a diffusing field.](../../assets/campaigns/moose-libceed-system.png)
   <figcaption>A finite-element mesh with a diffusing field.</figcaption>
 </figure>
 
@@ -22,7 +25,7 @@ The bigger challenge was architectural: the framework's own internal design fire
 ## Results
 
 <figure markdown>
-  ![moose-libceed chart](../../assets/campaigns/moose-libceed.png)
+  ![Bypassing the framework's own per-element loop was worth far more than the GPU port itself.](../../assets/campaigns/moose-libceed.png)
   <figcaption>Bypassing the framework's own per-element loop was worth far more than the GPU port itself.</figcaption>
 </figure>
 

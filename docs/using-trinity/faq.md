@@ -1,3 +1,7 @@
+---
+description: "Troubleshoot Trinity accounts, facility connections, jobs, chat controls, collaboration, spending limits, and known issues."
+---
+
 # FAQ & troubleshooting
 
 ## Accounts and access
@@ -24,8 +28,10 @@
 ## Facilities and jobs
 
 ??? question "Which systems can Trinity use?"
-    ALCF Polaris, Aurora, Crux, Sophia, and Sirius; NERSC Perlmutter; and OLCF
-    Frontier, provided you have an account and allocation there.
+    General-purpose production targets are ALCF Polaris, Aurora, Crux, and
+    Sophia; NERSC Perlmutter; and OLCF Frontier. Additional access-dependent
+    and testbed targets are listed separately under [supported systems](running-jobs.md#supported-systems).
+    You still need the appropriate account, allocation, credentials, and backend access.
 
 ??? question "Trinity says it can't reach a facility."
     Open **Settings → HPC & Compute** and read the banner:
@@ -61,6 +67,11 @@
 ??? question "How do I stop Trinity in the middle of a task?"
     Click **Stop** next to the message box. To change course without stopping,
     type a correction, click **Queue**, then **Steer** on the queued message.
+
+    !!! warning "Stop has an open known issue"
+        [Issue #15](https://github.com/zhenghh04/trinity_hub/issues/15) remains
+        open. If the turn does not stop as expected, check its current state and
+        any submitted jobs before starting more work.
 
 ??? question "Can I approve things before Trinity runs them?"
     Yes. Turn on **Plan** to approve a plan first, or **Review** to approve each
@@ -104,8 +115,12 @@
     reached.
 
 ??? question "Is co-drive safe?"
-    Co-drivers act with **your** credentials and allocation. Grant **Driver**
-    only to people you trust, use **Viewer** otherwise, and remove access with
+    Driver turns execute with the session **owner's effective environment**,
+    including facility credentials, allocation, `GITHUB_TOKEN`, and `GH_TOKEN`.
+    Those variables are not copied to the Driver's Settings, but Driver prompts
+    can direct tools such as `gh` and `git` to use the owner's repository access.
+    Grant **Driver** only to people you trust with that indirect use of your
+    credentials and allocation, use **Viewer** otherwise, and remove access with
     **✕** when you're done. All co-drive actions are audited.
 
 ## Costs
@@ -113,15 +128,18 @@
 ??? question "How much am I spending?"
     Open **Usage** in the navigation rail, or click the token count in a chat
     header. Set caps in **Settings → Usage & limits**. See
-    [Usage & cost caps](usage-and-costs.md).
+    [Usage & limits](usage-and-costs.md).
 
 ??? question "Trinity stopped with a cost or budget message."
-    You reached a daily, per-conversation, or room cap. Raise your cap under
-    **Settings → Usage & limits** (up to the administrator's maximum), or wait for
-    the daily reset at midnight UTC.
+    You reached a daily, per-conversation, administrator, or room cap. Raise your
+    personal cap under **Settings → Usage & limits** (within any positive
+    administrator maximum), ask about an administrator or room cap, or wait for
+    the daily reset at midnight UTC where applicable.
 
 ## Still stuck?
 
 - Ask Trinity itself: *"Why did my last job fail?"* often works.
-- Report a bug or request a feature in the
-  [Trinity Hub repository](https://github.com/zhenghh04/trinity_hub/issues).
+- Report a bug with the [bug report form](https://github.com/zhenghh04/trinity_hub/issues/new?template=bug_report.yml).
+  Never include tokens, credentials, or sensitive data in the public report.
+  Security-sensitive reports need the non-sensitive contact-request process in
+  [Security & trust](../security.md#reporting-a-security-problem).

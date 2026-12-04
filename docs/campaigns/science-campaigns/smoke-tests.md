@@ -1,9 +1,12 @@
+---
+description: "An ongoing matrix checks real scientific outputs from HPC applications across nine DOE systems, with dated snapshots distinguishing recorded outcomes from passes."
+---
 # Verifying HPC applications actually run
 
-**Systems:** Aurora, Crux, Frontier, Odo, Perlmutter, Polaris, Sirius, Sophia, Sunspot · **Outcome:** :material-check-decagram: Ongoing coverage sweep
+**Systems:** Aurora, Crux, Frontier, Odo, Perlmutter, Polaris, Sirius, Sophia, Sunspot · **Type:** HPC application smoke-test matrix · **Outcome:** :material-check-decagram: Ongoing coverage sweep
 
 <figure markdown>
-  ![smoke-tests system schematic](../../assets/campaigns/smoke-tests-system.png)
+  ![Applications (rows) checked across systems (columns).](../../assets/campaigns/smoke-tests-system.png)
   <figcaption>Applications (rows) checked across systems (columns).</figcaption>
 </figure>
 
@@ -13,17 +16,19 @@ This isn't one scientific investigation — it's a systematic "does the app actu
 
 ## Coverage so far
 
-The playbook covers 38 applications across 9 systems (181 possible application/system pairs). As of this writing, 27 pairs have a recorded pass/partial/fail outcome, with more being filled in as agents run — this is ongoing infrastructure verification work, not a finished dataset.
+The historical playbook snapshot documented on 31 July 2026 covers 38 applications across 9 systems (181 possible application/system pairs). At that snapshot, 27 of the 181 pairs had a recorded pass/partial/fail outcome; this does not mean that all 27 outcomes were passes, and 181 remains the denominator.
+
+A separate [4 December 2026 dashboard snapshot](../../software/index.md) says that 71 of 71 recorded application/system smoke results passed, covering 38 applications and 5 systems. This remains ongoing infrastructure verification work, not a finished dataset.
 
 ## Highlights
 
 <figure markdown>
-  ![smoke-tests chart](../../assets/campaigns/smoke-tests.png)
-  <figcaption>An ongoing sweep — more application×system pairs are verified as agents run.</figcaption>
+  ![Historical playbook snapshot documented on 31 July 2026: 27 of 181 application/system pairs had recorded outcomes.](../../assets/campaigns/smoke-tests.png)
+  <figcaption>Historical playbook snapshot documented on 31 July 2026: 27 of 181 application/system pairs had recorded outcomes.</figcaption>
 </figure>
 
 - BerkeleyGW on Aurora: dielectric screening parameter (epsilon-infinity) of 16.96, matching expected physics for silicon.
-- block2 (DMRG quantum chemistry) matched exact full configuration interaction reference energies on Aurora, Frontier, and Polaris — a difference as small as 2.25×10⁻⁹ Hartree on Polaris.
+- block2 (DMRG quantum chemistry) H4/STO-3G smoke checks matched exact full configuration interaction reference energies on Aurora, Frontier, and Polaris — a difference as small as 2.25×10⁻⁹ Hartree on Polaris. This H4/STO-3G result is different from the C12 N2 campaign.
 - OpenMC (Monte Carlo particle transport) on Polaris: computed a criticality eigenvalue k-eff = 1.020 ± 0.016 for a benchmark reactor problem.
 - PySCF (quantum chemistry) on Aurora and Crux: total energy of -74.963 Hartree for a water molecule, matching the expected reference value.
 - WarpX (plasma/particle-in-cell) and Nyx (cosmological hydrodynamics) both completed basic verification runs on Polaris.

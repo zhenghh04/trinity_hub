@@ -1,3 +1,7 @@
+---
+description: "Submit, monitor, troubleshoot, and cancel HPC jobs through Trinity, with supported systems and Dashboard controls."
+---
+
 # Running HPC jobs
 
 Submitting and monitoring jobs is Trinity's main job. You describe the work.
@@ -14,11 +18,26 @@ Trinity writes the batch script, submits it through the facility's API under
 
 ## Supported systems
 
+**General-purpose production targets** in the current global Trinity configuration are:
+
 | Facility | Systems | Scheduler |
 |---|---|---|
-| **ALCF** | Polaris, Aurora, Crux, Sophia, Sirius | PBS Pro |
+| **ALCF** | Polaris, Aurora, Crux, Sophia | PBS Pro |
 | **NERSC** | Perlmutter | Slurm |
 | **OLCF** | Frontier | Slurm |
+
+The selector also exposes these **access-dependent or testbed targets**:
+
+| Facility | Systems | Scope |
+|---|---|---|
+| **ALCF** | Sirius, Sunspot, Tara, Groq, JLSE | Staging, Aurora or inference testbeds, and specialized systems; availability and backends vary. |
+| **OLCF** | Odo | Training system; access depends on training events and allocations. |
+
+The global configuration is only a starting point: your personal system overlays,
+facility account, allocation, credentials, and backend health determine what you can
+actually use. Presence in the selector does not imply general production availability.
+The [software dashboard](../software/index.md#systems-represented-in-this-software-card-snapshot)
+is a separate snapshot of recipe and smoke-test coverage.
 
 ## Submit a job
 
@@ -90,6 +109,15 @@ notifications** to be alerted when a background session finishes.
   your own Globus endpoint.
 
 ## Cancel or fix a job
+
+!!! note "Job-status and cancellation code updates"
+    Direct status reads for [#22](https://github.com/zhenghh04/trinity_hub/issues/22)
+    and facility-delegated, tenant-token cancellation for
+    [#23](https://github.com/zhenghh04/trinity_hub/issues/23) now have merged
+    implementation records in [PR #1964](https://github.com/zhenghh04/agentic_workflows/pull/1964)
+    and [PR #1983](https://github.com/zhenghh04/agentic_workflows/pull/1983), respectively.
+    These are code changes; deployment and reporter verification remain
+    unrecorded, so this note does not claim production verification.
 
 ```text
 Cancel job 6311843 on Polaris.

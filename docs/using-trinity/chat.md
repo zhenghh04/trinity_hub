@@ -1,3 +1,7 @@
+---
+description: "Send prompts, choose models, approve plans and edits, steer running turns, and manage sessions, files, and artifacts."
+---
+
 # Chatting with Trinity
 
 Everything starts in **Chat**. This page covers sending requests, controlling
@@ -44,8 +48,13 @@ how much Trinity does on its own, following its work, and handling files.
 - If Trinity needs a decision, it shows a **Question** card. Answer it to
   continue.
 - You can switch to another session. Work keeps running in the background, and
-  the session title turns amber or blue in the sidebar. Turn on
-  **Settings → Preferences → Desktop notifications** to be alerted when it finishes.
+  the session title turns amber or blue in the sidebar. Turn on **Settings →
+  Preferences → Desktop notifications** to be alerted when it finishes.
+
+!!! warning "Stop has an open known issue"
+    [Issue #15](https://github.com/zhenghh04/trinity_hub/issues/15) remains open.
+    If **Stop** does not end the turn as expected, check the session's current
+    state and any submitted jobs before starting more work.
 
 ## Reading the answer
 

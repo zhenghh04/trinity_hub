@@ -1,3 +1,7 @@
+---
+description: "Learn how Trinity turns plain-language requests into credentialed, auditable computational science workflows on DOE systems."
+---
+
 # What is Trinity?
 
 Trinity is a web workspace where you and AI agents do computational science on

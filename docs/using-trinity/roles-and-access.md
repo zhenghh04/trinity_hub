@@ -1,3 +1,7 @@
+---
+description: "Understand admin, editor, and viewer roles, per-user capabilities, project scoping, tenant isolation, and access auditing."
+---
+
 # Roles & access
 
 Trinity is multi-tenant. What you can do depends on your **role** and a set of

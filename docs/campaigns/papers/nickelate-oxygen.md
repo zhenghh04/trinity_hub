@@ -1,10 +1,14 @@
+---
+description: "A simulated oxygen-occupancy sweep directionally supports depth-resolved nickelate imaging but does not reproduce the paper's numeric detection threshold."
+---
 # Fact-checking an AI agent's claim about oxygen imaging in a nickelate superconductor
 
 **Reproducing:** *Direct imaging of residual oxygen disorder in an infinite-layer nickelate superlattice via multislice ptychography* (Yang et al., Nature Communications 16, 11076, 2025). DOI: 10.1038/s41467-025-67124-6
+**Type:** Paper reproduction
 **System:** Polaris · **Status:** :material-file-document-check-outline: Completed for this scope
 
 <figure markdown>
-  ![nickelate-oxygen system schematic](../../assets/campaigns/nickelate-oxygen-system.png)
+  ![Layered nickelate structure with an apical-oxygen vacancy.](../../assets/campaigns/nickelate-oxygen-system.png)
   <figcaption>Layered nickelate structure with an apical-oxygen vacancy.</figcaption>
 </figure>
 
@@ -19,7 +23,7 @@ A 5-point simulated sweep of apical-oxygen occupancy was run, comparing a standa
 ## Results
 
 <figure markdown>
-  ![nickelate-oxygen chart](../../assets/campaigns/nickelate-oxygen.png)
+  ![Projected imaging stays flat; only the depth-resolved method tracks the underlying oxygen disorder.](../../assets/campaigns/nickelate-oxygen.png)
   <figcaption>Projected imaging stays flat; only the depth-resolved method tracks the underlying oxygen disorder.</figcaption>
 </figure>
 
