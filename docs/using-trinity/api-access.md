@@ -128,7 +128,8 @@ session JWT from browser storage, URLs, or developer tools.
     web-minted tokens and needs a product improvement.
 
 Treat every token and session JWT like a password. Read it into an environment
-variable without echoing it or placing it in shell history:
+variable without echoing it or placing it in shell history. Run the following in
+**Bash**, not directly in zsh (`read -p` has different behavior there):
 
 ```bash
 read -s -p "API Access token: " TRINITY_TOKEN; printf '\n'; export TRINITY_TOKEN

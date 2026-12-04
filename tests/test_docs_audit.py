@@ -244,7 +244,7 @@ class FactualContentTests(unittest.TestCase):
             "non-sensitive contact-request issue",
             'TRINITY_SESSION_JWT="$(python3 -', "export TRINITY_SESSION_JWT",
             "only the JWT goes to captured stdout", "unset TRINITY_SESSION_JWT",
-            "Login failed; no session JWT was set.",
+            "Login failed; no session JWT was set.", "Run the following in\n**Bash**",
         ):
             self.assertIn(phrase, page)
         self.assertNotIn("your-password", page)
