@@ -284,6 +284,8 @@ class ContributorAndRegistryTests(unittest.TestCase):
         self.assertNotIn("github.com/aps-xray", catalog)
         self.assertNotIn('href="https://github.com/zhenghh04/trinity"', catalog)
         self.assertIn("private source", catalog)
+        self.assertIn("Marked active for its entry type (agent or skill)", catalog)
+        self.assertNotIn("usable in Trinity rooms today", catalog)
         self.assertTrue((ROOT / "scripts" / "check_registry_links.py").is_file())
         workflow = ROOT / ".github" / "workflows" / "registry-links.yml"
         self.assertTrue(workflow.is_file())

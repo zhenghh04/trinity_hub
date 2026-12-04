@@ -117,6 +117,10 @@ class RegistryLinkTests(unittest.TestCase):
         self.assertEqual(opener.call_count, 2)
         self.assertEqual(opener.call_args_list[0].args[0].get_method(), "GET")
         self.assertEqual(opener.call_args_list[0].kwargs["timeout"], 4)
+        self.assertEqual(
+            opener.call_args_list[0].args[0]._public_addresses,
+            ("93.184.216.34",),
+        )
         self.assertEqual(response.read_limit, links.MAX_BYTES)
         sleep.assert_called_once_with(2.0)
 
@@ -162,6 +166,27 @@ class RegistryLinkTests(unittest.TestCase):
         )
         self.assertEqual(redirected.full_url, "https://example.org/next")
         self.assertEqual(redirected.get_method(), "GET")
+        self.assertEqual(redirected._public_addresses, ("93.184.216.34",))
+
+    def test_connection_uses_validated_ip_and_original_tls_hostname(self):
+        raw_socket = Mock()
+        tls_socket = Mock()
+        context = Mock()
+        context.wrap_socket.return_value = tls_socket
+        with patch.object(
+            links.socket, "create_connection", return_value=raw_socket
+        ) as create_connection:
+            connection = links._PinnedHTTPSConnection(
+                "docs.example", "93.184.216.34", timeout=4, context=context
+            )
+            connection.connect()
+        create_connection.assert_called_once_with(("93.184.216.34", 443), 4, None)
+        self.dns.assert_not_called()
+        self.assertEqual(connection.host, "docs.example")
+        context.wrap_socket.assert_called_once_with(
+            raw_socket, server_hostname="docs.example"
+        )
+        self.assertIs(connection.sock, tls_socket)
 
 
 if __name__ == "__main__":

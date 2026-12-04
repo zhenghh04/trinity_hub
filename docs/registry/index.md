@@ -52,7 +52,7 @@ description: "Browse registered Trinity agents and skills, their capabilities, m
 
 | Status | Meaning |
 |---|---|
-| `active` | Reachable and usable in Trinity rooms today. |
+| `active` | Marked active for its entry type (agent or skill). |
 | `experimental` | Registered and usable, but still evolving; may change. |
 | `pending` | Registered; endpoint or credentials still being finalized. |
 | `deprecated` | Kept for the record; no longer maintained. |

@@ -8,7 +8,8 @@ HTTP, content-type, and network failures are ``ERROR``. Both make the command
 exit nonzero. Successful requests are ``OK``.
 
 Requests use GET with a timeout and read at most MAX_BYTES. Initial and redirect
-destinations must use HTTPS and resolve only to global addresses. Retries are
+destinations must use HTTPS, resolve only to global addresses, and connect directly
+to a validated address while retaining original-host TLS verification. Retries are
 limited to timeouts, HTTP 429, and HTTP 5xx, with Retry-After honored (capped)
 when provided. PtychoHub's served skill must also report a text/markdown media type.
 """
@@ -27,7 +28,13 @@ from pathlib import Path
 from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import (
+    HTTPRedirectHandler,
+    HTTPSHandler,
+    ProxyHandler,
+    Request,
+    build_opener,
+)
 
 try:
     import yaml
@@ -75,8 +82,8 @@ def _valid_https_url(value: object) -> bool:
     )
 
 
-def _validate_public_destination(url: str) -> None:
-    """Require HTTPS and reject any destination with a non-global address."""
+def _validate_public_destination(url: str) -> tuple[str, ...]:
+    """Require public HTTPS and return the exact addresses validated for this hop."""
     if not _valid_https_url(url):
         raise ValueError("destination must be a credential-free HTTPS URL")
     parsed = urlsplit(url)
@@ -87,25 +94,58 @@ def _validate_public_destination(url: str) -> None:
         resolved = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
     except socket.gaierror as exc:
         raise ValueError(f"DNS resolution failed for {hostname}: {exc}") from exc
-    addresses = {record[4][0].split("%", 1)[0] for record in resolved}
+    addresses = tuple(dict.fromkeys(record[4][0].split("%", 1)[0] for record in resolved))
     if not addresses:
         raise ValueError(f"DNS resolution returned no addresses for {hostname}")
     for address in addresses:
         if not ipaddress.ip_address(address).is_global:
             raise ValueError(f"non-public destination address for {hostname}")
+    return addresses
+
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """Connect to a validated IP while retaining original-host TLS verification."""
+
+    def __init__(self, host: str, connect_address: str, **kwargs) -> None:
+        super().__init__(host, **kwargs)
+        create_connection = self._create_connection
+
+        def pinned_connection(address, timeout, source_address):
+            return create_connection((connect_address, address[1]), timeout, source_address)
+
+        self._create_connection = pinned_connection
+
+
+class _PinnedHTTPSHandler(HTTPSHandler):
+    """Use the addresses validated for this request, never a second DNS answer."""
+
+    def https_open(self, req):
+        addresses = getattr(req, "_public_addresses", ())
+        if not addresses:
+            raise ValueError("request has no validated destination addresses")
+
+        def connection(host, **kwargs):
+            return _PinnedHTTPSConnection(host, addresses[0], **kwargs)
+
+        return self.do_open(connection, req, context=self._context)
 
 
 class _PublicHTTPSRedirectHandler(HTTPRedirectHandler):
     """Apply the destination policy again to every redirect target."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        _validate_public_destination(newurl)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        addresses = _validate_public_destination(newurl)
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is not None:
+            redirected._public_addresses = addresses
+        return redirected
 
 
 def _open_public(request: Request, *, timeout: float):
-    """Open a request with redirects constrained to public HTTPS addresses."""
-    return build_opener(_PublicHTTPSRedirectHandler).open(request, timeout=timeout)
+    """Open a pinned direct request with the same policy on every redirect hop."""
+    return build_opener(
+        ProxyHandler({}), _PinnedHTTPSHandler, _PublicHTTPSRedirectHandler
+    ).open(request, timeout=timeout)
 
 
 def entry_targets(kind: str, entry: dict, label: str) -> tuple[list[Target], list[tuple[str, str]]]:
@@ -206,7 +246,7 @@ def check_url(
     for attempt in range(retries + 1):
         request = Request(target.url, headers=headers, method="GET")
         try:
-            _validate_public_destination(target.url)
+            request._public_addresses = _validate_public_destination(target.url)
             with _open_public(request, timeout=timeout) as response:
                 response.read(MAX_BYTES)
                 status = response.getcode()
