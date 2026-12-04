@@ -1,5 +1,5 @@
 ---
-description: "Explore Trinity software recipes, system coverage, and functional smoke-test results from the generated software-card snapshot."
+description: "Explore Trinity software-card entries, system coverage, and heterogeneous recorded smoke checks from the generated snapshot."
 ---
 # Supported software
 
@@ -7,11 +7,13 @@ description: "Explore Trinity software recipes, system coverage, and functional 
 this page from an authorized Trinity implementation checkout; it cannot be regenerated
 from the public Hub repository alone.*
 
-Trinity maintains verified build + run recipes ("software cards") for HPC
+Trinity maintains build and run knowledge ("software cards") for HPC
 applications across DOE systems. This dashboard shows **63 applications** with
-**266 recipes** across **10 systems**, and the **71 functional
-smoke tests** (71 passing) that confirm an app doesn't just compile but
-produces a physically sensible result.
+**266 application/system entries** across **10 systems**, plus **71 recorded
+smoke checks** (71 passing). These checks are heterogeneous: some test imports,
+interpreter availability, or versions, while others run small scientific problems
+and assess application-specific outputs. A pass establishes only that its recorded
+check passed; the 71/71 snapshot is not a blanket physical-validation claim.
 
 <div class="sw-legend">
   <span class="sw-chip sw-pass">smoke passed</span>

@@ -1,7 +1,7 @@
 ---
-description: "An ongoing matrix checks real scientific outputs from HPC applications across nine DOE systems, with dated snapshots distinguishing recorded outcomes from passes."
+description: "An ongoing matrix records heterogeneous HPC application smoke checks across nine DOE systems, with dated snapshots distinguishing outcomes from passes."
 ---
-# Verifying HPC applications actually run
+# Recording HPC application smoke checks
 
 **Systems:** Aurora, Crux, Frontier, Odo, Perlmutter, Polaris, Sirius, Sophia, Sunspot · **Type:** HPC application smoke-test matrix · **Outcome:** :material-check-decagram: Ongoing coverage sweep
 
@@ -12,7 +12,7 @@ description: "An ongoing matrix checks real scientific outputs from HPC applicat
 
 ## What this covers
 
-This isn't one scientific investigation — it's a systematic "does the app actually run and produce a physically sensible result" check across roughly 38 HPC applications and 9 DOE systems. Each check goes beyond "it compiled": Trinity runs a tiny real physics or science problem per application and confirms the output is physically sensible, not just that the job exited cleanly.
+This isn't one scientific investigation — it's a matrix of heterogeneous application smoke checks across roughly 38 HPC applications and 9 DOE systems. Recorded commands range from import, interpreter, and version checks to small science problems with application-specific output checks. Interpret each pass only against its recorded command and check; the matrix does not establish uniform physical validation for every application.
 
 ## Coverage so far
 

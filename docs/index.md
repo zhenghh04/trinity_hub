@@ -44,7 +44,7 @@ hide:
   <div class="tx-stats">
     <div class="tx-stat"><span class="tx-stat__n" data-stat="apps">63</span><span class="tx-stat__l">applications</span></div>
     <div class="tx-stat"><span class="tx-stat__n" data-stat="systems">10</span><span class="tx-stat__l">systems with software cards</span></div>
-    <div class="tx-stat"><span class="tx-stat__n" data-stat="recipes">266</span><span class="tx-stat__l">verified recipes</span></div>
+    <div class="tx-stat"><span class="tx-stat__n" data-stat="recipes">266</span><span class="tx-stat__l">software-card entries</span></div>
     <div class="tx-stat"><span class="tx-stat__n" data-stat="smoke">71/71</span><span class="tx-stat__l">smoke tests passing</span></div>
     <div class="tx-stat"><span class="tx-stat__n" data-stat="campaigns">41</span><span class="tx-stat__l">documented campaigns</span></div>
   </div>

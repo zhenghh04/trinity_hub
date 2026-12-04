@@ -1,5 +1,5 @@
 ---
-description: "Quantum ESPRESSO DFPT computes a 3C-SiC zone-center phonon frequency about 1.1% below of experiment, with acoustic-mode checks and one noted follow-up."
+description: "Quantum ESPRESSO DFPT computes a 3C-SiC zone-center phonon frequency about 1.1% below experiment, with acoustic-mode checks and one noted follow-up."
 ---
 # Silicon carbide's vibrational spectrum from first principles
 
@@ -23,11 +23,11 @@ Building on an earlier ground-state SiC calculation, this campaign computed the 
 ## Results
 
 <figure markdown>
-  ![The computed zone-center phonon frequency lands about 1.1% below of experiment.](../../assets/campaigns/t3-4-sic-phonons.png)
-  <figcaption>The computed zone-center phonon frequency lands about 1.1% below of experiment.</figcaption>
+  ![The computed zone-center phonon frequency lands about 1.1% below experiment.](../../assets/campaigns/t3-4-sic-phonons.png)
+  <figcaption>The computed zone-center phonon frequency lands about 1.1% below experiment.</figcaption>
 </figure>
 
-- Transverse optical phonon frequency at the zone center: 787.3 cm⁻¹, about 1.1% below of the experimental value of 796 cm⁻¹.
+- Transverse optical phonon frequency at the zone center: 787.3 cm⁻¹, about 1.1% below the experimental value of 796 cm⁻¹.
 - Acoustic phonon modes correctly came out near zero frequency, as required by translational symmetry — a standard correctness check that passed cleanly.
 - One longitudinal optical mode needs an additional post-processing correction step to reach full accuracy, noted as a follow-up rather than left unresolved silently.
 

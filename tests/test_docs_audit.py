@@ -45,6 +45,8 @@ class GeneratedDataTests(unittest.TestCase):
                 match = re.search(rf'data-stat="{key}"[^>]*>([^<]+)<', home)
                 self.assertIsNotNone(match)
                 self.assertEqual(match.group(1), value)
+        self.assertIn("software-card entries", home)
+        self.assertNotIn("verified recipes", home)
 
     def test_dashboard_is_refreshed_and_obeys_two_repository_boundary(self):
         software = json.loads(text("docs/software/software.json"))
@@ -52,12 +54,17 @@ class GeneratedDataTests(unittest.TestCase):
         self.assertNotEqual(software["generated"], "2026-09-08T09:00:42Z")
         self.assertNotIn("run `scripts/build_software_dashboard.py`", dashboard)
         self.assertIn("Systems represented in this software-card snapshot", dashboard)
+        self.assertIn("heterogeneous", dashboard.lower())
+        self.assertIn("not a blanket physical-validation claim", dashboard)
+        self.assertNotIn("produces a physically sensible result", dashboard)
 
     def test_historical_smoke_snapshot_is_distinguished_from_dashboard(self):
         page = text("docs/campaigns/science-campaigns/smoke-tests.md")
         card = text("docs/campaigns/science-campaigns/index.md")
         for content in (page, card):
             self.assertIn("historical", content.lower())
+        self.assertIn("heterogeneous", page.lower())
+        self.assertNotIn("produce a physically sensible result", page)
         self.assertIn("31 July 2026", page)
         self.assertIn("71 of 71", page)
 
@@ -178,6 +185,7 @@ class FactualContentTests(unittest.TestCase):
         self.assertIn("Partial — Si-EPM run completed; model-specific validation unavailable", berkeley)
         sic = text("docs/campaigns/science-campaigns/t3-4-sic-phonons.md")
         self.assertIn("about 1.1% below", sic)
+        self.assertNotIn("below of", sic)
         self.assertNotIn("within 1%", sic)
 
     def test_api_guidance_matches_the_actual_routes_and_envelopes(self):
@@ -193,6 +201,8 @@ class FactualContentTests(unittest.TestCase):
             "24 hours", "1–720 hours", '"cost_usd"', '"input_tokens"',
             "getpass.getpass", '"result_text":""', "no supported SSO-to-CLI token-copy",
             "non-sensitive contact-request issue",
+            'TRINITY_SESSION_JWT="$(python -', "export TRINITY_SESSION_JWT",
+            "without printing the JWT",
         ):
             self.assertIn(phrase, page)
         self.assertNotIn("your-password", page)

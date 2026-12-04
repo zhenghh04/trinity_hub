@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import socket
 import sys
 import unittest
 from pathlib import Path
@@ -40,6 +41,17 @@ class FakeResponse:
 
 
 class RegistryLinkTests(unittest.TestCase):
+    def setUp(self):
+        dns_patcher = patch.object(
+            links.socket,
+            "getaddrinfo",
+            return_value=[
+                (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))
+            ],
+        )
+        self.dns = dns_patcher.start()
+        self.addCleanup(dns_patcher.stop)
+
     def test_public_targets_include_github_and_markdown_source(self):
         targets, skipped = links.entry_targets(
             "skills",
@@ -86,7 +98,7 @@ class RegistryLinkTests(unittest.TestCase):
         target = links.Target("example", "https://example.com/missing")
         error = HTTPError(target.url, 404, "Not Found", {}, io.BytesIO())
         sleep = Mock()
-        with patch.object(links, "urlopen", side_effect=error) as opener:
+        with patch.object(links, "_open_public", side_effect=error) as opener:
             result = links.check_url(target, retries=3, sleep=sleep)
         self.assertEqual(result.status, "dead")
         self.assertEqual(opener.call_count, 1)
@@ -99,7 +111,7 @@ class RegistryLinkTests(unittest.TestCase):
         )
         response = FakeResponse(content_type="text/markdown; charset=utf-8")
         sleep = Mock()
-        with patch.object(links, "urlopen", side_effect=[unavailable, response]) as opener:
+        with patch.object(links, "_open_public", side_effect=[unavailable, response]) as opener:
             result = links.check_url(target, timeout=4, retries=1, sleep=sleep)
         self.assertEqual(result.status, "ok")
         self.assertEqual(opener.call_count, 2)
@@ -110,11 +122,46 @@ class RegistryLinkTests(unittest.TestCase):
 
     def test_markdown_content_type_is_enforced_without_retry(self):
         target = links.Target("example", "https://example.com/skill", True)
-        with patch.object(links, "urlopen", return_value=FakeResponse(content_type="text/plain")) as opener:
+        with patch.object(links, "_open_public", return_value=FakeResponse(content_type="text/plain")) as opener:
             result = links.check_url(target, retries=3, sleep=Mock())
         self.assertEqual(result.status, "error")
         self.assertIn("expected text/markdown", result.detail)
         self.assertEqual(opener.call_count, 1)
+
+    def test_non_global_resolution_is_denied_before_opening(self):
+        self.dns.return_value = [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443)),
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 443)),
+        ]
+        with patch.object(links, "_open_public") as opener:
+            result = links.check_url(links.Target("loopback", "https://example.com/"))
+        self.assertEqual(result.status, "error")
+        self.assertIn("non-public destination address", result.detail)
+        opener.assert_not_called()
+
+    def test_redirect_requires_https_and_public_addresses(self):
+        handler = links._PublicHTTPSRedirectHandler()
+        request = links.Request("https://example.com/start")
+        with self.assertRaisesRegex(ValueError, "HTTPS"):
+            handler.redirect_request(
+                request, None, 302, "Found", {}, "http://example.com/next"
+            )
+        self.dns.return_value = [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.0.0.8", 443))
+        ]
+        with self.assertRaisesRegex(ValueError, "non-public destination"):
+            handler.redirect_request(
+                request, None, 302, "Found", {}, "https://intranet.example/next"
+            )
+
+    def test_public_https_redirect_remains_supported(self):
+        handler = links._PublicHTTPSRedirectHandler()
+        request = links.Request("https://example.com/start")
+        redirected = handler.redirect_request(
+            request, None, 302, "Found", {}, "https://example.org/next"
+        )
+        self.assertEqual(redirected.full_url, "https://example.org/next")
+        self.assertEqual(redirected.get_method(), "GET")
 
 
 if __name__ == "__main__":
