@@ -357,7 +357,7 @@
    "outcomeClass": "in_progress"
   },
   {
-   "title": "Verifying HPC applications actually run",
+   "title": "Recording HPC application smoke checks",
    "path": "science-campaigns/smoke-tests/",
    "category": "science-campaigns",
    "categoryLabel": "Autonomous science",
