@@ -207,6 +207,9 @@ class FactualContentTests(unittest.TestCase):
         self.assertIn("about 1.1% below", sic)
         self.assertNotIn("below of", sic)
         self.assertNotIn("within 1%", sic)
+        smoke = text("docs/campaigns/science-campaigns/smoke-tests.md")
+        self.assertIn("recorded model-specific output", smoke)
+        self.assertNotIn("matching expected physics", smoke)
 
     def test_api_guidance_matches_the_actual_routes_and_envelopes(self):
         page = text("docs/using-trinity/api-access.md")

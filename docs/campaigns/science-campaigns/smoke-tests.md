@@ -27,7 +27,7 @@ A separate [4 December 2026 dashboard snapshot](../../software/index.md) says th
   <figcaption>Historical playbook snapshot documented on 31 July 2026: 27 of 181 application/system pairs had recorded outcomes.</figcaption>
 </figure>
 
-- BerkeleyGW on Aurora: dielectric screening parameter (epsilon-infinity) of 16.96, matching expected physics for silicon.
+- BerkeleyGW on Aurora: reported Si-EPM dielectric-screening parameter (epsilon-infinity) of 16.96. This is a recorded model-specific output, not validation against an independent reference; see the [C8 evidence note](c8-berkeleygw-g0w0.md#what-happened).
 - block2 (DMRG quantum chemistry) H4/STO-3G smoke checks matched exact full configuration interaction reference energies on Aurora, Frontier, and Polaris — a difference as small as 2.25×10⁻⁹ Hartree on Polaris. This H4/STO-3G result is different from the C12 N2 campaign.
 - OpenMC (Monte Carlo particle transport) on Polaris: computed a criticality eigenvalue k-eff = 1.020 ± 0.016 for a benchmark reactor problem.
 - PySCF (quantum chemistry) on Aurora and Crux: total energy of -74.963 Hartree for a water molecule, matching the expected reference value.
