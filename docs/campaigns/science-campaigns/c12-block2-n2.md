@@ -25,7 +25,7 @@ Breaking a nitrogen molecule's very strong triple bond is a classic hard test fo
 
 <figure markdown>
   ![](../../assets/campaigns/c12-block2-n2.png)
-  <figcaption>DMRG stays exact at dissociation where a simpler mean-field method breaks down by ~9 orders of magnitude.</figcaption>
+  <figcaption>DMRG agrees with the exact reference at equilibrium; Hartree–Fock shows a 0.6–0.8 Hartree error at dissociation.</figcaption>
 </figure>
 
 - At the equilibrium bond length, DMRG's differences from the numerically exact reference were 1.8×10⁻⁹ Hartree on Aurora, 1.1×10⁻⁹ Hartree on Crux, and 1.5×10⁻⁹ Hartree on Frontier.

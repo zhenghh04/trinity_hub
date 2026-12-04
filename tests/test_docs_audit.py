@@ -222,6 +222,9 @@ class FactualContentTests(unittest.TestCase):
         self.assertNotIn("matching expected physics", smoke)
         capabilities = text("docs/using-trinity/capabilities.md")
         self.assertNotIn("Compute G0W0 corrections to silicon", capabilities)
+        c12 = text("docs/campaigns/science-campaigns/c12-block2-n2.md")
+        self.assertIn("DMRG agrees with the exact reference at equilibrium", c12)
+        self.assertNotIn("stays exact at dissociation", c12)
 
     def test_api_guidance_matches_the_actual_routes_and_envelopes(self):
         page = text("docs/using-trinity/api-access.md")
@@ -401,6 +404,9 @@ class ContributorAndRegistryTests(unittest.TestCase):
             builder._maint({"maintainers": [{"contact": "APS | X-ray"}]}),
             "APS \\| X-ray",
         )
+        self.assertEqual(builder._cell("Agent | Skill"), "Agent \\| Skill")
+        self.assertEqual(builder._cell("x-ray | materials"), "x-ray \\| materials")
+        self.assertEqual(builder._cell("https://example.org/a|b"), "https://example.org/a\\|b")
 
 
 class PresentationAndMetadataTests(unittest.TestCase):
