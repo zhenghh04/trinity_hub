@@ -128,7 +128,7 @@ its scope and denominator without access to a private implementation repository.
 
     ---
 
-    DFPT phonon frequencies land within 1% of experiment, with symmetry checks passing cleanly.
+    DFPT zone-center phonon frequency lands about 1.1% below experiment, with symmetry checks passing cleanly.
 
     [:octicons-arrow-right-24: Read the full campaign](t3-4-sic-phonons.md)
 

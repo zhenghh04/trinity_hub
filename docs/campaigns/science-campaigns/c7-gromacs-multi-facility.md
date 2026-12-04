@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "GROMACS water-box baselines compare GPU Polaris at 178.7 ns/day with CPU-only Frontier at 93.2 ns/day after facility-specific scheduler fixes."
 ---
 # GROMACS water box: GPU (Polaris) vs. CPU-only (Frontier)

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "An OpenFold Intel-XPU port replaces two separate CUDA attention call sites and verifies a full GPU forward pass with no silent CPU fallback."
 ---
 # Porting an AlphaFold2 reimplementation to Intel GPUs — finding the second hidden kernel

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "DFT and classical Monte Carlo reproduce VO2 phase-ordering and susceptibility trends with uncertainty bounds, though the original analysis script is unavailable."
 ---
 # Vanadium dioxide's metal-insulator transition, revisited

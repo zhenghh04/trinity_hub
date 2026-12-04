@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "BerkeleyGW applies G0W0 corrections to an Si-EPM test case, reporting a gap shift from 3.30 to 5.71 eV without a model-specific validation reference."
 ---
 # G0W0 many-body corrections in an Si-EPM test case

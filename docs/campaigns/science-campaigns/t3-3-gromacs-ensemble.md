@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Four independent GROMACS replicas run concurrently on separate Polaris GPUs, sustaining 1,479–1,617 ns/day per replica with negligible parallel overhead."
 ---
 # Running four molecular dynamics replicas at once

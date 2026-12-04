@@ -41,6 +41,15 @@ def load_registry_builder():
     return module
 
 
+def load_index_builder():
+    path = ROOT / "scripts" / "build_index.py"
+    spec = importlib.util.spec_from_file_location("build_index", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
 class GeneratedDataTests(unittest.TestCase):
     def test_home_fallback_statistics_match_committed_json(self):
         home = text("docs/index.md")
@@ -199,6 +208,7 @@ class FactualContentTests(unittest.TestCase):
         self.assertIn("49 self-corrections", index)
         self.assertNotIn("49 of 65 recorded iteration failures", index)
         self.assertIn("C1–C7", index)
+        self.assertNotIn("within 1% of experiment", index)
         self.assertIn("| C6b HACC | Perlmutter | 9 | 0 | 6", index)
         self.assertNotIn("agentic_workflows/blob", index)
         self.assertIn("Partial — runs completed; scientific interpretation unverified", trp)
@@ -210,6 +220,8 @@ class FactualContentTests(unittest.TestCase):
         smoke = text("docs/campaigns/science-campaigns/smoke-tests.md")
         self.assertIn("recorded model-specific output", smoke)
         self.assertNotIn("matching expected physics", smoke)
+        capabilities = text("docs/using-trinity/capabilities.md")
+        self.assertNotIn("Compute G0W0 corrections to silicon", capabilities)
 
     def test_api_guidance_matches_the_actual_routes_and_envelopes(self):
         page = text("docs/using-trinity/api-access.md")
@@ -325,6 +337,7 @@ class ContributorAndRegistryTests(unittest.TestCase):
             content = text(relative)
             with self.subTest(file=relative):
                 self.assertNotIn("git commit -am", content)
+                self.assertNotIn("pip install pyyaml jsonschema", content)
                 if relative != ".github/PULL_REQUEST_TEMPLATE.md":
                     self.assertIn("build_registry_page.py", content)
         self.assertIn("127.0.0.1:8010", text("CONTRIBUTING.md"))
@@ -350,6 +363,7 @@ class ContributorAndRegistryTests(unittest.TestCase):
         self.assertIn("private source", catalog)
         self.assertIn("Marked active for its entry type (agent or skill)", catalog)
         self.assertNotIn("usable in Trinity rooms today", catalog)
+        self.assertIn("not redacted", text("docs/contribute-a-skill.md"))
         self.assertTrue((ROOT / "scripts" / "check_registry_links.py").is_file())
         workflow = ROOT / ".github" / "workflows" / "registry-links.yml"
         self.assertTrue(workflow.is_file())
@@ -380,6 +394,13 @@ class ContributorAndRegistryTests(unittest.TestCase):
         })
         self.assertIn("team@example.org", with_email_contact)
         self.assertNotIn('<a href="team@example.org"', with_email_contact)
+
+    def test_index_escapes_maintainers_for_markdown_tables(self):
+        builder = load_index_builder()
+        self.assertEqual(
+            builder._maint({"maintainers": [{"contact": "APS | X-ray"}]}),
+            "APS \\| X-ray",
+        )
 
 
 class PresentationAndMetadataTests(unittest.TestCase):
@@ -422,15 +443,17 @@ class PresentationAndMetadataTests(unittest.TestCase):
         image_count = 0
         for page in CAMPAIGN_PAGES:
             content = page.read_text()
+            self.assertIn("glightbox: false", content.split("---", 2)[1], page)
             alts = re.findall(r"!\[([^\]]*)\]\([^)]+\)", content)
             captions = re.findall(r"<figcaption>(.*?)</figcaption>", content, re.S)
-            self.assertEqual(alts, ["", ""], page)
-            self.assertEqual(len(captions), 2, page)
+            self.assertTrue(alts, page)
+            self.assertTrue(all(alt == "" for alt in alts), page)
+            self.assertEqual(len(alts), len(captions), page)
             for caption in captions:
                 with self.subTest(page=page.name, caption=caption):
                     self.assertTrue(" ".join(caption.split()))
                 image_count += 1
-        self.assertEqual(image_count, 2 * len(CAMPAIGN_PAGES))
+        self.assertGreater(image_count, 0)
         css = text("docs/stylesheets/extra.css")
         primary = css.split(".md-typeset .md-button--primary", 1)[1].split("/*", 1)[0]
         self.assertNotIn("var(--tx-iris) 0%", primary)

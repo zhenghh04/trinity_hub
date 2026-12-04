@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "From the single prompt to show PV=NRT, Trinity designs five LAMMPS gas-density runs that reproduce near-ideal behavior and real-gas deviations."
 ---
 # Designing a physics experiment from a single sentence

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Fixes for NWChem, QMCPACK, and WRF complete all 19 planned Polaris verification checks through automated tooling without direct system access."
 ---
 # Closing out Polaris application verification: NWChem, QMCPACK, and WRF

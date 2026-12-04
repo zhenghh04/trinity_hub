@@ -57,7 +57,7 @@ account, prefer a public HTTPS contact page where one is available.
 Then validate, refresh both generated catalogs, and open a PR:
 
 ```bash
-pip install pyyaml jsonschema
+pip install -r requirements.txt
 python scripts/validate_registry.py
 python scripts/build_index.py                   # refresh registry/INDEX.md
 python scripts/build_registry_page.py            # refresh docs/registry/index.md

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Machine-learned Ti K-edge XANES predictions match anatase, brookite, and rutile references above 0.9 similarity, using a derivative metric to break a near tie."
 ---
 # Predicting Ti K-edge XANES spectra across three TiO2 polymorphs

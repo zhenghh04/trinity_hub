@@ -50,7 +50,7 @@ added: "2026-06"
 ## 2. Validate and open a PR
 
 ```bash
-pip install pyyaml jsonschema
+pip install -r requirements.txt
 python scripts/validate_registry.py
 python scripts/build_index.py                   # refresh registry/INDEX.md
 python scripts/build_registry_page.py            # refresh docs/registry/index.md
@@ -70,7 +70,9 @@ git commit -m "add skill <id>" && git push -u origin add-skill-<id>
   body is produced by a web service; the entry here is a pointer. List the `license` so
   adopters know the terms. For a private implementation, set `source.visibility: private`;
   the entry publishes capability metadata, not a public copy, and the catalog displays
-  `private source` without linking to the implementation.
+  `private source` without linking to the implementation. This controls catalog presentation
+  and live-link checks only: public `repo`/`path` YAML fields are not redacted, so never use
+  them to publish a location that must itself remain secret.
 - **Honest `requirements`.** API keys, MCP servers, system access — say what's needed.
 - **No secrets.** Same golden rule as agents: never commit keys or tokens.
 

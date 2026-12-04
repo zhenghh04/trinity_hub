@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Trinity catches its own supercritical-fluid setup, reruns LAMMPS argon near 90 K, and verifies liquid-like density and pressure on Polaris."
 ---
 # Liquid argon MD — catching its own supercritical-fluid mistake

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A four-step Quantum ESPRESSO workflow computes silicon's 0.54 eV DFT-PBE gap on Polaris and identifies the need to pre-stage pseudopotentials."
 ---
 # Silicon's electronic band structure from first principles

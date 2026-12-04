@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Rebuilding OpenFold's fused-attention extension as a real A100 CUDA kernel restores 9.18-second inference and matches the reference pLDDT of 95.7."
 ---
 # Fixing OpenFold's GPU kernel — from silent CPU fallback to a verified rebuild

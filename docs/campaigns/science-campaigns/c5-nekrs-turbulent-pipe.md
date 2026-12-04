@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "NekRS turbulent pipe flow at Reynolds number 5,200 runs on Polaris and Aurora, reaching stable flow and 26.73 versus 23.3 steps per second."
 ---
 # Turbulent pipe flow across two facilities: Polaris vs. Aurora

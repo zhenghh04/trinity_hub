@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Three graphene DFT rounds establish 24×24×1 k-mesh convergence, confirm the Dirac cone, and distinguish duplicated logs from a physics anomaly."
 ---
 # Graphene band structure via DFT — a 3-round convergence study

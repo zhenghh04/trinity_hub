@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Identical HACC illegal-memory-access crashes on Polaris and Perlmutter isolate a GPU force-kernel defect rather than a facility configuration problem."
 ---
 # Reproducing the same GPU bug on two different supercomputers

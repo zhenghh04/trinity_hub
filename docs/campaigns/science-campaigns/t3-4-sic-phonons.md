@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Quantum ESPRESSO DFPT computes a 3C-SiC zone-center phonon frequency about 1.1% below experiment, with acoustic-mode checks and one noted follow-up."
 ---
 # Silicon carbide's vibrational spectrum from first principles

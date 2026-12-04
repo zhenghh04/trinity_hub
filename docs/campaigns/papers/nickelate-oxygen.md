@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A simulated oxygen-occupancy sweep directionally supports depth-resolved nickelate imaging but does not reproduce the paper's numeric detection threshold."
 ---
 # Fact-checking an AI agent's claim about oxygen imaging in a nickelate superconductor

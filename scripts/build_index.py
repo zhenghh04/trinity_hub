@@ -37,7 +37,7 @@ def _load(kind: str) -> list[dict]:
 
 def _maint(e: dict) -> str:
     m = (e.get("maintainers") or [{}])[0]
-    return m.get("github") or m.get("contact") or "—"
+    return (m.get("github") or m.get("contact") or "—").replace("|", "\\|")
 
 
 def main() -> int:

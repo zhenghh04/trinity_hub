@@ -20,7 +20,7 @@ Set up, submit, monitor, and analyze production codes on DOE systems.
 | Domain | Typical request | See it done |
 |---|---|---|
 | Electronic structure (DFT) | "Relax 3C-SiC with Quantum ESPRESSO and report the lattice constant." | [SiC ground state](../campaigns/trinity-runs/sic-dft.md), [Silicon bands](../campaigns/science-campaigns/c2-silicon-bands.md), [Graphene convergence](../campaigns/trinity-runs/dft-graphene.md) |
-| Many-body methods | "Compute G0W0 corrections to silicon's band gap." | [BerkeleyGW G0W0](../campaigns/science-campaigns/c8-berkeleygw-g0w0.md), [Water dimer: DFT vs QMC](../campaigns/science-campaigns/c4-water-dimer.md), [N2 dissociation](../campaigns/science-campaigns/c12-block2-n2.md) |
+| Many-body methods | "Run a GW many-body calculation with BerkeleyGW for a test system." | [BerkeleyGW G0W0](../campaigns/science-campaigns/c8-berkeleygw-g0w0.md), [Water dimer: DFT vs QMC](../campaigns/science-campaigns/c4-water-dimer.md), [N2 dissociation](../campaigns/science-campaigns/c12-block2-n2.md) |
 | Molecular dynamics | "Find argon's melting point with LAMMPS." | [Argon melting](../campaigns/science-campaigns/c1-argon-melting.md), [Copper melting](../campaigns/science-campaigns/t3-1-cu-melting.md), [Trp-cage stability](../campaigns/science-campaigns/c3-gromacs-trp-cage.md) |
 | CFD | "Run a turbulent pipe-flow case with NekRS on Polaris and Aurora." | [NekRS cross-facility](../campaigns/science-campaigns/c5-nekrs-turbulent-pipe.md) |
 | Spectroscopy / ML models | "Predict Ti K-edge XANES for the TiO2 polymorphs." | [TiO2 XANES](../campaigns/trinity-runs/xanes-tio2.md) |

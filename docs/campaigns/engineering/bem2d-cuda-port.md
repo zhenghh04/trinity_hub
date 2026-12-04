@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A CUDA rewrite of the BEM_2D scattering code reports a 1,041× A100 speedup while matching CPU solution norms to all printed digits."
 ---
 # BEM_2D: 1,041x speedup porting a 2008 PhD electromagnetic-scattering code to CUDA

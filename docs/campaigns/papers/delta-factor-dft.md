@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A four-element DFT equation-of-state subset earns a 0.242 meV/atom mean consistency score while disclosing reference limits and an iron outlier."
 ---
 # Do different DFT codes agree with each other? Testing 4 elements

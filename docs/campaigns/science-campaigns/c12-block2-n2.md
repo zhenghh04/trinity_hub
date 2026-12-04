@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Block2 DMRG maps N2 dissociation and matches exact equilibrium references within 1.8×10⁻⁹ Hartree on Aurora, Crux, and Frontier."
 ---
 # Breaking a nitrogen molecule apart, three ways, across three supercomputers

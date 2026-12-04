@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Water-dimer DFT yields a -0.067 eV binding energy, while a k-point incompatibility prevents the planned QMCPACK refinement and leaves a partial result."
 ---
 # Water dimer binding energy — DFT vs. quantum Monte Carlo

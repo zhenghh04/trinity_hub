@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "An ongoing matrix records heterogeneous HPC application smoke checks across nine DOE systems, with dated snapshots distinguishing outcomes from passes."
 ---
 # Recording HPC application smoke checks

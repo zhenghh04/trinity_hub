@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "PyTorch and Intel-GPU Triton builds pass 8 of 9 Aurora checks and isolate the GPU work-grid patterns that still trigger a known compiler bug."
 ---
 # Building a GPU compiler stack — and confirming a known Intel compiler bug still exists

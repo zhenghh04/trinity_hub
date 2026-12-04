@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "An Aurora MLPerf Storage run measures 7.40× DAOS-versus-Lustre query throughput at nqp=32, with slower DAOS index writes and a server-side scaling ceiling."
 ---
 # MLPerf Storage vector-database benchmark: DAOS vs. Lustre on Aurora

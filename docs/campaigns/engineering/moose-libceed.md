@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A MOOSE/libCEED Intel-GPU port bypasses the framework's per-element loop for a 209.7× core kernel speedup, while an intermittent four-process crash remains open."
 ---
 # Porting a multiphysics finite-element framework across GPU vendors — and a 209x kernel speedup

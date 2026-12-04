@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Two LAMMPS N2 experiments pair a successful ideal-gas density sweep with a two-site run whose 340 K result misses its 300 K target."
 ---
 # N2 gas molecular dynamics — two models, one open-ended ask

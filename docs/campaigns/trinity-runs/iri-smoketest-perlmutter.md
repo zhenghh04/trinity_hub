@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Trinity's first Perlmutter job verifies four GPUs and filesystem writes after fixes for Globus path resolution and Slurm's spooled-script working directory."
 ---
 # First job on Perlmutter — and two infrastructure bugs it surfaced

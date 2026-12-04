@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "NekRS sustains stable turbulent pipe flow at Reynolds number 19,000 on four Polaris GPUs at about 26 steps per second."
 ---
 # Pushing turbulent pipe flow to a higher Reynolds number

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Three GROMACS Trp-cage simulations report RMSD at 280, 325, and 400 K, but undocumented analysis choices leave its interpretation unverified."
 ---
 # Trp-cage mini-protein thermal stability across three temperatures

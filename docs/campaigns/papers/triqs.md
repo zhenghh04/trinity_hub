@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "TRIQS and its impurity solver build cleanly on Crux, and all eight deterministic Hilbert-space tests match published values; phase 2 remains pending."
 ---
 # Building a quantum many-body toolkit from scratch — and an exact validation, phase 1 of 2

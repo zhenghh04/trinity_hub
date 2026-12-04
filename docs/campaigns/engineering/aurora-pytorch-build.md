@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "After abandoning a failed toolchain, 23 build iterations produce Intel-GPU PyTorch on Aurora, validated across precisions and distributed backends."
 ---
 # Building PyTorch from source for Intel GPUs — 23 iterations to a working build

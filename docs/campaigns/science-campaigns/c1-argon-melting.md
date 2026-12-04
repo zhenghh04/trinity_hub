@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A seven-temperature LAMMPS sweep locates argon's melting transition near reduced temperature 0.675 using energy and diffusion signatures on Polaris."
 ---
 # Finding argon's melting point via molecular dynamics

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Fallback submission and dependency pinning yield two CUDA/MPI PyTorch installs on Sophia, with limited direct GPU-to-GPU MPI disclosed."
 ---
 # Building PyTorch on a system where the usual submission paths didn't work

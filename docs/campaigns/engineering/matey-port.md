@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "MATEY reaches four-GPU training on Polaris without model-code changes, after scheduler, network, and GPU-selection fixes in its launch infrastructure."
 ---
 # Porting a spatiotemporal foundation model from AMD to NVIDIA GPUs — in under an hour

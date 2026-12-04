@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Chai-1 runs end-to-end protein-structure inference on an Aurora Intel GPU after fixes for CPU-only package selection, networking, and scheduling."
 ---
 # Getting a lightweight protein-folding model running on Aurora

@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Log-only remote debugging resolves four HACC build failures on Polaris before a 67-million-particle force calculation runs across four GPUs."
 ---
 # Building a cosmology simulation code with no direct system access

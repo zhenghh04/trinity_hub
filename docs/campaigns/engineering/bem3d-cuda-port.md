@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A matrix-free CUDA GMRES solver lets BEM_3D tackle a 2 TB-equivalent problem on one 40 GB A100 and agree with Mie theory within 0.35%."
 ---
 # BEM_3D: from a 40GB memory wall to a 2TB-equivalent problem via matrix-free GMRES

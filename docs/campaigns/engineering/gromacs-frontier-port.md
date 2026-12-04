@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A work-in-progress GROMACS Frontier port gains 2.29× on one GPU but remains slower than CPU at production scale without proper multi-GPU distribution."
 ---
 # Adding GPU support to GROMACS on Frontier — a work in progress

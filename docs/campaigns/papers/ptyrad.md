@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "PtyRAD's reproduction rewrites outdated configurations and matches two of six targets to several significant figures, with four targets still queued."
 ---
 # Does an open-source ptychography framework reproduce its own paper?

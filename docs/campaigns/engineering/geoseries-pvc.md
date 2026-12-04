@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "Profiling four stacked bugs and tuning Intel-GPU kernels yields a reported 7,638× GeoSeries speedup, improved accuracy, and a disclosed over-tuning regression."
 ---
 # GeoSeries: a 7,638x speedup from finding four stacked performance bugs

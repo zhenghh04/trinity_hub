@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A LAMMPS heating ramp locates copper's solid-liquid discontinuity near 1,590 K and explains the expected bulk-crystal superheating artifact."
 ---
 # Copper's melting point via a heating-ramp simulation

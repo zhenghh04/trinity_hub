@@ -1,4 +1,5 @@
 ---
+glightbox: false
 description: "A first-try 3C-SiC Quantum ESPRESSO calculation converges in eight iterations while flagging smearing and 43.5 kbar residual-pressure caveats."
 ---
 # 3C-SiC ground-state energy via Quantum ESPRESSO — and two honestly-flagged caveats
