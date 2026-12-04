@@ -6,7 +6,7 @@ description: "An ongoing matrix records heterogeneous HPC application smoke chec
 **Systems:** Aurora, Crux, Frontier, Odo, Perlmutter, Polaris, Sirius, Sophia, Sunspot · **Type:** HPC application smoke-test matrix · **Outcome:** :material-check-decagram: Ongoing coverage sweep
 
 <figure markdown>
-  ![Applications (rows) checked across systems (columns).](../../assets/campaigns/smoke-tests-system.png)
+  ![](../../assets/campaigns/smoke-tests-system.png)
   <figcaption>Applications (rows) checked across systems (columns).</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ A separate [4 December 2026 dashboard snapshot](../../software/index.md) says th
 ## Highlights
 
 <figure markdown>
-  ![Historical playbook snapshot documented on 31 July 2026: 27 of 181 application/system pairs had recorded outcomes.](../../assets/campaigns/smoke-tests.png)
+  ![](../../assets/campaigns/smoke-tests.png)
   <figcaption>Historical playbook snapshot documented on 31 July 2026: 27 of 181 application/system pairs had recorded outcomes.</figcaption>
 </figure>
 

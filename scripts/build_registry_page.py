@@ -60,12 +60,16 @@ def _domains(e: dict) -> str:
     return f'<p class="tx-reg-domains">{chips}</p>'
 
 
-def _links(pairs: list[tuple[str, str]]) -> str:
+def _links(pairs: list[tuple[str, str, bool]]) -> str:
+    """Render links, skipping empty URLs unless plain text is intentional."""
     items = []
-    for label, url in pairs:
+    for label, url, allow_plain in pairs:
         if not label:
             continue
-        items.append(f'<a href="{_esc(url)}">{_esc(label)}</a>' if url else _esc(label))
+        if url:
+            items.append(f'<a href="{_esc(url)}">{_esc(label)}</a>')
+        elif allow_plain:
+            items.append(_esc(label))
     return f'<p class="tx-reg-links">{" · ".join(items)}</p>' if items else ""
 
 
@@ -88,10 +92,14 @@ def _agent_card(e: dict) -> str:
             for s in sub if isinstance(s, dict)
         )
         sub_html = f'<ul class="tx-reg-sub">{rows}</ul>'
+    maintainer = _maintainer(e)
+    homepage = e.get("homepage", "")
+    if homepage == maintainer[1]:
+        homepage = ""
     links = _links([
-        _maintainer(e),
-        ("homepage", e.get("homepage", "")),
-        ("YAML", f"https://github.com/zhenghh04/trinity_hub/blob/main/registry/agents/{e['id']}.yaml"),
+        (*maintainer, True),
+        ("homepage", homepage, False),
+        ("YAML", f"https://github.com/zhenghh04/trinity_hub/blob/main/registry/agents/{e['id']}.yaml", False),
     ])
     return f"""<li class="tx-reg-card">
 <p class="tx-reg-head"><span class="tx-reg-icon">{icon}</span>
@@ -116,14 +124,14 @@ def _skill_card(e: dict) -> str:
             io_rows.append(f"<li><strong>{label}:</strong> {_esc(e[key])}</li>")
     io_html = f'<ul class="tx-reg-sub">{"".join(io_rows)}</ul>' if io_rows else ""
     source = (
-        ("private source", "")
+        ("private source", "", True)
         if src.get("visibility") == "private"
-        else ("source", src.get("repo") or src.get("url", ""))
+        else ("source", src.get("repo") or src.get("url", ""), False)
     )
     links = _links([
-        _maintainer(e),
+        (*_maintainer(e), True),
         source,
-        ("YAML", f"https://github.com/zhenghh04/trinity_hub/blob/main/registry/skills/{e['id']}.yaml"),
+        ("YAML", f"https://github.com/zhenghh04/trinity_hub/blob/main/registry/skills/{e['id']}.yaml", False),
     ])
     return f"""<li class="tx-reg-card">
 <p class="tx-reg-head"><span class="tx-reg-icon">🧩</span>

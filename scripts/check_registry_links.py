@@ -106,12 +106,23 @@ def _validate_public_destination(url: str) -> tuple[str, ...]:
 class _PinnedHTTPSConnection(http.client.HTTPSConnection):
     """Connect to a validated IP while retaining original-host TLS verification."""
 
-    def __init__(self, host: str, connect_address: str, **kwargs) -> None:
+    def __init__(self, host: str, connect_addresses: tuple[str, ...], **kwargs) -> None:
         super().__init__(host, **kwargs)
         create_connection = self._create_connection
 
         def pinned_connection(address, timeout, source_address):
-            return create_connection((connect_address, address[1]), timeout, source_address)
+            # Python 3.12 stdlib integration, exercised by socket/TLS regression
+            # tests in CI. Try only the already-validated addresses, in order.
+            last_error = None
+            for connect_address in connect_addresses:
+                try:
+                    return create_connection(
+                        (connect_address, address[1]), timeout, source_address
+                    )
+                except OSError as exc:
+                    last_error = exc
+            assert last_error is not None  # Validation always returns an address.
+            raise last_error
 
         self._create_connection = pinned_connection
 
@@ -120,12 +131,14 @@ class _PinnedHTTPSHandler(HTTPSHandler):
     """Use the addresses validated for this request, never a second DNS answer."""
 
     def https_open(self, req):
+        # Python 3.12 Request objects carry this internal per-hop address tuple;
+        # redirect tests exercise propagation to each subsequent request.
         addresses = getattr(req, "_public_addresses", ())
         if not addresses:
             raise ValueError("request has no validated destination addresses")
 
         def connection(host, **kwargs):
-            return _PinnedHTTPSConnection(host, addresses[0], **kwargs)
+            return _PinnedHTTPSConnection(host, addresses, **kwargs)
 
         return self.do_open(connection, req, context=self._context)
 

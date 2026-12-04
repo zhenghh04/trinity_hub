@@ -7,7 +7,7 @@ import socket
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -177,7 +177,7 @@ class RegistryLinkTests(unittest.TestCase):
             links.socket, "create_connection", return_value=raw_socket
         ) as create_connection:
             connection = links._PinnedHTTPSConnection(
-                "docs.example", "93.184.216.34", timeout=4, context=context
+                "docs.example", ("93.184.216.34",), timeout=4, context=context
             )
             connection.connect()
         create_connection.assert_called_once_with(("93.184.216.34", 443), 4, None)
@@ -186,6 +186,33 @@ class RegistryLinkTests(unittest.TestCase):
         context.wrap_socket.assert_called_once_with(
             raw_socket, server_hostname="docs.example"
         )
+        self.assertIs(connection.sock, tls_socket)
+
+    def test_connection_falls_back_only_within_validated_addresses(self):
+        raw_socket = Mock()
+        tls_socket = Mock()
+        context = Mock()
+        context.wrap_socket.return_value = tls_socket
+        with patch.object(
+            links.socket,
+            "create_connection",
+            side_effect=[OSError("first address unreachable"), raw_socket],
+        ) as create_connection:
+            connection = links._PinnedHTTPSConnection(
+                "docs.example",
+                ("2001:4860:4860::8888", "93.184.216.34"),
+                timeout=4,
+                context=context,
+            )
+            connection.connect()
+        self.assertEqual(
+            create_connection.call_args_list,
+            [
+                call(("2001:4860:4860::8888", 443), 4, None),
+                call(("93.184.216.34", 443), 4, None),
+            ],
+        )
+        self.dns.assert_not_called()
         self.assertIs(connection.sock, tls_socket)
 
 

@@ -6,7 +6,7 @@ description: "NekRS sustains stable turbulent pipe flow at Reynolds number 19,00
 **System(s):** Polaris · **Code:** NekRS · **Outcome:** :material-speedometer: Success
 
 <figure markdown>
-  ![Turbulent flow through a pipe, at higher turbulence.](../../assets/campaigns/t3-2-nekrs-high-re-system.png)
+  ![](../../assets/campaigns/t3-2-nekrs-high-re-system.png)
   <figcaption>Turbulent flow through a pipe, at higher turbulence.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ This campaign pushed the same spectral-element CFD method used in the earlier pi
 ## Results
 
 <figure markdown>
-  ![Throughput barely changes even though the flow is far more turbulent.](../../assets/campaigns/t3-2-nekrs-high-re.png)
+  ![](../../assets/campaigns/t3-2-nekrs-high-re.png)
   <figcaption>Throughput barely changes even though the flow is far more turbulent.</figcaption>
 </figure>
 

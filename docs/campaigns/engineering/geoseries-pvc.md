@@ -6,7 +6,7 @@ description: "Profiling four stacked bugs and tuning Intel-GPU kernels yields a 
 **Optimization:** OpenMP Target offload → tuned OpenMP Target → native SYCL kernel · **System:** Sunspot · **Status:** :material-chart-bell-curve: Completed
 
 <figure markdown>
-  ![A geometric series: individual terms and their running sum.](../../assets/campaigns/geoseries-pvc-system.png)
+  ![](../../assets/campaigns/geoseries-pvc-system.png)
   <figcaption>A geometric series: individual terms and their running sum.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ After fixing all four, deeper profiling showed the code was now limited by a dif
 ## Results
 
 <figure markdown>
-  ![The campaign reports four independent bug fixes compounding into a 7,638× speedup.](../../assets/campaigns/geoseries-pvc.png)
+  ![](../../assets/campaigns/geoseries-pvc.png)
   <figcaption>The campaign reports four independent bug fixes compounding into a 7,638× speedup.</figcaption>
 </figure>
 

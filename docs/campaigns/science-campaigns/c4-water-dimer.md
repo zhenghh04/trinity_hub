@@ -6,7 +6,7 @@ description: "Water-dimer DFT yields a -0.067 eV binding energy, while a k-point
 **System(s):** Polaris · **Code:** Quantum ESPRESSO + QMCPACK · **Outcome:** :material-alert-decagram-outline: Partial
 
 <figure markdown>
-  ![Two water molecules joined by a hydrogen bond.](../../assets/campaigns/c4-water-dimer-system.png)
+  ![](../../assets/campaigns/c4-water-dimer-system.png)
   <figcaption>Two water molecules joined by a hydrogen bond.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity computed the water dimer (two water molecules) binding energy via DFT su
 ## Results
 
 <figure markdown>
-  ![DFT-PBE underestimates the hydrogen-bond strength at this basis-set quality, as expected.](../../assets/campaigns/c4-water-dimer.png)
+  ![](../../assets/campaigns/c4-water-dimer.png)
   <figcaption>DFT-PBE underestimates the hydrogen-bond strength at this basis-set quality, as expected.</figcaption>
 </figure>
 

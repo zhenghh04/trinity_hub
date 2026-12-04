@@ -6,7 +6,7 @@ description: "NekRS turbulent pipe flow at Reynolds number 5,200 runs on Polaris
 **System(s):** Polaris & Aurora · **Code:** NekRS · **Outcome:** :material-sync: Success
 
 <figure markdown>
-  ![Turbulent flow through a pipe.](../../assets/campaigns/c5-nekrs-turbulent-pipe-system.png)
+  ![](../../assets/campaigns/c5-nekrs-turbulent-pipe-system.png)
   <figcaption>Turbulent flow through a pipe.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity ran an identical spectral-element CFD simulation of turbulent flow throu
 ## Results
 
 <figure markdown>
-  ![Aurora reached about 87% of Polaris's throughput on the same physics problem.](../../assets/campaigns/c5-nekrs-turbulent-pipe.png)
+  ![](../../assets/campaigns/c5-nekrs-turbulent-pipe.png)
   <figcaption>Aurora reached about 87% of Polaris's throughput on the same physics problem.</figcaption>
 </figure>
 

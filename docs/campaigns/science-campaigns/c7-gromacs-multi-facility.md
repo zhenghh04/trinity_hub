@@ -6,7 +6,7 @@ description: "GROMACS water-box baselines compare GPU Polaris at 178.7 ns/day wi
 **System(s):** Polaris & Frontier · **Code:** GROMACS · **Outcome:** :material-sync: Success
 
 <figure markdown>
-  ![A box of water molecules.](../../assets/campaigns/c7-gromacs-multi-facility-system.png)
+  ![](../../assets/campaigns/c7-gromacs-multi-facility-system.png)
   <figcaption>A box of water molecules.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity ran a standard water-box molecular dynamics benchmark on both systems. O
 ## Results
 
 <figure markdown>
-  ![This CPU-only Frontier baseline later became the comparison point for a GPU-porting effort.](../../assets/campaigns/c7-gromacs-multi-facility.png)
+  ![](../../assets/campaigns/c7-gromacs-multi-facility.png)
   <figcaption>This CPU-only Frontier baseline later became the comparison point for a GPU-porting effort.</figcaption>
 </figure>
 

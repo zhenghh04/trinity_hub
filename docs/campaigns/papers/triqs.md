@@ -8,7 +8,7 @@ description: "TRIQS and its impurity solver build cleanly on Crux, and all eight
 **System:** Crux · **Status:** :material-source-branch: Phase 1 of 2 completed
 
 <figure markdown>
-  ![An abstract lattice model of interacting quantum spins.](../../assets/campaigns/triqs-system.png)
+  ![](../../assets/campaigns/triqs-system.png)
   <figcaption>An abstract lattice model of interacting quantum spins.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ The toolkit and its quantum-impurity-solver extension built successfully from so
 ## Results
 
 <figure markdown>
-  ![Every tested Hilbert-space partitioning matched the published value exactly.](../../assets/campaigns/triqs.png)
+  ![](../../assets/campaigns/triqs.png)
   <figcaption>Every tested Hilbert-space partitioning matched the published value exactly.</figcaption>
 </figure>
 

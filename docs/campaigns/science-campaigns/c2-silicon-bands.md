@@ -6,7 +6,7 @@ description: "A four-step Quantum ESPRESSO workflow computes silicon's 0.54 eV D
 **System(s):** Polaris · **Code:** Quantum ESPRESSO · **Outcome:** :material-atom: Success
 
 <figure markdown>
-  ![Silicon's diamond-cubic crystal structure.](../../assets/campaigns/c2-silicon-bands-system.png)
+  ![](../../assets/campaigns/c2-silicon-bands-system.png)
   <figcaption>Silicon's diamond-cubic crystal structure.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity ran the full four-step Quantum ESPRESSO band-structure workflow (self-co
 ## Results
 
 <figure markdown>
-  ![DFT-PBE's band-gap underestimate here is the well-known ~50% effect for this method.](../../assets/campaigns/c2-silicon-bands.png)
+  ![](../../assets/campaigns/c2-silicon-bands.png)
   <figcaption>DFT-PBE's band-gap underestimate here is the well-known ~50% effect for this method.</figcaption>
 </figure>
 

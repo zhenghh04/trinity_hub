@@ -6,7 +6,7 @@ description: "Rebuilding OpenFold's fused-attention extension as a real A100 CUD
 **System:** Polaris · **Type:** Software build / GPU kernel fix · **Outcome:** :material-bug-outline: Success
 
 <figure markdown>
-  ![A folded protein structure, schematically.](../../assets/campaigns/openfold-cuda-rebuild-system.png)
+  ![](../../assets/campaigns/openfold-cuda-rebuild-system.png)
   <figcaption>A folded protein structure, schematically.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity diagnosed the root cause by reading the build script's branching logic, 
 ## Results
 
 <figure markdown>
-  ![The rebuilt GPU kernel matches a previously-validated reference run almost exactly.](../../assets/campaigns/openfold-cuda-rebuild.png)
+  ![](../../assets/campaigns/openfold-cuda-rebuild.png)
   <figcaption>The rebuilt GPU kernel matches a previously-validated reference run almost exactly.</figcaption>
 </figure>
 

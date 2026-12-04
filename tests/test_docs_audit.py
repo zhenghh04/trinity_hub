@@ -3,13 +3,20 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+CAMPAIGN_PAGES = tuple(
+    page for page in sorted(DOCS.glob("campaigns/*/*.md"))
+    if page.name != "index.md"
+)
 
 
 def text(relative: str) -> str:
@@ -19,6 +26,15 @@ def text(relative: str) -> str:
 def load_campaign_builder():
     path = ROOT / "scripts" / "build_campaign_index.py"
     spec = importlib.util.spec_from_file_location("build_campaign_index", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_registry_builder():
+    path = ROOT / "scripts" / "build_registry_page.py"
+    spec = importlib.util.spec_from_file_location("build_registry_page", path)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(module)
@@ -95,7 +111,7 @@ class GeneratedDataTests(unittest.TestCase):
     def test_campaign_json_preserves_all_facets_and_titles(self):
         entries = json.loads(text("docs/campaigns/campaigns.json"))["campaigns"]
         by_path = {entry["path"]: entry for entry in entries}
-        self.assertEqual(len(entries), 41)
+        self.assertEqual(len(entries), len(CAMPAIGN_PAGES))
         self.assertEqual(by_path["papers/vo2-mit/"]["systems"], ["Local"])
         self.assertEqual(by_path["trinity-runs/xanes-tio2/"]["systems"], ["Local"])
         self.assertIn("BEM_2D", by_path["engineering/bem2d-cuda-port/"]["title"])
@@ -161,6 +177,8 @@ class FactualContentTests(unittest.TestCase):
         self.assertIn("do not provide a consistent problem-size and wall-time baseline", bem3)
         self.assertNotIn("reported 502× speedup", bem3)
         nav = text("mkdocs.yml")
+        self.assertIn("BEM_3D CUDA port (about 2 TB-equivalent matrix-free)", nav)
+        self.assertNotIn("1.93 TB-equivalent", nav)
         self.assertNotIn('"GeoSeries PVC (7,638x)"', nav)
         self.assertNotIn('"BEM_3D CUDA port (502x)"', nav)
 
@@ -202,11 +220,49 @@ class FactualContentTests(unittest.TestCase):
             "getpass.getpass", '"result_text":""', "no supported SSO-to-CLI token-copy",
             "non-sensitive contact-request issue",
             'TRINITY_SESSION_JWT="$(python -', "export TRINITY_SESSION_JWT",
-            "without printing the JWT",
+            "only the JWT goes to captured stdout",
         ):
             self.assertIn(phrase, page)
         self.assertNotIn("your-password", page)
         self.assertNotIn("Agent Access-only", page)
+        self.assertNotIn("python - <<", page)
+
+    def test_password_login_snippet_executes_with_mocked_endpoint(self):
+        page = text("docs/using-trinity/api-access.md")
+        match = re.search(
+            r"TRINITY_SESSION_JWT=\"\$\(python -c '\n(.*?)\n'\)\"",
+            page,
+            re.S,
+        )
+        self.assertIsNotNone(match)
+        script = match.group(1)
+        self.assertNotIn("input(", script)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "sitecustomize.py").write_text(
+                "import getpass, io, json, urllib.request\n"
+                "getpass.getpass = lambda prompt: 'test-password'\n"
+                "class Response(io.BytesIO):\n"
+                "    def __enter__(self): return self\n"
+                "    def __exit__(self, *args): self.close()\n"
+                "def fake_urlopen(request, timeout):\n"
+                "    assert request.full_url == 'https://trinityscience.org/auth/login'\n"
+                "    assert timeout == 60\n"
+                "    assert json.loads(request.data) == {'username': 'alice', 'password': 'test-password'}\n"
+                "    return Response(b'{\"token\": \"test-jwt\"}')\n"
+                "urllib.request.urlopen = fake_urlopen\n"
+            )
+            env = dict(os.environ, PYTHONPATH=tmp, PYTHONDONTWRITEBYTECODE="1")
+            result = subprocess.run(
+                [sys.executable, "-c", script],
+                input="alice\n",
+                text=True,
+                capture_output=True,
+                env=env,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "test-jwt\n")
+        self.assertEqual(result.stderr, "Username: ")
 
     def test_github_tokens_are_least_privilege_and_codrive_scope_is_explicit(self):
         token = text("docs/using-trinity/github-token.md")
@@ -250,6 +306,7 @@ class FactualContentTests(unittest.TestCase):
         for field in ("observed_at", "browser", "deployment_version", "facility", "steps", "expected", "actual", "secrets_check"):
             self.assertIn(field, form)
         self.assertIn("Never paste a token", form)
+        self.assertIn("https://github.com/zhenghh04/trinity_hub/blob/main/docs/security.md", form)
 
 
 class ContributorAndRegistryTests(unittest.TestCase):
@@ -294,6 +351,22 @@ class ContributorAndRegistryTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", schedule)
         self.assertNotIn("pull_request:", schedule)
 
+    def test_registry_cards_suppress_empty_and_duplicate_homepages(self):
+        builder = load_registry_builder()
+        without_homepage = builder._agent_card({
+            "id": "example",
+            "name": "Example",
+            "maintainers": [{"github": "octocat"}],
+        })
+        self.assertNotIn(">homepage<", without_homepage)
+        with_duplicate_homepage = builder._agent_card({
+            "id": "example",
+            "name": "Example",
+            "maintainers": [{"contact": "https://example.org"}],
+            "homepage": "https://example.org",
+        })
+        self.assertEqual(with_duplicate_homepage.count('href="https://example.org"'), 1)
+
 
 class PresentationAndMetadataTests(unittest.TestCase):
     def test_screenshot_context_and_lightbox(self):
@@ -329,27 +402,27 @@ class PresentationAndMetadataTests(unittest.TestCase):
         self.assertNotIn("Cost caps", usage)
         self.assertNotIn("Usage & cost caps", usage)
         self.assertNotIn("Usage & cost caps", settings)
+        self.assertIn("Usage & limits", text("docs/whats-new.md"))
 
-    def test_every_campaign_image_uses_its_caption_as_alt_text(self):
+    def test_campaign_images_do_not_duplicate_their_captions(self):
         image_count = 0
-        for page in sorted(DOCS.glob("campaigns/*/*.md")):
-            if page.name == "index.md":
-                continue
+        for page in CAMPAIGN_PAGES:
             content = page.read_text()
             alts = re.findall(r"!\[([^\]]*)\]\([^)]+\)", content)
             captions = re.findall(r"<figcaption>(.*?)</figcaption>", content, re.S)
-            self.assertEqual(len(alts), 2, page)
+            self.assertEqual(alts, ["", ""], page)
             self.assertEqual(len(captions), 2, page)
-            for alt, caption in zip(alts, captions):
-                with self.subTest(page=page.name, alt=alt):
-                    self.assertEqual(" ".join(alt.split()), " ".join(caption.split()))
+            for caption in captions:
+                with self.subTest(page=page.name, caption=caption):
+                    self.assertTrue(" ".join(caption.split()))
                 image_count += 1
-        self.assertEqual(image_count, 82)
+        self.assertEqual(image_count, 2 * len(CAMPAIGN_PAGES))
         css = text("docs/stylesheets/extra.css")
         primary = css.split(".md-typeset .md-button--primary", 1)[1].split("/*", 1)[0]
         self.assertNotIn("var(--tx-iris) 0%", primary)
         self.assertNotIn("#8b7bf8", primary)
         self.assertGreaterEqual(primary.count("#6d59f0"), 2)
+        self.assertIn("#4f3bb5", primary)
 
     def test_page_metadata_robots_sitemap_and_redirect(self):
         moved = DOCS / "using-trinity" / "agents-and-rooms.md"

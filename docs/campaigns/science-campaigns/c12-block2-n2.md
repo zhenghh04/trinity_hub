@@ -6,7 +6,7 @@ description: "Block2 DMRG maps N2 dissociation and matches exact equilibrium ref
 **System(s):** Aurora, Crux & Frontier · **Code:** block2 (DMRG) · **Outcome:** :material-molecule: Success
 
 <figure markdown>
-  ![A nitrogen molecule's triple bond, bound and dissociated.](../../assets/campaigns/c12-block2-n2-system.png)
+  ![](../../assets/campaigns/c12-block2-n2-system.png)
   <figcaption>A nitrogen molecule's triple bond, bound and dissociated.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Breaking a nitrogen molecule's very strong triple bond is a classic hard test fo
 ## Results
 
 <figure markdown>
-  ![DMRG stays exact at dissociation where a simpler mean-field method breaks down by ~9 orders of magnitude.](../../assets/campaigns/c12-block2-n2.png)
+  ![](../../assets/campaigns/c12-block2-n2.png)
   <figcaption>DMRG stays exact at dissociation where a simpler mean-field method breaks down by ~9 orders of magnitude.</figcaption>
 </figure>
 

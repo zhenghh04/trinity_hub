@@ -6,7 +6,7 @@ description: "A matrix-free CUDA GMRES solver lets BEM_3D tackle a 2 TB-equivale
 **Port:** Fortran 90 + OpenMP + LAPACK/ScaLAPACK (CPU) → CUDA / cuSolverDn + custom iterative solver (NVIDIA A100) · **System:** Sirius · **Status:** :material-cube-outline: Completed
 
 <figure markdown>
-  ![A plane wave scattering off a 3D dielectric body.](../../assets/campaigns/bem3d-cuda-port-system.png)
+  ![](../../assets/campaigns/bem3d-cuda-port-system.png)
   <figcaption>A plane wave scattering off a 3D dielectric body.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ The first version of this "matrix-free" approach used a naive parallel-update pa
 ## Results
 
 <figure markdown>
-  ![A matrix-free solver reaches meshes far beyond what any dense method — or the original thesis — could handle.](../../assets/campaigns/bem3d-cuda-port.png)
+  ![](../../assets/campaigns/bem3d-cuda-port.png)
   <figcaption>A matrix-free solver reaches meshes far beyond what any dense method — or the original thesis — could handle.</figcaption>
 </figure>
 

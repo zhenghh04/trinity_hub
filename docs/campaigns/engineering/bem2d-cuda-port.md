@@ -6,7 +6,7 @@ description: "A CUDA rewrite of the BEM_2D scattering code reports a 1,041× A10
 **Port:** Fortran 90 + OpenMP + LAPACK (CPU) → CUDA / cuSolverDn (NVIDIA A100) · **System:** Polaris · **Status:** :material-rocket-launch-outline: Completed
 
 <figure markdown>
-  ![A plane wave scattering off a 2D dielectric cylinder.](../../assets/campaigns/bem2d-cuda-port-system.png)
+  ![](../../assets/campaigns/bem2d-cuda-port-system.png)
   <figcaption>A plane wave scattering off a 2D dielectric cylinder.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ Five rounds of optimization followed: a naive port, then a GPU-occupancy fix, th
 ## Results
 
 <figure markdown>
-  ![A from-scratch GPU port of a 2008 PhD code, with ||x||² matching the CPU reference to all printed digits.](../../assets/campaigns/bem2d-cuda-port.png)
+  ![](../../assets/campaigns/bem2d-cuda-port.png)
   <figcaption>A from-scratch GPU port of a 2008 PhD code, with ||x||² matching the CPU reference to all printed digits.</figcaption>
 </figure>
 

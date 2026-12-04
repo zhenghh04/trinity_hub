@@ -64,13 +64,19 @@ account with a username and password, obtain a session JWT through the password
 login endpoint:
 
 ```bash
-TRINITY_SESSION_JWT="$(python - <<'PY'
+TRINITY_SESSION_JWT="$(python -c '
 import getpass
 import json
+import sys
 from urllib.request import Request, urlopen
 
+sys.stderr.write("Username: ")
+sys.stderr.flush()
+username = sys.stdin.readline().strip()
+if not username:
+    raise SystemExit("Username is required")
 payload = json.dumps({
-    "username": input("Username: "),
+    "username": username,
     "password": getpass.getpass("Password: "),
 }).encode()
 request = Request(
@@ -81,15 +87,15 @@ request = Request(
 )
 with urlopen(request, timeout=60) as response:
     print(json.load(response)["token"])
-PY
-)"
+')"
 export TRINITY_SESSION_JWT
 ```
 
 This prompts for the password instead of exposing it in shell history or the
 command's argument list. Command substitution captures the JSON response's
-**`"token"`** field directly into `TRINITY_SESSION_JWT` without printing the JWT on
-your terminal or adding its value to shell history. This is only the password-account
+**`"token"`** field directly into `TRINITY_SESSION_JWT`. The Python `-c` form keeps
+standard input attached to your terminal, the username prompt goes to stderr, and
+only the JWT goes to captured stdout—not your terminal or shell history. This is only the password-account
 login flow; it is not an API Access token.
 There is currently no supported SSO-to-CLI token-copy procedure; do not extract a
 session JWT from browser storage, URLs, or developer tools.

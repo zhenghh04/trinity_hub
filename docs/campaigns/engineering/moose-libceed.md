@@ -6,7 +6,7 @@ description: "A MOOSE/libCEED Intel-GPU port bypasses the framework's per-elemen
 **Port:** CUDA (NVIDIA A100, Polaris) → SYCL/oneAPI (Intel GPU, Sunspot) · **System:** Sunspot · **Status:** :material-chip: Completed
 
 <figure markdown>
-  ![A finite-element mesh with a diffusing field.](../../assets/campaigns/moose-libceed-system.png)
+  ![](../../assets/campaigns/moose-libceed-system.png)
   <figcaption>A finite-element mesh with a diffusing field.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ The bigger challenge was architectural: the framework's own internal design fire
 ## Results
 
 <figure markdown>
-  ![Bypassing the framework's own per-element loop was worth far more than the GPU port itself.](../../assets/campaigns/moose-libceed.png)
+  ![](../../assets/campaigns/moose-libceed.png)
   <figcaption>Bypassing the framework's own per-element loop was worth far more than the GPU port itself.</figcaption>
 </figure>
 

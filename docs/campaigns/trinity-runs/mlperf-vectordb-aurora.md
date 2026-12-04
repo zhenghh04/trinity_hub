@@ -6,7 +6,7 @@ description: "An Aurora MLPerf Storage run measures 7.40× DAOS-versus-Lustre qu
 **System:** Aurora · **Type:** Storage/ML benchmark · **Outcome:** :material-database-search: Success
 
 <figure markdown>
-  ![A vector database: embeddings in storage, queried for nearest neighbors.](../../assets/campaigns/mlperf-vectordb-aurora-system.png)
+  ![](../../assets/campaigns/mlperf-vectordb-aurora-system.png)
   <figcaption>A vector database: embeddings in storage, queried for nearest neighbors.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ This overnight campaign benchmarked MLPerf Storage's DISKANN vector-database wor
 ## Results
 
 <figure markdown>
-  ![For the documented nqp=32 pair, DAOS delivered 7.40× Lustre's query throughput, while Lustre's p99 latency was 8.61× DAOS's.](../../assets/campaigns/mlperf-vectordb-aurora.png)
+  ![](../../assets/campaigns/mlperf-vectordb-aurora.png)
   <figcaption>For the documented nqp=32 pair, DAOS delivered 7.40× Lustre's query throughput, while Lustre's p99 latency was 8.61× DAOS's.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ body:
       value: |
         **Never paste a token**, password, private key, or any other secret here — this issue is public.
         Redact credentials and sensitive data from every field and attachment. For security-reporting
-        guidance, see [Security & trust](../blob/main/docs/security.md).
+        guidance, see [Security & trust](https://github.com/zhenghh04/trinity_hub/blob/main/docs/security.md).
   - type: input
     id: observed_at
     attributes:

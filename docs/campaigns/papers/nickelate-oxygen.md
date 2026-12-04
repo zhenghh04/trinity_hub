@@ -8,7 +8,7 @@ description: "A simulated oxygen-occupancy sweep directionally supports depth-re
 **System:** Polaris · **Status:** :material-file-document-check-outline: Completed for this scope
 
 <figure markdown>
-  ![Layered nickelate structure with an apical-oxygen vacancy.](../../assets/campaigns/nickelate-oxygen-system.png)
+  ![](../../assets/campaigns/nickelate-oxygen-system.png)
   <figcaption>Layered nickelate structure with an apical-oxygen vacancy.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ A 5-point simulated sweep of apical-oxygen occupancy was run, comparing a standa
 ## Results
 
 <figure markdown>
-  ![Projected imaging stays flat; only the depth-resolved method tracks the underlying oxygen disorder.](../../assets/campaigns/nickelate-oxygen.png)
+  ![](../../assets/campaigns/nickelate-oxygen.png)
   <figcaption>Projected imaging stays flat; only the depth-resolved method tracks the underlying oxygen disorder.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ description: "DFT and classical Monte Carlo reproduce VO2 phase-ordering and sus
 **System:** Local/HPC (DFT + Monte Carlo) · **Status:** :material-check-decagram: Completed
 
 <figure markdown>
-  ![VO2's two phases: rutile (metallic) and monoclinic (insulating).](../../assets/campaigns/vo2-mit-system.png)
+  ![](../../assets/campaigns/vo2-mit-system.png)
   <figcaption>VO2's two phases: rutile (metallic) and monoclinic (insulating).</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ This reproduction re-derives the paper's central result using density functional
 ## Results
 
 <figure markdown>
-  ![Both magnetic energy differences reproduce the paper's qualitative ordering, with uncertainty bounds from a full convergence study.](../../assets/campaigns/vo2-mit.png)
+  ![](../../assets/campaigns/vo2-mit.png)
   <figcaption>Both magnetic energy differences reproduce the paper's qualitative ordering, with uncertainty bounds from a full convergence study.</figcaption>
 </figure>
 

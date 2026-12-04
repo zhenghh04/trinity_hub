@@ -6,7 +6,7 @@ description: "MATEY reaches four-GPU training on Polaris without model-code chan
 **Port:** AMD ROCm / Slurm (Frontier) → NVIDIA CUDA / PBS (Polaris) · **System:** Polaris · **Status:** :material-sync: Completed
 
 <figure markdown>
-  ![A spatiotemporal field with an attention mechanism over it.](../../assets/campaigns/matey-port-system.png)
+  ![](../../assets/campaigns/matey-port-system.png)
   <figcaption>A spatiotemporal field with an attention mechanism over it.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ The entire process — from first looking at the codebase to a working multi-GPU
 ## Results
 
 <figure markdown>
-  ![Train and validation loss track each other closely — no sign of overfitting after the port.](../../assets/campaigns/matey-port.png)
+  ![](../../assets/campaigns/matey-port.png)
   <figcaption>Train and validation loss track each other closely — no sign of overfitting after the port.</figcaption>
 </figure>
 

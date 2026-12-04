@@ -6,7 +6,7 @@ description: "Four independent GROMACS replicas run concurrently on separate Pol
 **System(s):** Polaris · **Code:** GROMACS · **Outcome:** :material-cube-outline: Success
 
 <figure markdown>
-  ![Four independent simulation boxes running concurrently.](../../assets/campaigns/t3-3-gromacs-ensemble-system.png)
+  ![](../../assets/campaigns/t3-3-gromacs-ensemble-system.png)
   <figcaption>Four independent simulation boxes running concurrently.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Rather than one simulation, Trinity launched 4 independent replicas of the same 
 ## Results
 
 <figure markdown>
-  ![Running four replicas concurrently adds negligible per-replica overhead.](../../assets/campaigns/t3-3-gromacs-ensemble.png)
+  ![](../../assets/campaigns/t3-3-gromacs-ensemble.png)
   <figcaption>Running four replicas concurrently adds negligible per-replica overhead.</figcaption>
 </figure>
 

@@ -6,7 +6,7 @@ description: "Identical HACC illegal-memory-access crashes on Polaris and Perlmu
 **System(s):** Polaris & Perlmutter · **Code:** HACC (cosmology N-body) · **Outcome:** :material-bug-outline: Bug confirmed
 
 <figure markdown>
-  ![A cosmological N-body particle distribution.](../../assets/campaigns/c6-hacc-gpu-bug-system.png)
+  ![](../../assets/campaigns/c6-hacc-gpu-bug-system.png)
   <figcaption>A cosmological N-body particle distribution.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity worked through several rounds of command-line argument discovery to get 
 ## Results
 
 <figure markdown>
-  ![The same illegal-memory-access crash appeared on both facilities — a code bug, not a config issue.](../../assets/campaigns/c6-hacc-gpu-bug.png)
+  ![](../../assets/campaigns/c6-hacc-gpu-bug.png)
   <figcaption>The same illegal-memory-access crash appeared on both facilities — a code bug, not a config issue.</figcaption>
 </figure>
 

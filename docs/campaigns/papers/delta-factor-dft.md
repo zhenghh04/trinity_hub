@@ -8,7 +8,7 @@ description: "A four-element DFT equation-of-state subset earns a 0.242 meV/atom
 **System:** Crux · **Status:** :material-scale-balance: Completed for this subset
 
 <figure markdown>
-  ![Four different crystal structures, one per element tested.](../../assets/campaigns/delta-factor-dft-system.png)
+  ![](../../assets/campaigns/delta-factor-dft-system.png)
   <figcaption>Four different crystal structures, one per element tested.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Equation-of-state calculations (energy vs. volume) were run for aluminum, silico
 ## Results
 
 <figure markdown>
-  ![Iron — the paper's own flagged hardest case — shows the largest deviation, exactly as expected.](../../assets/campaigns/delta-factor-dft.png)
+  ![](../../assets/campaigns/delta-factor-dft.png)
   <figcaption>Iron — the paper's own flagged hardest case — shows the largest deviation, exactly as expected.</figcaption>
 </figure>
 

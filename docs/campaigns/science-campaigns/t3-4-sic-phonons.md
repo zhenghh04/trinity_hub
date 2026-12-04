@@ -6,7 +6,7 @@ description: "Quantum ESPRESSO DFPT computes a 3C-SiC zone-center phonon frequen
 **System(s):** Polaris · **Code:** Quantum ESPRESSO (DFPT) · **Outcome:** :material-waveform: Success
 
 <figure markdown>
-  ![3C-SiC's crystal lattice, vibrating.](../../assets/campaigns/t3-4-sic-phonons-system.png)
+  ![](../../assets/campaigns/t3-4-sic-phonons-system.png)
   <figcaption>3C-SiC's crystal lattice, vibrating.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Building on an earlier ground-state SiC calculation, this campaign computed the 
 ## Results
 
 <figure markdown>
-  ![The computed zone-center phonon frequency lands about 1.1% below experiment.](../../assets/campaigns/t3-4-sic-phonons.png)
+  ![](../../assets/campaigns/t3-4-sic-phonons.png)
   <figcaption>The computed zone-center phonon frequency lands about 1.1% below experiment.</figcaption>
 </figure>
 

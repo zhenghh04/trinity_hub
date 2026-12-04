@@ -6,7 +6,7 @@ description: "PyTorch and Intel-GPU Triton builds pass 8 of 9 Aurora checks and 
 **Build + diagnosis:** PyTorch + Triton compiler, Intel GPU backend · **System:** Aurora · **Status:** :material-bug-outline: Completed
 
 <figure markdown>
-  ![A GPU feeding a compiled neural network.](../../assets/campaigns/aurora-pytorch-triton-system.png)
+  ![](../../assets/campaigns/aurora-pytorch-triton-system.png)
   <figcaption>A GPU feeding a compiled neural network.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ Along the way, a subtlety in the compiler's own internals meant an initial quick
 ## Results
 
 <figure markdown>
-  ![Just-in-time compilation delivers a modest, real speedup on top of a working build.](../../assets/campaigns/aurora-pytorch-triton.png)
+  ![](../../assets/campaigns/aurora-pytorch-triton.png)
   <figcaption>Just-in-time compilation delivers a modest, real speedup on top of a working build.</figcaption>
 </figure>
 

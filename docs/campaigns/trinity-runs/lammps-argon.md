@@ -6,7 +6,7 @@ description: "Trinity catches its own supercritical-fluid setup, reruns LAMMPS a
 **System:** Polaris · **Type:** Molecular dynamics (LAMMPS) · **Outcome:** :material-bug-outline: Success, self-corrected
 
 <figure markdown>
-  ![Argon atoms in a simulation box.](../../assets/campaigns/lammps-argon-system.png)
+  ![](../../assets/campaigns/lammps-argon-system.png)
   <figcaption>Argon atoms in a simulation box.</figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ After the run completed, prompted to double check the result, Trinity caught a r
 ## Results
 
 <figure markdown>
-  ![The first attempt landed above argon's critical temperature; the corrected run didn't.](../../assets/campaigns/lammps-argon.png)
+  ![](../../assets/campaigns/lammps-argon.png)
   <figcaption>The first attempt landed above argon's critical temperature; the corrected run didn't.</figcaption>
 </figure>
 

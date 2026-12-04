@@ -6,7 +6,7 @@ description: "A LAMMPS heating ramp locates copper's solid-liquid discontinuity 
 **System(s):** Polaris · **Code:** LAMMPS · **Outcome:** :material-thermometer: Success
 
 <figure markdown>
-  ![Copper atoms: ordered in the solid, disordered in the liquid.](../../assets/campaigns/t3-1-cu-melting-system.png)
+  ![](../../assets/campaigns/t3-1-cu-melting-system.png)
   <figcaption>Copper atoms: ordered in the solid, disordered in the liquid.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Unlike the discrete-temperature argon study, this campaign heated a copper cryst
 ## Results
 
 <figure markdown>
-  ![The simulated bulk crystal superheats past the true melting point — an expected artifact with no surface to nucleate melting.](../../assets/campaigns/t3-1-cu-melting.png)
+  ![](../../assets/campaigns/t3-1-cu-melting.png)
   <figcaption>The simulated bulk crystal superheats past the true melting point — an expected artifact with no surface to nucleate melting.</figcaption>
 </figure>
 

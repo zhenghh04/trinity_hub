@@ -6,7 +6,7 @@ description: "BerkeleyGW applies G0W0 corrections to an Si-EPM test case, report
 **System(s):** Aurora · **Code:** BerkeleyGW · **Outcome:** :material-chart-bell-curve: Partial — Si-EPM run completed; model-specific validation unavailable
 
 <figure markdown>
-  ![A band gap, before and after a many-body correction.](../../assets/campaigns/c8-berkeleygw-g0w0-system.png)
+  ![](../../assets/campaigns/c8-berkeleygw-g0w0-system.png)
   <figcaption>A band gap, before and after a many-body correction.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ This campaign applied the GW many-body perturbation method to an Si-EPM test cas
 ## Results
 
 <figure markdown>
-  ![Reported Γ-point gap values before and after the G0W0 correction for the Si-EPM test case.](../../assets/campaigns/c8-berkeleygw-g0w0.png)
+  ![](../../assets/campaigns/c8-berkeleygw-g0w0.png)
   <figcaption>Reported Γ-point gap values before and after the G0W0 correction for the Si-EPM test case.</figcaption>
 </figure>
 

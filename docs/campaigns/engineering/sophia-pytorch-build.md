@@ -6,7 +6,7 @@ description: "Fallback submission and dependency pinning yield two CUDA/MPI PyTo
 **Build:** PyTorch source → CUDA + MPI build · **System:** Sophia · **Status:** :material-server: Completed
 
 <figure markdown>
-  ![A GPU feeding a neural network.](../../assets/campaigns/sophia-pytorch-build-system.png)
+  ![](../../assets/campaigns/sophia-pytorch-build-system.png)
   <figcaption>A GPU feeding a neural network.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ The most infrastructure-discovery-heavy of the build efforts — both of the usu
 ## Results
 
 <figure markdown>
-  ![Ten distinct build failures, mostly dependency-version conflicts, resolved end to end.](../../assets/campaigns/sophia-pytorch-build.png)
+  ![](../../assets/campaigns/sophia-pytorch-build.png)
   <figcaption>Ten distinct build failures, mostly dependency-version conflicts, resolved end to end.</figcaption>
 </figure>
 

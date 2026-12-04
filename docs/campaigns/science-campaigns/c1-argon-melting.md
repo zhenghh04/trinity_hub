@@ -6,7 +6,7 @@ description: "A seven-temperature LAMMPS sweep locates argon's melting transitio
 **System(s):** Polaris · **Code:** LAMMPS · **Outcome:** :material-snowflake-thermometer: Success
 
 <figure markdown>
-  ![Argon atoms: ordered in the solid, disordered in the liquid.](../../assets/campaigns/c1-argon-melting-system.png)
+  ![](../../assets/campaigns/c1-argon-melting-system.png)
   <figcaption>Argon atoms: ordered in the solid, disordered in the liquid.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity ran a 7-temperature sweep (reduced temperatures 0.50–1.00) of a 4,000-
 ## Results
 
 <figure markdown>
-  ![A sharp jump in potential energy between T*=0.65 and 0.70 marks the melting point.](../../assets/campaigns/c1-argon-melting.png)
+  ![](../../assets/campaigns/c1-argon-melting.png)
   <figcaption>A sharp jump in potential energy between T*=0.65 and 0.70 marks the melting point.</figcaption>
 </figure>
 

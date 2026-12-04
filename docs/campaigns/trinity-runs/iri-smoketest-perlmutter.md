@@ -6,7 +6,7 @@ description: "Trinity's first Perlmutter job verifies four GPUs and filesystem w
 **System:** Perlmutter (NERSC) · **Type:** Infrastructure smoke test · **Outcome:** :material-server: Success
 
 <figure markdown>
-  ![A compute node with 4 GPUs — the target of the very first job.](../../assets/campaigns/iri-smoketest-perlmutter-system.png)
+  ![](../../assets/campaigns/iri-smoketest-perlmutter-system.png)
   <figcaption>A compute node with 4 GPUs — the target of the very first job.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ This was an infrastructure validation run, not a science result — confirming T
 ## Results
 
 <figure markdown>
-  ![The first Perlmutter job correctly detected every GPU on the node.](../../assets/campaigns/iri-smoketest-perlmutter.png)
+  ![](../../assets/campaigns/iri-smoketest-perlmutter.png)
   <figcaption>The first Perlmutter job correctly detected every GPU on the node.</figcaption>
 </figure>
 

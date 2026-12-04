@@ -20,7 +20,7 @@ description: "Browse registered Trinity agents and skills, their capabilities, m
 <p>Microscopy data-analysis assistant for the APS/Argonne X-ray group — answers questions on ptychography, XRF tomography, and the group&#x27;s knowledge base, papers, and live news feeds.</p>
 <ul class="tx-reg-sub"><li><code>xray-data-analysis</code> — Ptychography &amp; XRF reconstruction guidance, parameter selection, and troubleshooting.</li><li><code>knowledge-search</code> — Search the group knowledge base, paper database, and recent news/blogs.</li></ul>
 <p class="tx-reg-domains"><span class="tx-reg-domain">x-ray-microscopy</span><span class="tx-reg-domain">ptychography</span><span class="tx-reg-domain">xrf-tomography</span></p>
-<p class="tx-reg-links"><a href="https://www.aps.anl.gov">https://www.aps.anl.gov</a> · <a href="https://www.aps.anl.gov">homepage</a> · <a href="https://github.com/zhenghh04/trinity_hub/blob/main/registry/agents/super-ray.yaml">YAML</a></p>
+<p class="tx-reg-links"><a href="https://www.aps.anl.gov">https://www.aps.anl.gov</a> · <a href="https://github.com/zhenghh04/trinity_hub/blob/main/registry/agents/super-ray.yaml">YAML</a></p>
 </li></ul></div>
 
 ## Skills

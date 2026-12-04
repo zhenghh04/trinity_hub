@@ -6,7 +6,7 @@ description: "Three GROMACS Trp-cage simulations report RMSD at 280, 325, and 40
 **System(s):** Polaris · **Code:** GROMACS · **Outcome:** :material-dna: Partial — runs completed; scientific interpretation unverified
 
 <figure markdown>
-  ![A folded protein structure, schematically.](../../assets/campaigns/c3-gromacs-trp-cage-system.png)
+  ![](../../assets/campaigns/c3-gromacs-trp-cage-system.png)
   <figcaption>A folded protein structure, schematically.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ Trinity ran three 500-picosecond simulations of the well-studied Trp-cage mini-p
 ## Results
 
 <figure markdown>
-  ![Campaign-summary RMSD values at 280 K, 325 K, and 400 K.](../../assets/campaigns/c3-gromacs-trp-cage.png)
+  ![](../../assets/campaigns/c3-gromacs-trp-cage.png)
   <figcaption>Campaign-summary RMSD values at 280 K, 325 K, and 400 K.</figcaption>
 </figure>
 

@@ -8,7 +8,7 @@ description: "PtyRAD's reproduction rewrites outdated configurations and matches
 **System:** Polaris · **Status:** :material-sync: In progress
 
 <figure markdown>
-  ![An electron probe scanning a sample to form a diffraction pattern.](../../assets/campaigns/ptyrad-system.png)
+  ![](../../assets/campaigns/ptyrad-system.png)
   <figcaption>An electron probe scanning a sample to form a diffraction pattern.</figcaption>
 </figure>
 
@@ -23,7 +23,7 @@ The framework's configuration format had changed since the paper's original snap
 ## Results
 
 <figure markdown>
-  ![Two of six reconstruction targets so far match the authors' own reference run to several significant figures.](../../assets/campaigns/ptyrad.png)
+  ![](../../assets/campaigns/ptyrad.png)
   <figcaption>Two of six reconstruction targets so far match the authors' own reference run to several significant figures.</figcaption>
 </figure>
 
