@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "NekRS turbulent pipe flow at Reynolds number 5,200 runs on Polaris and Aurora, reaching stable flow and 26.73 versus 23.3 steps per second."
+---
 # Turbulent pipe flow across two facilities: Polaris vs. Aurora
 
 **System(s):** Polaris & Aurora · **Code:** NekRS · **Outcome:** :material-sync: Success
 
 <figure markdown>
-  ![c5-nekrs-turbulent-pipe system schematic](../../assets/campaigns/c5-nekrs-turbulent-pipe-system.png)
+  ![](../../assets/campaigns/c5-nekrs-turbulent-pipe-system.png)
   <figcaption>Turbulent flow through a pipe.</figcaption>
 </figure>
 
@@ -20,7 +24,7 @@ Trinity ran an identical spectral-element CFD simulation of turbulent flow throu
 ## Results
 
 <figure markdown>
-  ![c5-nekrs-turbulent-pipe chart](../../assets/campaigns/c5-nekrs-turbulent-pipe.png)
+  ![](../../assets/campaigns/c5-nekrs-turbulent-pipe.png)
   <figcaption>Aurora reached about 87% of Polaris's throughput on the same physics problem.</figcaption>
 </figure>
 

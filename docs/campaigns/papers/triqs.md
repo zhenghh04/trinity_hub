@@ -1,10 +1,15 @@
+---
+glightbox: false
+description: "TRIQS and its impurity solver build cleanly on Crux, and all eight deterministic Hilbert-space tests match published values; phase 2 remains pending."
+---
 # Building a quantum many-body toolkit from scratch — and an exact validation, phase 1 of 2
 
-**Reproducing:** *TRIQS: A toolbox for research on interacting quantum systems* (Parcollet et al., Computer Physics Communications 196, 2015), plus a companion continuous-time quantum Monte Carlo paper (Seth et al., 2016). DOI: 10.1016/j.cpc.2015.04.023
+**Reproducing:** *TRIQS: A toolbox for research on interacting quantum systems* (Parcollet et al., Computer Physics Communications 196, 2015), plus a companion continuous-time quantum Monte Carlo paper (Seth et al., 2016). DOI: 10.1016/j.cpc.2015.04.023 ·
+**Type:** Paper reproduction ·
 **System:** Crux · **Status:** :material-source-branch: Phase 1 of 2 completed
 
 <figure markdown>
-  ![triqs system schematic](../../assets/campaigns/triqs-system.png)
+  ![](../../assets/campaigns/triqs-system.png)
   <figcaption>An abstract lattice model of interacting quantum spins.</figcaption>
 </figure>
 
@@ -19,7 +24,7 @@ The toolkit and its quantum-impurity-solver extension built successfully from so
 ## Results
 
 <figure markdown>
-  ![triqs chart](../../assets/campaigns/triqs.png)
+  ![](../../assets/campaigns/triqs.png)
   <figcaption>Every tested Hilbert-space partitioning matched the published value exactly.</figcaption>
 </figure>
 

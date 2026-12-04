@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "Fallback submission and dependency pinning yield two CUDA/MPI PyTorch installs on Sophia, with limited direct GPU-to-GPU MPI disclosed."
+---
 # Building PyTorch on a system where the usual submission paths didn't work
 
 **Build:** PyTorch source → CUDA + MPI build · **System:** Sophia · **Status:** :material-server: Completed
 
 <figure markdown>
-  ![sophia-pytorch-build system schematic](../../assets/campaigns/sophia-pytorch-build-system.png)
+  ![](../../assets/campaigns/sophia-pytorch-build-system.png)
   <figcaption>A GPU feeding a neural network.</figcaption>
 </figure>
 
@@ -20,7 +24,7 @@ The most infrastructure-discovery-heavy of the build efforts — both of the usu
 ## Results
 
 <figure markdown>
-  ![sophia-pytorch-build chart](../../assets/campaigns/sophia-pytorch-build.png)
+  ![](../../assets/campaigns/sophia-pytorch-build.png)
   <figcaption>Ten distinct build failures, mostly dependency-version conflicts, resolved end to end.</figcaption>
 </figure>
 

@@ -1,10 +1,15 @@
+---
+glightbox: false
+description: "DFT and classical Monte Carlo reproduce VO2 phase-ordering and susceptibility trends with uncertainty bounds, though the original analysis script is unavailable."
+---
 # Vanadium dioxide's metal-insulator transition, revisited
 
-**Reproducing:** *Computation of the Correlated Metal-Insulator Transition in Vanadium Dioxide from First Principles* (H. Zheng & L. K. Wagner, Physical Review Letters 114, 176401, 2015). DOI: 10.1103/PhysRevLett.114.176401
+**Reproducing:** *Computation of the Correlated Metal-Insulator Transition in Vanadium Dioxide from First Principles* (H. Zheng & L. K. Wagner, Physical Review Letters 114, 176401, 2015). DOI: 10.1103/PhysRevLett.114.176401 ·
+**Type:** Paper reproduction ·
 **System:** Local/HPC (DFT + Monte Carlo) · **Status:** :material-check-decagram: Completed
 
 <figure markdown>
-  ![vo2-mit system schematic](../../assets/campaigns/vo2-mit-system.png)
+  ![](../../assets/campaigns/vo2-mit-system.png)
   <figcaption>VO2's two phases: rutile (metallic) and monoclinic (insulating).</figcaption>
 </figure>
 
@@ -19,7 +24,7 @@ This reproduction re-derives the paper's central result using density functional
 ## Results
 
 <figure markdown>
-  ![vo2-mit chart](../../assets/campaigns/vo2-mit.png)
+  ![](../../assets/campaigns/vo2-mit.png)
   <figcaption>Both magnetic energy differences reproduce the paper's qualitative ordering, with uncertainty bounds from a full convergence study.</figcaption>
 </figure>
 

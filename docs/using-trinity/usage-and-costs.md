@@ -1,4 +1,8 @@
-# Usage & cost caps
+---
+description: "Track model tokens and costs, set personal spending limits, understand room budgets, and see who pays for shared work."
+---
+
+# Usage & limits
 
 Trinity's AI models cost money per token. This is separate from your HPC
 allocation hours. This page shows where to see what you've used and how to
@@ -13,7 +17,10 @@ cap it.
   **Cost**.
 - **Across everything:** open **Usage** in the navigation rail.
 
-![Usage view](../assets/screenshots/v2/hub_usage.png)
+<figure markdown="1">
+![Usage totals and charts for a new demo account](../assets/screenshots/v2/hub_usage.png)
+<figcaption>Isolated demo of a new account's <strong>empty 30-day state</strong>: zero sessions, tokens, and cost are expected before any activity, not a snapshot of production usage.</figcaption>
+</figure>
 
 The **Usage** view (*Your usage*) has:
 
@@ -24,20 +31,28 @@ The **Usage** view (*Your usage*) has:
 
 ## Set spending caps
 
-Open **Settings → Usage & limits** (titled **Cost caps**):
+Open **Settings → Usage & limits**:
 
-![Cost caps settings](../assets/screenshots/v2/settings_usage_limits.png)
+<figure markdown="1">
+![Usage &amp; limits settings for daily and per-conversation spending](../assets/screenshots/v2/settings_usage_limits.png)
+<figcaption>Isolated demo settings. A displayed administrator maximum of <strong>$0.00</strong> means <strong>No administrator cap</strong> (unlimited at that layer), not a zero-dollar spending limit.</figcaption>
+</figure>
 
 | Field | Meaning |
 |---|---|
 | **Spent today** | Your spend across all conversations today. Resets at midnight UTC. |
-| **Daily limit** | Most you can spend per UTC day. Leave blank to use the administrator's maximum. |
+| **Daily limit** | Most you can spend per UTC day. Leave blank to use any applicable administrator maximum. |
 | **Per-conversation limit** | Most a single conversation can spend. |
 
-Your caps can't exceed the maximum your administrator sets. Click **Save**.
+A **$0.00** administrator maximum means **No administrator cap** (unlimited), but
+any positive personal daily or per-conversation cap still applies. When an
+administrator sets a positive maximum, your personal caps cannot exceed it. Click
+**Save** after changing your limits.
 
-When you hit a cap, Trinity stops the turn and tells you why. Raise the cap or
-wait for the daily reset.
+When you hit an applicable personal, administrator, or room cap, Trinity stops
+the turn and tells you why. Raise a personal cap within any positive
+administrator maximum, ask the administrator about their cap, or wait for the
+daily reset where applicable.
 
 ## Room budgets
 

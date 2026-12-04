@@ -1,15 +1,19 @@
+---
+description: "Sign in, request an account, connect DOE facilities, configure allocations, and run your first Trinity HPC job."
+---
+
 # Getting started
 
-This guide takes you from no account to your first finished task in about ten
-minutes. You need a web browser, plus an account at any DOE facility you want to
-run jobs on.
+The hands-on steps in this guide take about ten minutes once your account is approved.
+Account-request review time is separate. You need a web browser, plus an account
+at any DOE facility you want to run jobs on.
 
 ## Step 1: Sign in
 
 Open **[trinityscience.org](https://trinityscience.org)**. The sign-in page has
-four buttons, one per identity provider. They show logos, not text:
+four identity-provider buttons, shown as logos rather than text labels:
 
-![Trinity sign-in page with ALCF, NERSC, OLCF and Globus buttons](../assets/screenshots/v2/login_page.png){ width="420" }
+![Trinity sign-in page with ALCF, NERSC, OLCF, and Globus identity-provider logos](../assets/screenshots/v2/login_page.png)
 
 | Button | Use it if… |
 |---|---|
@@ -104,7 +108,7 @@ the **Dashboard → HPC jobs** panel. See [Running HPC jobs](running-jobs.md).
 - **Standing preferences:** add **Custom instructions** under
   **Settings → Assistant**.
 - **Spending limits:** set a daily cap under **Settings → Usage & limits**
-  ([Usage & cost caps](usage-and-costs.md)).
+  ([Usage & limits](usage-and-costs.md)).
 - **Find collaborators:** turn on **Visible to others** under
   **Settings → Account** so colleagues can find you
   ([Collaborators](../collaborate/collaborators.md)).

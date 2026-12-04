@@ -1,10 +1,20 @@
+---
+description: "Create API tokens and use Trinity's HTTP API for blocking queries, streamed events, task replay, and token revocation."
+---
+
 # API access & CLI
 
 Most of what you do in the chat window is also available over a small HTTP API, so
-you can call Trinity from a script, a notebook, another agent, or CI. The endpoint
-speaks the [A2A](https://google.github.io/A2A/) `message/send` and `message/stream`
-shapes: you `POST` a text query and get either a single final answer (blocking) or
-a live event stream (tokens + tool-call cards as they happen).
+you can call Trinity from a script, a notebook, another agent, or CI. This is a
+Trinity-specific, **A2A-inspired** plain HTTP+JSON API: you `POST` a text query and
+get either a single final answer (blocking) or a live event stream (tokens and
+tool-call cards as they happen).
+
+It borrows message-part and streaming ideas from the canonical
+[A2A specification](https://a2a-protocol.org/latest/specification/), but Trinity
+**does not accept standard A2A JSON-RPC** envelopes. Stock A2A clients need an
+adapter that translates their requests and responses to the routes and bodies
+documented here.
 
 !!! info "Base URL"
     The hosted deployment is **`https://trinityscience.org`**. A self-hosted
@@ -16,21 +26,24 @@ a live event stream (tokens + tool-call cards as they happen).
 The easiest way is in the web app:
 
 1. Open **Settings → API Access**.
-2. Choose an expiry: **Expires in 1 day**, **7 days** (the default), or
-   **30 days (max)**.
+2. Choose an expiry. The UI default is **168 hours (7 days)**; the maximum is
+   **720 hours (30 days)**.
 3. Click **Generate token** and **copy it now**. It is not stored and won't be
    shown again.
 4. The pane also shows your **Base URL** and a ready-made **Try it (curl)**
    snippet.
 
-![Settings, API Access pane](../assets/screenshots/v2/settings_api_access.png)
+<figure markdown="1">
+![API Access settings on an isolated local test server](../assets/screenshots/v2/settings_api_access.png)
+<figcaption>This isolated test server capture uses <code>http://localhost:8700</code>. Use your deployment's Base URL instead—<code>https://trinityscience.org</code> for the hosted service, rather than the test server's port.</figcaption>
+</figure>
 
-The token runs work **as you** ("talk to *my* Trinity"), with your credentials
-and cost caps.
+An **API Access** token runs work **as you** ("talk to *my* Trinity"), with your
+credentials and cost caps.
 
 ??? note "Mint a token from the command line instead"
-    If you already have a Trinity session JWT, you can mint the same kind of token
-    with curl:
+    If you already have a Trinity USER session JWT, you can mint an API Access
+    token with curl:
 
     ```bash
     curl -sX POST "https://trinityscience.org/api/agents/trinity/token" \
@@ -39,16 +52,87 @@ and cost caps.
       -d '{"ttl_hours": 168}'
     ```
 
-    `ttl_hours` defaults to 24, max 720 (30 days). The response includes
-    `access_token` (use it as the bearer token) and a `jti` that an operator can
-    use to revoke that single token.
+    If `ttl_hours` is omitted, the API default is **24 hours**. Supplied values
+    are clamped to **1–720 hours**. The response includes `access_token` (use it
+    as the bearer token), `expires_in` (the lifetime in **seconds**), and a full
+    `jti` identifying that token.
 
-Treat the token like a password.
+### Password-account session JWT
 
-Store it in an env var so you don't paste it into every command:
+A Trinity USER session JWT is different from an API Access token. For a local
+account with a username and password, obtain a session JWT through the password
+login endpoint:
 
 ```bash
-export TRINITY_TOKEN="eyJhbGciOi..."
+if TRINITY_SESSION_JWT="$(python3 -c '
+import getpass
+import json
+import sys
+from urllib.request import Request, urlopen
+
+sys.stderr.write("Username: ")
+sys.stderr.flush()
+username = sys.stdin.readline().strip()
+if not username:
+    raise SystemExit("Username is required")
+payload = json.dumps({
+    "username": username,
+    "password": getpass.getpass("Password: "),
+}).encode()
+request = Request(
+    "https://trinityscience.org/auth/login",
+    data=payload,
+    headers={"Content-Type": "application/json"},
+    method="POST",
+)
+with urlopen(request, timeout=60) as response:
+    print(json.load(response)["token"])
+')"; then
+  export TRINITY_SESSION_JWT
+else
+  unset TRINITY_SESSION_JWT
+  printf 'Login failed; no session JWT was set.\n' >&2
+fi
+```
+
+This prompts for the password instead of exposing it in shell history or the
+command's argument list. Command substitution captures the JSON response's
+**`"token"`** field directly into `TRINITY_SESSION_JWT`. The Python `-c` form keeps
+standard input attached to your terminal, the username prompt goes to stderr, and
+only the JWT goes to captured stdout—not your terminal or shell history. A failed
+login unsets the variable instead of exporting an empty token. This is only the password-account
+login flow; it is not an API Access token.
+There is currently no supported SSO-to-CLI token-copy procedure; do not extract a
+session JWT from browser storage, URLs, or developer tools.
+
+!!! danger "If an API Access token leaks"
+    Contact a Trinity administrator **immediately**. An administrator can revoke
+    that individual token with the **admin-only** endpoint below, authenticated
+    with an **admin USER session JWT**:
+
+    ```bash
+    curl -sX POST "https://trinityscience.org/api/agents/trinity/token/revoke" \
+      -H "Authorization: Bearer $TRINITY_ADMIN_SESSION_JWT" \
+      -H "Content-Type: application/json" \
+      -d '{"jti":"full-jti-from-the-original-mint-response"}'
+    ```
+
+    The request needs the full `jti` from the original token-mint response; retain
+    that value with your API-token management records. The abbreviated token ID
+    shown in the web UI is **not enough**, and the UI currently has no self-service
+    full-ID copy or revocation control. If you cannot supply the full `jti`, open a
+    [minimal, non-sensitive contact-request issue](https://github.com/zhenghh04/trinity_hub/issues/new)
+    that asks an administrator to locate and revoke the token. Include the agent ID
+    and approximate issuance time, but never put the leaked token itself in chat,
+    an issue, or another public channel. This limitation applies particularly to
+    web-minted tokens and needs a product improvement.
+
+Treat every token and session JWT like a password. Read it into an environment
+variable without echoing it or placing it in shell history. Run the following in
+**Bash**, not directly in zsh (`read -p` has different behavior there):
+
+```bash
+read -s -p "API Access token: " TRINITY_TOKEN; printf '\n'; export TRINITY_TOKEN
 ```
 
 ## 2. Ask a question (blocking)
@@ -103,9 +187,17 @@ data: {"type":"thinking_delta","text":"check the catalog first..."}
 data: {"type":"tool_complete","name":"mcp__catalog__search_software","input":{"name":"lammps"},"result":"...","is_error":false}
 data: {"type":"text_delta","text":"LAMMPS is supported on "}
 data: {"type":"text_delta","text":"polaris, aurora, perlmutter, frontier, and crux."}
-data: {"type":"done"}
+data: {"type":"done","cost_usd":0.0123,"duration_ms":18420,"turns":1,"input_tokens":1200,"output_tokens":180,"cache_create_tokens":0,"cache_read_tokens":0,"context_tokens":1380,"model":"example-model","is_error":false,"subtype":"success","result_text":""}
 data: [DONE]
 ```
+
+The values in this `done` frame are illustrative. Its fields include `"cost_usd"`,
+`"duration_ms"`, `"turns"`, `"input_tokens"`, `"output_tokens"`,
+`"cache_create_tokens"`, `"cache_read_tokens"`, `"context_tokens"`, `"model"`,
+`"is_error"`, `"subtype"`, and `"result_text"`. Assemble a successful answer from
+`text_delta` frames; successful local turns normally leave `result_text` empty,
+while error/detail paths may populate it. Startup errors may omit fields or return
+zero-valued usage fields rather than a complete usage summary.
 
 | Frame `type` | Meaning |
 |---|---|
@@ -113,12 +205,36 @@ data: [DONE]
 | `thinking_start` / `thinking_delta` | Extended-reasoning tokens (if shown). |
 | `tool_complete` | One card per tool call — `name`, `input`, `result`, `is_error`. |
 | `text_delta` | A chunk of the answer, streamed as it's generated. |
-| `done` | The turn finished (includes cost/turn totals). |
+| `done` | The turn finished, with the usage, model, status, and result fields illustrated above. |
 | `[DONE]` | Stream terminator. |
 
 You'll also see `: keepalive` comment lines roughly every 15 s so a long tool call
-isn't dropped by an intermediary, and on reconnect the server replays the backlog
-so you don't miss frames.
+isn't dropped by an intermediary.
+
+### Reconnect without starting another turn
+
+**Never resend the query to reconnect**: another `POST` to the query endpoint
+**starts a new turn** and may repeat the work. For a **local turn in a persisted
+conversation**, replay the existing task log using
+the same Trinity USER session JWT that owns the conversation:
+
+```bash
+curl -N -X GET "https://trinityscience.org/api/chat/replay/tk-9f3?cursor=0" \
+  -H "Authorization: Bearer $TRINITY_SESSION_JWT" \
+  -H "Accept: text/event-stream"
+```
+
+Replace `tk-9f3` with the `task_id` value from the stream's first `session_id`
+frame. Use `cursor=0` to replay from the beginning, or set `cursor=N` to the count
+of **underlying task-log events** you already consumed—not the count of SSE data
+frames or keepalive comments. The general route shape is
+`GET /api/chat/replay/<task_id>?cursor=N`.
+
+This recipe is only for users who already have a qualifying USER session JWT; as
+noted above, there is no supported SSO-to-CLI token-copy flow. This replay route
+does **not** support API Access-only authentication, stateless one-shot queries,
+or remote wrapper turns. Those callers must retain their original stream rather
+than attempt this USER-session replay.
 
 ## 4. Multi-turn conversations
 
@@ -139,7 +255,8 @@ curl -sX POST "https://trinityscience.org/api/agents/trinity/query" \
 
 ## Request envelope reference
 
-The body is an A2A Query. Only `parts` is required.
+The body is Trinity's A2A-inspired query object, not a standard A2A JSON-RPC
+request. Only `parts` is required.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -173,9 +290,10 @@ The body is an A2A Query. Only `parts` is required.
 
 ## Command-line client (preview)
 
-A `trinity` command-line client is under development. It is not yet published
-on PyPI and currently requires a checkout of the Trinity repository, so most
-users should use the web app or the HTTP API above.
+A `trinity` command-line client is under development. It requires an authorized
+checkout of the **private Trinity implementation repository**; there is
+**no public package** on PyPI or another package index. Most users should use the
+web app or the HTTP API above.
 
 !!! note
     **API Access** tokens are scoped to the query endpoint and do **not** work

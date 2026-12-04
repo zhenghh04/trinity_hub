@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "Machine-learned Ti K-edge XANES predictions match anatase, brookite, and rutile references above 0.9 similarity, using a derivative metric to break a near tie."
+---
 # Predicting Ti K-edge XANES spectra across three TiO2 polymorphs
 
 **System:** Local (ML inference) · **Type:** ML spectral prediction · **Outcome:** :material-waveform: Success
 
 <figure markdown>
-  ![xanes-tio2 system schematic](../../assets/campaigns/xanes-tio2-system.png)
+  ![](../../assets/campaigns/xanes-tio2-system.png)
   <figcaption>The shape of an X-ray absorption spectrum.</figcaption>
 </figure>
 
@@ -20,7 +24,7 @@ Trinity pulled all three TiO2 polymorph structures from Materials Project and co
 ## Results
 
 <figure markdown>
-  ![xanes-tio2 chart](../../assets/campaigns/xanes-tio2.png)
+  ![](../../assets/campaigns/xanes-tio2.png)
   <figcaption>All three polymorphs cleared the 0.9 similarity threshold against experiment.</figcaption>
 </figure>
 

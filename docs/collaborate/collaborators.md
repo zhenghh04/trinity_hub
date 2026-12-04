@@ -1,3 +1,7 @@
+---
+description: "Manage discoverability and contact requests, open private rooms, and connect collaborators for rooms and co-driven sessions."
+---
+
 # Collaborators
 
 **Collaborators** is your contact list. You need a contact connection with

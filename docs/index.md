@@ -1,5 +1,6 @@
 ---
 title: Trinity Hub
+description: "Trinity Hub documentation for using the agentic HPC workspace and extending it with agents and skills."
 hide:
   - navigation
   - toc
@@ -41,11 +42,11 @@ hide:
     </div>
   </div>
   <div class="tx-stats">
-    <div class="tx-stat"><span class="tx-stat__n" data-stat="apps">66</span><span class="tx-stat__l">applications</span></div>
-    <div class="tx-stat"><span class="tx-stat__n" data-stat="systems">11</span><span class="tx-stat__l">HPC systems</span></div>
-    <div class="tx-stat"><span class="tx-stat__n" data-stat="recipes">245</span><span class="tx-stat__l">verified recipes</span></div>
-    <div class="tx-stat"><span class="tx-stat__n" data-stat="smoke">29/29</span><span class="tx-stat__l">smoke tests passing</span></div>
-    <div class="tx-stat"><span class="tx-stat__n" data-stat="campaigns">40+</span><span class="tx-stat__l">documented campaigns</span></div>
+    <div class="tx-stat"><span class="tx-stat__n" data-stat="apps">63</span><span class="tx-stat__l">applications</span></div>
+    <div class="tx-stat"><span class="tx-stat__n" data-stat="systems">10</span><span class="tx-stat__l">systems with software cards</span></div>
+    <div class="tx-stat"><span class="tx-stat__n" data-stat="recipes">266</span><span class="tx-stat__l">software-card entries</span></div>
+    <div class="tx-stat"><span class="tx-stat__n" data-stat="smoke">71/71</span><span class="tx-stat__l">smoke tests passing</span></div>
+    <div class="tx-stat"><span class="tx-stat__n" data-stat="campaigns">41</span><span class="tx-stat__l">documented campaigns</span></div>
   </div>
 </div>
 
@@ -153,15 +154,19 @@ What it has already done end to end: **[Science campaigns](campaigns/index.md)**
 ## Supported facilities
 
 <ul class="tx-facilities">
-  <li><strong>ALCF</strong> Polaris · Aurora · Crux · Sophia · Sirius</li>
+  <li><strong>ALCF</strong> Polaris · Aurora · Crux · Sophia</li>
   <li><strong>NERSC</strong> Perlmutter</li>
   <li><strong>OLCF</strong> Frontier</li>
 </ul>
 
+These are the general-purpose production targets. The current global configuration
+also exposes **access-dependent and testbed targets**: ALCF Sirius, Sunspot, Tara,
+Groq, and JLSE, plus OLCF Odo. See the [system inventory and access qualifications](using-trinity/running-jobs.md#supported-systems).
+
 You need your own account and allocation at a facility to run jobs there.
 Jobs run under the credentials of the person who owns the session (in a room,
-the person who asked the agent). See the [supported-software dashboard](software/index.md) for what is
-built and tested on each system.
+the person who asked the agent). See the [supported-software dashboard](software/index.md) for
+recipe and smoke-test coverage, which is separate from system availability.
 
 !!! info "Getting access"
     Trinity accounts are reviewed by an administrator. Sign in with your

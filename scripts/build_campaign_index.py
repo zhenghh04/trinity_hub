@@ -28,20 +28,41 @@ CATEGORIES = {
 }
 
 # Known systems, for the facet filter (matched case-insensitively in metadata).
-SYSTEMS = ["Aurora", "Cerebras", "Crux", "Frontier", "Odo", "Perlmutter",
+# Unknown non-empty values emit a warning rather than becoming unwieldy facets.
+SYSTEMS = ["Aurora", "Cerebras", "Crux", "Frontier", "Local", "Odo", "Perlmutter",
            "Polaris", "Sirius", "Sophia", "Sunspot", "Tara"]
 
-SYSTEM_KEYS = {"system", "system(s)", "systems", "facility", "facilities"}
-OUTCOME_KEYS = {"outcome", "status", "result"}
-KIND_KEYS = {"type", "code", "build", "port", "benchmark"}
+# Preserve declaration order when a page supplies more than one alias.
+SYSTEM_KEYS = ("system", "system(s)", "systems", "facility", "facilities")
+OUTCOME_KEYS = ("outcome", "status", "result")
+KIND_KEYS = (
+    "type", "code", "build", "port", "benchmark", "optimization",
+    "build + run", "build + diagnosis", "automation / physics verification",
+)
 
 PAIR_RE = re.compile(r"\*\*([^*]+?):\*\*\s*([^·]*)")
 ICON_RE = re.compile(r":[a-z0-9_+-]+:\s*")
-MD_RE = re.compile(r"[*_`]")
+STRONG_RE = re.compile(r"(\*\*|__)(.+?)\1")
+EMPHASIS_RE = re.compile(r"(?<!\w)\*(?=\S)([^*]+?)(?<=\S)\*(?!\w)")
+UNDERSCORE_EMPHASIS_RE = re.compile(r"(?<!\w)_([^_]+)_(?!\w)")
+CODE_SPAN_RE = re.compile(r"`([^`]*)`")
 
 
 def _clean(s: str) -> str:
-    return MD_RE.sub("", ICON_RE.sub("", s)).strip(" .·")
+    """Remove paired inline markup without altering literal code-span contents."""
+    code_spans: list[str] = []
+
+    def protect_code(match: re.Match[str]) -> str:
+        code_spans.append(match.group(1))
+        return f"\x00{len(code_spans) - 1}\x00"
+
+    s = CODE_SPAN_RE.sub(protect_code, s)
+    s = ICON_RE.sub("", s)
+    s = STRONG_RE.sub(r"\2", s)
+    for pattern in (EMPHASIS_RE, UNDERSCORE_EMPHASIS_RE):
+        s = pattern.sub(r"\1", s)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: code_spans[int(m.group(1))], s)
+    return s.strip(" .·")
 
 
 def _classify(outcome: str) -> str:
@@ -60,7 +81,9 @@ def _classify(outcome: str) -> str:
 def _parse(path: Path) -> dict | None:
     title = ""
     pairs: dict[str, str] = {}
-    for line in path.read_text().splitlines()[:12]:
+    for line in path.read_text().splitlines():
+        if line.startswith("## "):
+            break
         if not title and line.startswith("# "):
             title = _clean(line[2:])
         elif "**" in line and ":**" in line:
@@ -98,6 +121,11 @@ def main() -> int:
             e = _parse(f)
             if e:
                 entries.append(e)
+                rel = f.relative_to(ROOT)
+                if e["systemsRaw"] and not e["systems"]:
+                    print(f"warning: no known system in {rel}: {e['systemsRaw']}")
+                if not e["kind"]:
+                    print(f"warning: no campaign kind in {rel}")
             else:
                 print(f"warning: no title found in {f.relative_to(ROOT)} — skipped")
     entries.sort(key=lambda e: (e["category"], e["path"]))

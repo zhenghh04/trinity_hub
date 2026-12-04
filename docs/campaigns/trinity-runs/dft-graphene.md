@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "Three graphene DFT rounds establish 24×24×1 k-mesh convergence, confirm the Dirac cone, and distinguish duplicated logs from a physics anomaly."
+---
 # Graphene band structure via DFT — a 3-round convergence study
 
 **System:** Polaris · **Type:** DFT calculation (Quantum ESPRESSO) · **Outcome:** :material-check-decagram: Success
 
 <figure markdown>
-  ![dft-graphene system schematic](../../assets/campaigns/dft-graphene-system.png)
+  ![](../../assets/campaigns/dft-graphene-system.png)
   <figcaption>Graphene's honeycomb carbon lattice.</figcaption>
 </figure>
 
@@ -26,7 +30,7 @@ The third round added an even denser k-mesh, which shifted the energy by only 0.
 ## Results
 
 <figure markdown>
-  ![dft-graphene chart](../../assets/campaigns/dft-graphene.png)
+  ![](../../assets/campaigns/dft-graphene.png)
   <figcaption>Each denser k-mesh moved the energy less than the last — the signature of convergence.</figcaption>
 </figure>
 

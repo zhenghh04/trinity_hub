@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "A CUDA rewrite of the BEM_2D scattering code reports a 1,041× A100 speedup while matching CPU solution norms to all printed digits."
+---
 # BEM_2D: 1,041x speedup porting a 2008 PhD electromagnetic-scattering code to CUDA
 
 **Port:** Fortran 90 + OpenMP + LAPACK (CPU) → CUDA / cuSolverDn (NVIDIA A100) · **System:** Polaris · **Status:** :material-rocket-launch-outline: Completed
 
 <figure markdown>
-  ![bem2d-cuda-port system schematic](../../assets/campaigns/bem2d-cuda-port-system.png)
+  ![](../../assets/campaigns/bem2d-cuda-port-system.png)
   <figcaption>A plane wave scattering off a 2D dielectric cylinder.</figcaption>
 </figure>
 
@@ -22,12 +26,12 @@ Five rounds of optimization followed: a naive port, then a GPU-occupancy fix, th
 ## Results
 
 <figure markdown>
-  ![bem2d-cuda-port chart](../../assets/campaigns/bem2d-cuda-port.png)
-  <figcaption>A from-scratch GPU port of a 2008 PhD code, verified bit-identical to the CPU reference.</figcaption>
+  ![](../../assets/campaigns/bem2d-cuda-port.png)
+  <figcaption>A from-scratch GPU port of a 2008 PhD code, with ||x||² matching the CPU reference to all printed digits.</figcaption>
 </figure>
 
-- 1,041x wall-clock speedup at a representative problem size, compared to a 32-thread CPU baseline.
-- Every optimization stage produced numerically identical results to the CPU reference, to all printed digits — the tensor-core precision trick recovers full accuracy invisibly.
+- For the documented N=2,000 case, the 32-thread AMD EPYC Milan 7543P Fortran/OpenMP + Cray LibSci baseline took 48.40 s, versus 0.0465 s for warm v11 on a single A100-SXM4-40GB; this is the campaign's reported 1,041× wall-clock speedup.
+- Every optimization stage produced ||x||² values matching the CPU reference to all printed digits; this agreement does not establish full-bit identity.
 - Fusing the assembly and solve steps alone cut data movement between CPU and GPU memory by over 5,000x.
 - Running the same workload across 8 GPUs on 2 nodes gives close to linear (8x) scaling for parameter sweeps — a sweep that would take days on CPU finishes in under a minute.
 

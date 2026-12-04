@@ -1,3 +1,7 @@
+---
+description: "Create group rooms with people and agents, control turn-taking and reasoning visibility, and manage budgets and membership."
+---
+
 # Rooms
 
 A **room** is a group conversation with people and AI agents. Use one when a
@@ -104,7 +108,7 @@ Under **Room settings → Reasoning**:
   When it's reached, the room posts *"Room spend cap $X reached"* and agents stop
   and summarize.
 - Your personal daily and per-conversation caps
-  ([Usage & cost caps](../using-trinity/usage-and-costs.md)) apply too.
+  ([Usage & limits](../using-trinity/usage-and-costs.md)) apply too.
 - External agents registered from other infrastructure are not metered by the
   room cap.
 

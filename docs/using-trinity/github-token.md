@@ -1,3 +1,7 @@
+---
+description: "Create and configure a scoped GitHub token for Trinity, verify repository access, and resolve common authentication errors."
+---
+
 # Connecting GitHub (GITHUB_TOKEN)
 
 Set a **`GITHUB_TOKEN`** so Trinity can act on GitHub *as you* — read your private
@@ -9,26 +13,37 @@ soon as you want Trinity to touch a private repo or write anything back to GitHu
 
 ## 1. Create the token
 
-Create a **classic** personal access token (starts with `ghp_`):
+**Prefer a fine-grained personal access token (PAT)** with a short expiry. Limit
+it to your **selected repositories**, choose the intended **resource owner**, and
+grant only the permissions the work needs.
 
 1. Go to **GitHub → Settings → Developer settings → Personal access tokens →
-   Tokens (classic)** →
-   [Generate new token (classic)](https://github.com/settings/tokens).
-2. Give it a name you'll recognize (e.g. `trinity`) and an expiry.
-3. Select the scopes below.
-4. Generate it and **copy the value now** — GitHub shows it only once.
+   Fine-grained tokens** →
+   [Generate new token](https://github.com/settings/personal-access-tokens/new).
+2. Give it a recognizable name (for example `trinity`) and a short expiry.
+3. Select the resource owner and only the repositories Trinity should access.
+4. Select the repository permissions below.
+5. Generate it and **copy the value now** — GitHub shows it only once.
 
-| Scope | When you need it |
+| Repository permission | When you need it |
 |---|---|
-| `repo` | Always — read/write repositories (issues, PRs, pushes, private repos) |
-| `read:org` | Only if you work with **organization-owned** repos |
-| `workflow` | Only if Trinity must edit GitHub Actions workflow files |
+| **Contents: read** | Read repository files and metadata without pushing changes. |
+| **Contents: write** | Push branches or other repository-content changes; also grants contents read. |
+| **Issues: write** | Create or update issues and comments. |
+| **Pull requests: write** | Create or update pull requests and reviews. |
+| **Workflows: write** | Only when Trinity must change GitHub Actions workflow files. |
+| **Metadata: read** | Automatic for repository access; no action needed. |
 
-!!! warning "Use a classic token, not a fine-grained PAT"
-    Fine-grained PATs do **not** yet work reliably for repo-write operations
-    through the `gh` CLI and some API calls. If issue/PR creation or `git push`
-    fails with a permission error while a fine-grained token is set, switch to a
-    classic token — that resolves it in almost every case.
+!!! note "Organization policy and SAML are separate checks"
+    An organization may require approval for fine-grained PATs or disallow them.
+    If your organization uses SAML single sign-on, you may also need to authorize
+    the credential for that organization. Repository permissions alone do not
+    bypass either control.
+
+Use a broad **classic** PAT only as a short-expiry fallback for a specific,
+documented operation that fine-grained tokens do not actually support. Select
+only the scopes required for that operation (commonly `repo`, plus `workflow`
+when editing Actions workflows); do not use a classic PAT as the default.
 
 ## 2. Set it in Trinity
 
@@ -45,6 +60,13 @@ behalf. → [Settings](settings.md#environment)
 
 The `gh` CLI Trinity uses honors both `GITHUB_TOKEN` and `GH_TOKEN`; set
 **`GITHUB_TOKEN`** — Trinity forwards it to `gh` automatically.
+
+!!! warning "Co-drive uses the owner's GitHub environment"
+    A Driver's turns execute with the session **owner's effective environment**,
+    including `GITHUB_TOKEN` and `GH_TOKEN`. They are not copied to the Driver's
+    own Settings, but Driver prompts can direct tools such as `gh` and `git` to
+    use them with the owner's repository access. Invite only Drivers you trust
+    with that indirect access. See [Co-drive](../collaborate/co-drive.md).
 
 ## 3. Verify it works
 
@@ -64,14 +86,20 @@ forwards it explicitly; if you hit this in a raw shell, prefix the command:
 login --with-token`).
 
 **403 / "Resource not accessible" when creating an issue or PR, or `git push`
-rejected.** The token is missing a scope or is a fine-grained PAT. Recreate it as
-a **classic** token with `repo` (add `read:org` for org repos) and update it in
-Settings → Environment.
+rejected.** Check the token's selected repositories and resource owner, the
+specific repository permission in the table above, organization PAT approval,
+and SAML authorization. Replace an expired token or add only the missing
+permission. If a specifically documented operation is unsupported by
+fine-grained PATs, use a short-expiry classic PAT with only that operation's
+required scopes instead.
 
-**"Bad credentials" / 401.** The token is wrong, expired, or was revoked.
-Generate a new one and replace the value in Settings → Environment.
+**"Bad credentials" / 401.** The token is wrong, expired, revoked, or not
+authorized for the organization. Generate or authorize the token as appropriate
+and replace the value in Settings → Environment.
 
-**Can read public repos but not your private ones.** The `repo` scope isn't
-selected — recreate the token with `repo` checked.
+**Can read public repos but not your private ones.** Confirm that the resource
+owner is correct, the private repository is one of the token's selected
+repositories, **Contents: read** is granted, and any organization approval or
+SAML authorization is complete.
 
 Next: [API access & CLI](api-access.md)

@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "Trinity's first Perlmutter job verifies four GPUs and filesystem writes after fixes for Globus path resolution and Slurm's spooled-script working directory."
+---
 # First job on Perlmutter — and two infrastructure bugs it surfaced
 
 **System:** Perlmutter (NERSC) · **Type:** Infrastructure smoke test · **Outcome:** :material-server: Success
 
 <figure markdown>
-  ![iri-smoketest-perlmutter system schematic](../../assets/campaigns/iri-smoketest-perlmutter-system.png)
+  ![](../../assets/campaigns/iri-smoketest-perlmutter-system.png)
   <figcaption>A compute node with 4 GPUs — the target of the very first job.</figcaption>
 </figure>
 
@@ -20,7 +24,7 @@ This was an infrastructure validation run, not a science result — confirming T
 ## Results
 
 <figure markdown>
-  ![iri-smoketest-perlmutter chart](../../assets/campaigns/iri-smoketest-perlmutter.png)
+  ![](../../assets/campaigns/iri-smoketest-perlmutter.png)
   <figcaption>The first Perlmutter job correctly detected every GPU on the node.</figcaption>
 </figure>
 

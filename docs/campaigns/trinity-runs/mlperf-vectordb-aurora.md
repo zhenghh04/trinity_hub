@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "An Aurora MLPerf Storage run measures 7.40× DAOS-versus-Lustre query throughput at nqp=32, with slower DAOS index writes and a server-side scaling ceiling."
+---
 # MLPerf Storage vector-database benchmark: DAOS vs. Lustre on Aurora
 
 **System:** Aurora · **Type:** Storage/ML benchmark · **Outcome:** :material-database-search: Success
 
 <figure markdown>
-  ![mlperf-vectordb-aurora system schematic](../../assets/campaigns/mlperf-vectordb-aurora-system.png)
+  ![](../../assets/campaigns/mlperf-vectordb-aurora-system.png)
   <figcaption>A vector database: embeddings in storage, queried for nearest neighbors.</figcaption>
 </figure>
 
@@ -20,11 +24,11 @@ This overnight campaign benchmarked MLPerf Storage's DISKANN vector-database wor
 ## Results
 
 <figure markdown>
-  ![mlperf-vectordb-aurora chart](../../assets/campaigns/mlperf-vectordb-aurora.png)
-  <figcaption>DAOS delivered 7–23× the query throughput of Lustre, before multi-node scaling hit a server-side ceiling.</figcaption>
+  ![](../../assets/campaigns/mlperf-vectordb-aurora.png)
+  <figcaption>For the documented nqp=32 pair, DAOS delivered 7.40× Lustre's query throughput, while Lustre's p99 latency was 8.61× DAOS's.</figcaption>
 </figure>
 
-- DAOS search throughput: 2,188 queries/sec vs. Lustre's 296 queries/sec (7-23x faster); p99 latency 28.4 ms (DAOS) vs. 244.4 ms (Lustre) — 10-30x lower.
+- For the documented nqp=32 pair, DAOS search throughput was 2187.8 queries/sec versus Lustre's 295.6 queries/sec (2187.8 / 295.6 = 7.40×); p99 latency was 28.4 ms on DAOS versus 244.4 ms on Lustre, so Lustre's p99 latency relative to DAOS was 244.4 / 28.4 = 8.61×.
 - Index-build (write) phase was actually faster on Lustre (227s) than DAOS (492s) — the DAOS pool was in a degraded state during this run, a real caveat worth disclosing.
 - Multi-node client aggregate throughput scaled from 1,176 to 1,989 to 2,358 queries/sec as client ranks increased, then plateaued — determined to be the ceiling of the single benchmark server, not a client/network limit.
 - Recall@10 = 0.42 for the 100K-vector index.

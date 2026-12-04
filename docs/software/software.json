@@ -1,9 +1,9 @@
 {
- "generated": "2026-09-08T09:00:42Z",
+ "generated": "2026-12-04T05:41:32Z",
  "counts": {
-  "apps": 62,
+  "apps": 63,
   "systems": 10,
-  "cards": 263,
+  "cards": 266,
   "smoke": 71,
   "passed": 71
  },
@@ -27,7 +27,7 @@
    "name": "Aurora",
    "facility": "ALCF",
    "description": "10,624-node Intel Data Center GPU Max Series exascale supercomputer at Argonne National Laboratory",
-   "app_count": 36
+   "app_count": 37
   },
   {
    "id": "frontier",
@@ -62,7 +62,7 @@
    "name": "Sirius",
    "facility": "ALCF",
    "description": "ALCF staging cluster",
-   "app_count": 16
+   "app_count": 18
   },
   {
    "id": "odo",
@@ -107,7 +107,7 @@
   {
    "key": "allegro",
    "name": "allegro",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "Allegro E(3)-equivariant ML interatomic potential (NequIP extension, CUDA for Polaris A100)",
    "systems": {
     "polaris": {
@@ -119,7 +119,7 @@
   {
    "key": "alphafold",
    "name": "AlphaFold",
-   "category": "bioinformatics",
+   "category": "ml",
    "description": "AlphaFold 2: protein structure prediction using JAX + TF (XPU-accelerated)",
    "systems": {
     "aurora": {
@@ -227,7 +227,7 @@
   {
    "key": "block2",
    "name": "block2",
-   "category": "quantum-chemistry",
+   "category": "simulation",
    "description": "block2 (pyblock2) — DMRG / ab-initio matrix-product-state quantum-chemistry solver. CPU (serial/OpenMP) pip wheel installed into a venv off frameworks Python 3.12, with PySCF as the integral/FCIDUMP front end, on ALCF Aurora.",
    "systems": {
     "aurora": {
@@ -287,7 +287,7 @@
   {
    "key": "chai_lab",
    "name": "chai-lab",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "Chai-1 protein structure prediction model (XPU-ported fork for Aurora Intel PVC)",
    "systems": {
     "aurora": {
@@ -321,13 +321,17 @@
     "polaris": {
      "state": "available",
      "build": "completed"
+    },
+    "sirius": {
+     "state": "in_progress",
+     "build": "planned"
     }
    }
   },
   {
    "key": "cp2k",
    "name": "CP2K",
-   "category": "dft",
+   "category": "simulation",
    "description": "Quantum chemistry and molecular dynamics code with Intel oneAPI compilers on Aurora",
    "systems": {
     "aurora": {
@@ -379,7 +383,7 @@
   {
    "key": "deepspeed",
    "name": "DeepSpeed (XPU)",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "Microsoft DeepSpeed with Intel XPU support, built on top of PyTorch XPU for Aurora",
    "systems": {
     "aurora": {
@@ -431,7 +435,7 @@
   {
    "key": "e3sm_scream",
    "name": "E3Sm Scream",
-   "category": "",
+   "category": "simulation",
    "description": "E3SM EAMxx / SCREAM — the C++/Kokkos rewrite of E3SM's atmosphere physics\n(P3 microphysics, SHOC turbulence, RRTMGP radiation, etc.), GPU-portable via\nKokkos. INCITE-demanded climate code (5 proposals), no prior Polaris recipe.\nThis is a STANDALONE library build of components/eamxx driven directly by\nCMake — deliberately NOT the CIME case / test-all-eamxx wrapper, which would\nrequire porting a CIME machine config for Polaris (out of scope for a first\nbuild). E3SM's own committed machine file cmake/machine-files/polaris.cmake\nsupplies the compiler + Kokkos config (it includes EKAT's nvidia-a100.cmake =>\nKokkos_ARCH_AMPERE80 + CMAKE_CUDA_ARCHITECTURES=80, and cuda.cmake =>\nKokkos_ENABLE_CUDA + CUDA_LAMBDA). Adapted from the WarpX/Polaris Kokkos-CUDA\nsibling (software/polaris/warpx.yaml) for the toolchain + nvcc-MPI lessons.\n",
    "systems": {
     "polaris": {
@@ -443,7 +447,7 @@
   {
    "key": "esmfold",
    "name": "ESMFold",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "Single-sequence protein structure prediction using Meta's ESMFold (esmfold_v1) — fast, no MSA required",
    "systems": {
     "polaris": {
@@ -459,7 +463,7 @@
   {
    "key": "flare",
    "name": "FLARE",
-   "category": "machine_learning",
+   "category": "ml",
    "description": "Bayesian ML interatomic force fields (GP / sparse GP FFs) — mir-group/flare. Aurora CPU build: the mir-flare C++ kernel extension (Eigen + LAPACKE from oneMKL + OpenMP + pybind11) built with Intel icx/icpx into an isolated Python venv off the frameworks python.",
    "systems": {
     "aurora": {
@@ -547,7 +551,7 @@
   {
    "key": "grid",
    "name": "grid",
-   "category": "application",
+   "category": "simulation",
    "description": "Grid — data-parallel C++ library for lattice QCD (HIP/gfx90a for Frontier MI250X)",
    "systems": {
     "frontier": {
@@ -575,8 +579,8 @@
      "smoke_cmd": "gmx --version"
     },
     "crux": {
-     "state": "available",
-     "build": "installed"
+     "state": "in_progress",
+     "build": "needs_build"
     },
     "frontier": {
      "state": "pass",
@@ -643,7 +647,7 @@
   {
    "key": "gromacs_opencl",
    "name": "Gromacs Opencl",
-   "category": "",
+   "category": "simulation",
    "description": "",
    "systems": {
     "frontier": {
@@ -659,12 +663,12 @@
    "description": "Hardware/Hybrid Accelerated Cosmology Code - HACCabana proxy with Kokkos SYCL backend on Aurora",
    "systems": {
     "aurora": {
-     "state": "available",
-     "build": "installed"
+     "state": "in_progress",
+     "build": "needs_build"
     },
     "crux": {
-     "state": "available",
-     "build": "installed"
+     "state": "in_progress",
+     "build": "needs_build"
     },
     "frontier": {
      "state": "available",
@@ -807,7 +811,7 @@
   {
    "key": "matey",
    "name": "MATEY",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "Transformer-based spatiotemporal foundation-model framework (multiscale adaptive; vit/svit/avit/turbt) from ORNL.",
    "systems": {
     "polaris": {
@@ -819,8 +823,8 @@
   {
    "key": "megatron",
    "name": "Megatron-LM",
-   "category": "ml-framework",
-   "description": "NVIDIA Megatron-LM / Megatron-Core LLM training with tensor, pipeline, and data parallelism. Installed at /eagle/datascience/hzheng/software/polaris/megatron with a project-local venv layered on the ALCF mconda3.",
+   "category": "ml",
+   "description": "NVIDIA Megatron-LM / Megatron-Core LLM training with tensor, pipeline, and data parallelism. Installed at /eagle/DLIO/trinity/software/polaris/megatron with a project-local venv layered on the ALCF mconda3.",
    "systems": {
     "polaris": {
      "state": "blocked",
@@ -1015,7 +1019,7 @@
   {
    "key": "nixl",
    "name": "NIXL",
-   "category": "",
+   "category": "library",
    "description": "NVIDIA Inference Xfer Library — high-perf point-to-point transfers for AI inference (KV-cache, TP comms)",
    "systems": {
     "polaris": {
@@ -1027,7 +1031,7 @@
   {
    "key": "nwchem",
    "name": "NWChem",
-   "category": "dft",
+   "category": "simulation",
    "description": "Computational chemistry software with Intel oneAPI compilers on Aurora",
    "systems": {
     "aurora": {
@@ -1151,7 +1155,7 @@
   {
    "key": "openfold",
    "name": "OpenFold",
-   "category": "bioinformatics",
+   "category": "ml",
    "description": "AlphaFold2 PyTorch reimplementation — Intel XPU port for Aurora/Sunspot (PVC)",
    "systems": {
     "aurora": {
@@ -1299,7 +1303,7 @@
   {
    "key": "pmkokkos",
    "name": "pmkokkos",
-   "category": "",
+   "category": "simulation",
    "description": "",
    "systems": {
     "aurora": {
@@ -1317,6 +1321,10 @@
     "polaris": {
      "state": "available",
      "build": ""
+    },
+    "sirius": {
+     "state": "available",
+     "build": "installed"
     }
    }
   },
@@ -1339,7 +1347,7 @@
   {
    "key": "pyscf",
    "name": "PySCF",
-   "category": "quantum-chemistry",
+   "category": "simulation",
    "description": "Python-based Simulations of Chemistry Framework (CPU-only; gpu4pyscf requires CUDA)",
    "systems": {
     "aurora": {
@@ -1387,7 +1395,7 @@
   {
    "key": "conda",
    "name": "Python / Conda (frameworks)",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "Intel oneAPI ML stack via module load frameworks — PyTorch 2.8, vLLM 0.10.1rc2, DeepSpeed 0.17.5 on Intel PVC XPU",
    "systems": {
     "aurora": {
@@ -1435,7 +1443,7 @@
   {
    "key": "pytorch",
    "name": "PyTorch (XPU)",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "PyTorch with Intel XPU (GPU) support for Aurora Intel Data Center GPU Max Series",
    "systems": {
     "aurora": {
@@ -1483,7 +1491,7 @@
   {
    "key": "qmcpack",
    "name": "QMCPACK",
-   "category": "dft",
+   "category": "simulation",
    "description": "Quantum Monte Carlo code with SYCL/OpenMP offload for Intel GPU acceleration",
    "systems": {
     "aurora": {
@@ -1543,7 +1551,7 @@
   {
    "key": "qe",
    "name": "Quantum ESPRESSO",
-   "category": "dft",
+   "category": "simulation",
    "description": "Plane-wave DFT code for electronic structure calculations on Aurora with Intel oneAPI",
    "systems": {
     "aurora": {
@@ -1566,9 +1574,9 @@
      "state": "pass",
      "build": "",
      "smoke": "pass",
-     "smoke_date": "2026-08-07",
-     "smoke_result": "Program PWSCF v.7.5 starts",
-     "smoke_cmd": "pw.x --version || pw.x < /dev/null"
+     "smoke_date": "2026-11-16",
+     "smoke_result": "PWSCF 7.5 completed a 3C-SiC PBE SCF: JOB DONE.; total energy -65.19090969 Ry",
+     "smoke_cmd": "module load espresso && srun -n 4 --gpus-per-task=1 pw.x -npool 4 -input scf.in"
     },
     "polaris": {
      "state": "available",
@@ -1651,7 +1659,7 @@
   {
    "key": "tensorflow",
    "name": "TensorFlow (Intel Extension)",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "TensorFlow with Intel Extension for TensorFlow (itex) for XPU acceleration on Aurora",
    "systems": {
     "aurora": {
@@ -1695,8 +1703,8 @@
   {
    "key": "torchtitan",
    "name": "TorchTitan",
-   "category": "ml-framework",
-   "description": "PyTorch-native LLM pretraining reference (llama3/llama4 etc.) with FSDP2, tensor/pipeline/context parallelism and float8. Pinned to tag v0.1.0 — the NEWEST torchtitan release importable under the ALCF module torch 2.8.0 (cuda 12.9). Installed at /eagle/datascience/hzheng/software/polaris/torchtitan with an isolated --system-site-packages venv layered on the ALCF conda torch.",
+   "category": "ml",
+   "description": "PyTorch-native LLM pretraining reference (llama3/llama4 etc.) with FSDP2, tensor/pipeline/context parallelism and float8. Pinned to tag v0.1.0 — the NEWEST torchtitan release importable under the ALCF module torch 2.8.0 (cuda 12.9). Installed at /eagle/DLIO/trinity/software/polaris/torchtitan with an isolated --system-site-packages venv layered on the ALCF conda torch.",
    "systems": {
     "polaris": {
      "state": "available",
@@ -1707,7 +1715,7 @@
   {
    "key": "triqs",
    "name": "TRIQS",
-   "category": "quantum-many-body",
+   "category": "simulation",
    "description": "TRIQS (Toolbox for Research on Interacting Quantum Systems) core library + TRIQS/CTHYB continuous-time hybridization-expansion quantum impurity solver. CPU-only conda-forge install for Crux EPYC.",
    "systems": {
     "crux": {
@@ -1719,7 +1727,7 @@
   {
    "key": "trl",
    "name": "TRL (Transformer Reinforcement Learning)",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "HuggingFace TRL 0.19.1 with GRPOTrainer for reinforcement learning fine-tuning on Aurora Intel XPU. Compatible with Aurora's custom vLLM 0.10.1rc2 XPU build.",
    "systems": {
     "aurora": {
@@ -1735,7 +1743,7 @@
   {
    "key": "unsloth",
    "name": "Unsloth",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "2x faster LoRA/QLoRA fine-tuning of Llama/Qwen/Mistral via fused Triton kernels (single-GPU on Sirius A100)",
    "systems": {
     "sirius": {
@@ -1745,9 +1753,21 @@
    }
   },
   {
+   "key": "vasp",
+   "name": "VASP",
+   "category": "simulation",
+   "description": "Plane-wave PAW DFT code for periodic electronic structure on Aurora; facility-provided oneAPI + OpenMP-offload build targeting Intel PVC GPUs",
+   "systems": {
+    "aurora": {
+     "state": "available",
+     "build": "facility-provided"
+    }
+   }
+  },
+  {
    "key": "video-diffusion",
    "name": "Video Diffusion (open T2V/I2V)",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "Open-source text/image-to-video generation (LTX-Video, HunyuanVideo-1.5, Wan 2.2, Mochi) via diffusers — backs the video-creator generative mode",
    "systems": {
     "polaris": {
@@ -1767,7 +1787,7 @@
   {
    "key": "vllm",
    "name": "vLLM (Intel XPU, frameworks-shipped)",
-   "category": "ml-framework",
+   "category": "ml",
    "description": "vLLM XPU inference on Aurora Intel PVC. The vllm bits ship inside the Aurora `frameworks` module (currently 25.190.0): vllm 0.10.1rc2 XPU + torch 2.8 in /input/frameworks/25.190.0/wheelhouse/. There is NO per-user venv to activate — `module load frameworks` then use the module's `python` directly. (Verified 2026-05-13 via IRI ls: neither /home/hzheng/envs/vllm-aurora-xpu nor any clearml_agent_setup/aurora/venvs/clearml/bin/python exists. The jobs/aurora/mfi-serve-v[3-5]/run.sh scripts source those paths with `|| true` — the activate is a no-op and python resolves to the framework one. See memory feedback_aurora_user_venv_empty.md.)\n",
    "systems": {
     "aurora": {
@@ -1867,7 +1887,7 @@
   {
    "key": "west",
    "name": "WEST",
-   "category": "gw",
+   "category": "simulation",
    "description": "Without Empty STates — massively parallel many-body perturbation theory (GW, BSE) on top of Quantum ESPRESSO",
    "systems": {
     "polaris": {
@@ -1914,6 +1934,15 @@
   }
  ],
  "smokes": [
+  {
+   "app": "Quantum ESPRESSO",
+   "key": "qe",
+   "system": "perlmutter",
+   "state": "pass",
+   "date": "2026-11-16",
+   "result": "PWSCF 7.5 completed a 3C-SiC PBE SCF: JOB DONE.; total energy -65.19090969 Ry",
+   "cmd": "module load espresso && srun -n 4 --gpus-per-task=1 pw.x -npool 4 -input scf.in"
+  },
   {
    "app": "TensorFlow (Intel Extension)",
    "key": "tensorflow",
@@ -2102,15 +2131,6 @@
    "date": "2026-08-07",
    "result": "Program PWSCF v.7.4 starts 6Aug2026",
    "cmd": "pw.x"
-  },
-  {
-   "app": "Quantum ESPRESSO",
-   "key": "qe",
-   "system": "perlmutter",
-   "state": "pass",
-   "date": "2026-08-07",
-   "result": "Program PWSCF v.7.5 starts",
-   "cmd": "pw.x --version || pw.x < /dev/null"
   },
   {
    "app": "QMCPACK",

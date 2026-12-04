@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "GROMACS water-box baselines compare GPU Polaris at 178.7 ns/day with CPU-only Frontier at 93.2 ns/day after facility-specific scheduler fixes."
+---
 # GROMACS water box: GPU (Polaris) vs. CPU-only (Frontier)
 
 **System(s):** Polaris & Frontier · **Code:** GROMACS · **Outcome:** :material-sync: Success
 
 <figure markdown>
-  ![c7-gromacs-multi-facility system schematic](../../assets/campaigns/c7-gromacs-multi-facility-system.png)
+  ![](../../assets/campaigns/c7-gromacs-multi-facility-system.png)
   <figcaption>A box of water molecules.</figcaption>
 </figure>
 
@@ -20,7 +24,7 @@ Trinity ran a standard water-box molecular dynamics benchmark on both systems. O
 ## Results
 
 <figure markdown>
-  ![c7-gromacs-multi-facility chart](../../assets/campaigns/c7-gromacs-multi-facility.png)
+  ![](../../assets/campaigns/c7-gromacs-multi-facility.png)
   <figcaption>This CPU-only Frontier baseline later became the comparison point for a GPU-porting effort.</figcaption>
 </figure>
 

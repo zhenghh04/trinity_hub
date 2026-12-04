@@ -1,3 +1,7 @@
+---
+description: "Choose between co-drive, rooms, read-only links, and scientist review for sharing Trinity work with colleagues."
+---
+
 # Collaborate
 
 Science is a team sport. Trinity gives you four ways to work with other people,

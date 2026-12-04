@@ -1,3 +1,7 @@
+---
+description: "Definitions of Trinity terms, including agents, allocations, campaigns, co-drive, K-atoms, projects, rooms, and workflows."
+---
+
 # Glossary
 
 **Agent**
@@ -54,8 +58,13 @@
 **Provenance**
 : The recorded history of a campaign: tool calls, inputs, outputs, and decisions.
 
+**Review (scientist-review)**
+: The navigation-rail view where invited scientists assess campaign reports and
+  leave structured feedback. See [Scientist review](../collaborate/reviews.md).
+
 **Review mode**
-: A message-box toggle: Trinity asks you to approve each file edit.
+: The message-box toggle where Trinity asks you to approve each file edit. This
+  is separate from the scientist-review **Review** view above.
 
 **Room**
 : A group conversation with people and agents. See [Rooms](../collaborate/rooms.md).

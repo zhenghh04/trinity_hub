@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "Two LAMMPS N2 experiments pair a successful ideal-gas density sweep with a two-site run whose 340 K result misses its 300 K target."
+---
 # N2 gas molecular dynamics — two models, one open-ended ask
 
 **System:** Polaris · **Type:** Molecular dynamics (LAMMPS) · **Outcome:** :material-alert-decagram-outline: Partial
 
 <figure markdown>
-  ![lammps-n2-gas system schematic](../../assets/campaigns/lammps-n2-gas-system.png)
+  ![](../../assets/campaigns/lammps-n2-gas-system.png)
   <figcaption>N2 modeled as diatomic molecules in a simulation box.</figcaption>
 </figure>
 
@@ -22,7 +26,7 @@ Second, it modeled N2 more realistically as a two-site TraPPE-UA (united-atom) m
 ## Results
 
 <figure markdown>
-  ![lammps-n2-gas chart](../../assets/campaigns/lammps-n2-gas.png)
+  ![](../../assets/campaigns/lammps-n2-gas.png)
   <figcaption>A clean ideal-gas sweep alongside a two-site model that overshot its temperature target.</figcaption>
 </figure>
 

@@ -56,6 +56,10 @@ theme:
 
 plugins:
   - search
+  - glightbox
+  - redirects:
+      redirect_maps:
+        using-trinity/agents-and-rooms.md: using-trinity/hubs.md
   # Social cards need network + cairo at build time. `make preview` sets
   # SOCIAL_CARDS=false so local/offline builds skip them; CI keeps the default.
   - social:
@@ -125,7 +129,7 @@ nav:
       - Account & settings:
           - Settings: using-trinity/settings.md
           - Connecting facilities: using-trinity/credentials.md
-          - Usage & cost caps: using-trinity/usage-and-costs.md
+          - Usage & limits: using-trinity/usage-and-costs.md
           - Connecting GitHub: using-trinity/github-token.md
           - API access & CLI: using-trinity/api-access.md
           - Roles & access: using-trinity/roles-and-access.md
@@ -171,8 +175,8 @@ nav:
       - Performance engineering case studies:
           - Overview: campaigns/engineering/index.md
           - "BEM_2D CUDA port (1,041x)": campaigns/engineering/bem2d-cuda-port.md
-          - "BEM_3D CUDA port (502x)": campaigns/engineering/bem3d-cuda-port.md
-          - "GeoSeries PVC (7,638x)": campaigns/engineering/geoseries-pvc.md
+          - "BEM_3D CUDA port (about 2 TB-equivalent matrix-free)": campaigns/engineering/bem3d-cuda-port.md
+          - "GeoSeries optimization on Intel PVC": campaigns/engineering/geoseries-pvc.md
           - MOOSE+libCEED port: campaigns/engineering/moose-libceed.md
           - OpenFold Intel XPU port: campaigns/engineering/openfold-xpu.md
           - GROMACS Frontier GPU port: campaigns/engineering/gromacs-frontier-port.md

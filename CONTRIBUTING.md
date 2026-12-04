@@ -34,14 +34,17 @@ $EDITOR registry/<agents|skills>/<id>.yaml      # fill it in
 pip install -r requirements.txt
 python scripts/validate_registry.py             # must pass
 python scripts/build_index.py                   # refresh registry/INDEX.md
+python scripts/build_registry_page.py            # refresh docs/registry/index.md
 
-git add -A && git commit -m "register <id>" && git push -u origin add-<id>
+# Use registry/agents/<id>.yaml or registry/skills/<id>.yaml as appropriate:
+git add registry/<agents|skills>/<id>.yaml registry/INDEX.md docs/registry/index.md
+git commit -m "register <id>" && git push -u origin add-<id>
 # open the PR
 ```
 
 CI ([`.github/workflows/validate.yml`](.github/workflows/validate.yml)) re-runs the validator
-and confirms `INDEX.md` is up to date. A maintainer reviews and merges
-(see [GOVERNANCE.md](GOVERNANCE.md)).
+and confirms `registry/INDEX.md` and `docs/registry/index.md` are up to date. A maintainer
+reviews and merges (see [GOVERNANCE.md](GOVERNANCE.md)).
 
 ## 3. Rules every entry must follow
 
@@ -81,7 +84,7 @@ Full detail and a worked example: **[docs/register-an-agent.md](docs/register-an
 The site is MkDocs Material. Common tasks are wrapped in the Makefile:
 
 ```bash
-make preview    # live-reload preview at localhost:8000 — works offline
+make preview    # live-reload preview at http://127.0.0.1:8010 — works offline
 make regen      # rebuild all generated files (registry index/catalog, campaign data)
 make validate   # what CI checks: registry schemas + generated files committed fresh
 make linkcheck  # build offline + verify every internal link and anchor resolves

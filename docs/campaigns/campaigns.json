@@ -22,12 +22,12 @@
     "Aurora"
    ],
    "systemsRaw": "Aurora",
-   "kind": "",
+   "kind": "PyTorch + Triton compiler, Intel GPU backend",
    "outcome": "Completed",
    "outcomeClass": "pass"
   },
   {
-   "title": "BEM2D: 1,041x speedup porting a 2008 PhD electromagnetic-scattering code to CUDA",
+   "title": "BEM_2D: 1,041x speedup porting a 2008 PhD electromagnetic-scattering code to CUDA",
    "path": "engineering/bem2d-cuda-port/",
    "category": "engineering",
    "categoryLabel": "Performance engineering",
@@ -40,7 +40,7 @@
    "outcomeClass": "pass"
   },
   {
-   "title": "BEM3D: from a 40GB memory wall to a 2TB-equivalent problem via matrix-free GMRES",
+   "title": "BEM_3D: from a 40GB memory wall to a 2TB-equivalent problem via matrix-free GMRES",
    "path": "engineering/bem3d-cuda-port/",
    "category": "engineering",
    "categoryLabel": "Performance engineering",
@@ -74,7 +74,7 @@
     "Sunspot"
    ],
    "systemsRaw": "Sunspot",
-   "kind": "",
+   "kind": "OpenMP Target offload \u2192 tuned OpenMP Target \u2192 native SYCL kernel",
    "outcome": "Completed",
    "outcomeClass": "pass"
   },
@@ -100,7 +100,7 @@
     "Polaris"
    ],
    "systemsRaw": "Polaris",
-   "kind": "",
+   "kind": "HACC cosmology proxy application",
    "outcome": "Completed",
    "outcomeClass": "pass"
   },
@@ -113,7 +113,7 @@
     "Polaris"
    ],
    "systemsRaw": "Polaris",
-   "kind": "",
+   "kind": "LAMMPS ideal-gas-law check",
    "outcome": "Completed",
    "outcomeClass": "pass"
   },
@@ -178,7 +178,7 @@
     "Crux"
    ],
    "systemsRaw": "Crux",
-   "kind": "",
+   "kind": "Paper reproduction",
    "outcome": "Completed for this subset",
    "outcomeClass": "pass"
   },
@@ -191,7 +191,7 @@
     "Polaris"
    ],
    "systemsRaw": "Polaris",
-   "kind": "",
+   "kind": "Paper reproduction",
    "outcome": "Completed for this scope",
    "outcomeClass": "pass"
   },
@@ -204,7 +204,7 @@
     "Polaris"
    ],
    "systemsRaw": "Polaris",
-   "kind": "",
+   "kind": "Paper reproduction",
    "outcome": "In progress",
    "outcomeClass": "available"
   },
@@ -217,7 +217,7 @@
     "Crux"
    ],
    "systemsRaw": "Crux",
-   "kind": "",
+   "kind": "Paper reproduction",
    "outcome": "Phase 1 of 2 completed",
    "outcomeClass": "available"
   },
@@ -226,9 +226,11 @@
    "path": "papers/vo2-mit/",
    "category": "papers",
    "categoryLabel": "Paper reproductions",
-   "systems": [],
+   "systems": [
+    "Local"
+   ],
    "systemsRaw": "Local/HPC (DFT + Monte Carlo)",
-   "kind": "",
+   "kind": "Paper reproduction",
    "outcome": "Completed",
    "outcomeClass": "pass"
   },
@@ -283,8 +285,8 @@
    ],
    "systemsRaw": "Polaris",
    "kind": "GROMACS",
-   "outcome": "Success",
-   "outcomeClass": "pass"
+   "outcome": "Partial \u2014 runs completed; scientific interpretation unverified",
+   "outcomeClass": "in_progress"
   },
   {
    "title": "Water dimer binding energy \u2014 DFT vs. quantum Monte Carlo",
@@ -342,7 +344,7 @@
    "outcomeClass": "pass"
   },
   {
-   "title": "Opening silicon's band gap the right way: G0W0 many-body corrections",
+   "title": "G0W0 many-body corrections in an Si-EPM test case",
    "path": "science-campaigns/c8-berkeleygw-g0w0/",
    "category": "science-campaigns",
    "categoryLabel": "Autonomous science",
@@ -351,11 +353,11 @@
    ],
    "systemsRaw": "Aurora",
    "kind": "BerkeleyGW",
-   "outcome": "Success",
-   "outcomeClass": "pass"
+   "outcome": "Partial \u2014 Si-EPM run completed; model-specific validation unavailable",
+   "outcomeClass": "in_progress"
   },
   {
-   "title": "Verifying HPC applications actually run",
+   "title": "Recording HPC application smoke checks",
    "path": "science-campaigns/smoke-tests/",
    "category": "science-campaigns",
    "categoryLabel": "Autonomous science",
@@ -371,7 +373,7 @@
     "Sunspot"
    ],
    "systemsRaw": "Aurora, Crux, Frontier, Odo, Perlmutter, Polaris, Sirius, Sophia, Sunspot",
-   "kind": "",
+   "kind": "HPC application smoke-test matrix",
    "outcome": "Ongoing coverage sweep",
    "outcomeClass": "available"
   },
@@ -536,7 +538,9 @@
    "path": "trinity-runs/xanes-tio2/",
    "category": "trinity-runs",
    "categoryLabel": "Trinity runs",
-   "systems": [],
+   "systems": [
+    "Local"
+   ],
    "systemsRaw": "Local (ML inference)",
    "kind": "ML spectral prediction",
    "outcome": "Success",

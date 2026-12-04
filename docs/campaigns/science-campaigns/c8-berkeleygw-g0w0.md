@@ -1,9 +1,13 @@
-# Opening silicon's band gap the right way: G0W0 many-body corrections
+---
+glightbox: false
+description: "BerkeleyGW applies G0W0 corrections to an Si-EPM test case, reporting a gap shift from 3.30 to 5.71 eV without a model-specific validation reference."
+---
+# G0W0 many-body corrections in an Si-EPM test case
 
-**System(s):** Aurora · **Code:** BerkeleyGW · **Outcome:** :material-chart-bell-curve: Success
+**System(s):** Aurora · **Code:** BerkeleyGW · **Outcome:** :material-chart-bell-curve: Partial — Si-EPM run completed; model-specific validation unavailable
 
 <figure markdown>
-  ![c8-berkeleygw-g0w0 system schematic](../../assets/campaigns/c8-berkeleygw-g0w0-system.png)
+  ![](../../assets/campaigns/c8-berkeleygw-g0w0-system.png)
   <figcaption>A band gap, before and after a many-body correction.</figcaption>
 </figure>
 
@@ -15,16 +19,16 @@
 
 ## What happened
 
-Standard DFT underestimates semiconductor band gaps (see the silicon band-structure campaign, 0.54 eV vs. experiment's 1.17 eV). This campaign applied the more accurate — and far more expensive — GW many-body perturbation method to silicon, calculating the dielectric screening and self-energy corrections needed to open up the DFT gap toward its true value.
+This campaign applied the GW many-body perturbation method to an Si-EPM test case, calculating the dielectric screening and self-energy corrections. The values below are campaign-summary outputs for that model, not a validation against silicon's experimental gap.
 
 ## Results
 
 <figure markdown>
-  ![c8-berkeleygw-g0w0 chart](../../assets/campaigns/c8-berkeleygw-g0w0.png)
-  <figcaption>The many-body GW correction opens DFT's underestimated gap toward its true value.</figcaption>
+  ![](../../assets/campaigns/c8-berkeleygw-g0w0.png)
+  <figcaption>Reported Γ-point gap values before and after the G0W0 correction for the Si-EPM test case.</figcaption>
 </figure>
 
-- The GW correction opened silicon's DFT gap from 3.30 eV (a different high-symmetry point/model system, using an empirical pseudopotential route) to 5.71 eV — demonstrating the many-body correction working as expected, using a validated empirical-pseudopotential approach while a full first-principles DFT route was scaffolded for future refinement.
+- For the Si-EPM test case, the campaign reports a Γ-point gap changing from 3.30 eV to 5.71 eV after the G0W0 correction. A model-specific reference for assessing these values is absent.
 - Dielectric screening parameter (epsilon-infinity head) computed as 16.96, a standard sanity-check quantity for this type of calculation.
 
 [← Back to Science campaigns](index.md)

@@ -1,6 +1,30 @@
+---
+description: "Thirteen autonomous physics, chemistry, and engineering campaigns plus an ongoing application smoke-test matrix, emphasizing self-correction and scientific validation."
+---
 # Autonomous science campaigns
 
-A systematic study running real physics, chemistry, and engineering campaigns end-to-end across ALCF, NERSC, and OLCF systems — not to produce a single result, but to examine how well an autonomous agent handles failure, self-corrects, and knows when a result is trustworthy, not just whether a job finished. Across the full study, agents self-corrected roughly 49 of 65 recorded iteration failures with zero human intervention.
+A systematic study running real physics, chemistry, and engineering campaigns end-to-end across ALCF, NERSC, and OLCF systems — not to produce a single result, but to examine how well an autonomous agent handles failure, self-corrects, and knows when a result is trustworthy, not just whether a job finished.
+
+The campaign intervention summary covers **C1–C7a/b and the Frontier GPU build**,
+not every C1–C12 or T3 write-up on this site. It tabulates **65 iterations** and
+**49 self-corrections**, with zero reported human interventions; it does not mean all
+65 iterations were failures. The source table is reproduced here so readers can check
+its scope and denominator without access to a private implementation repository.
+
+| Campaign | System | Iterations | Human interventions | Self-corrections |
+|---|---|---:|---:|---:|
+| C1 LAMMPS | Polaris | 2 | 0 | 1 |
+| C2 QE bands | Polaris | 4 | 0 | 3 |
+| C3 GROMACS Trp-cage | Polaris | 10 | 0 | 9 |
+| C4 QE+QMCPack | Polaris | 4 | 0 | 2 |
+| C5a NekRS | Polaris | 1 | 0 | 0 |
+| C5b NekRS | Aurora | 5 | 0 | 3 |
+| C6a HACC | Polaris | 8 | 0 | 5 (code bug not fixable) |
+| C6b HACC | Perlmutter | 9 | 0 | 6 (code bug not fixable) |
+| C7a GROMACS | Polaris | 9 | 0 | 8 |
+| C7b GROMACS | Frontier | 4 | 0 | 4 |
+| Frontier GPU build | Frontier | 9 | 0 | 8 |
+| **Total** | | **65** | **0** | **49** |
 
 <div class="grid cards" markdown>
 
@@ -24,7 +48,7 @@ A systematic study running real physics, chemistry, and engineering campaigns en
 
     ---
 
-    Three GROMACS runs show a mini-protein's structure destabilizing steadily as temperature climbs.
+    The campaign summary reports RMSD values across three GROMACS temperatures; key analysis details are not documented, so interpretation remains unverified.
 
     [:octicons-arrow-right-24: Read the full campaign](c3-gromacs-trp-cage.md)
 
@@ -60,11 +84,11 @@ A systematic study running real physics, chemistry, and engineering campaigns en
 
     [:octicons-arrow-right-24: Read the full campaign](c7-gromacs-multi-facility.md)
 
--   :material-chart-bell-curve: **Opening silicon's band gap the right way: G0W0 many-body corrections**
+-   :material-chart-bell-curve: **G0W0 many-body corrections in an Si-EPM test case**
 
     ---
 
-    A many-body GW correction pushes silicon's DFT gap toward its true value, as theory predicts.
+    The reported Γ-point gap changes from 3.30 to 5.71 eV in an Si-EPM test case; a model-specific reference is absent.
 
     [:octicons-arrow-right-24: Read the full campaign](c8-berkeleygw-g0w0.md)
 
@@ -72,7 +96,7 @@ A systematic study running real physics, chemistry, and engineering campaigns en
 
     ---
 
-    DMRG matches exact full configuration interaction to nine decimal places, verified on three systems.
+    DMRG agrees with exact full configuration interaction to about 10⁻⁹ Hartree at equilibrium on three systems; Hartree–Fock fails by 0.6–0.8 Hartree at dissociation.
 
     [:octicons-arrow-right-24: Read the full campaign](c12-block2-n2.md)
 
@@ -104,15 +128,15 @@ A systematic study running real physics, chemistry, and engineering campaigns en
 
     ---
 
-    DFPT phonon frequencies land within 1% of experiment, with symmetry checks passing cleanly.
+    DFPT zone-center phonon frequency lands about 1.1% below experiment, with symmetry checks passing cleanly.
 
     [:octicons-arrow-right-24: Read the full campaign](t3-4-sic-phonons.md)
 
--   :material-check-decagram: **Verifying HPC applications actually run**
+-   :material-check-decagram: **Recording HPC application smoke checks**
 
     ---
 
-    A coverage sweep across ~38 applications and 9 systems, checking for a physically sensible result, not just a clean exit.
+    The historical 31 July 2026 playbook snapshot recorded outcomes for 27 of 181 application/system pairs; the application smoke-test matrix is ongoing.
 
     [:octicons-arrow-right-24: Read the full campaign](smoke-tests.md)
 

@@ -1,3 +1,6 @@
+---
+description: "Validate and submit a reusable Trinity skill descriptor with its source, triggers, and maintenance metadata."
+---
 # Contribute a skill
 
 A **skill** is a reusable capability — a procedure, tool wrapper, or workflow — that any
@@ -47,11 +50,13 @@ added: "2026-06"
 ## 2. Validate and open a PR
 
 ```bash
-pip install pyyaml jsonschema
+pip install -r requirements.txt
 python scripts/validate_registry.py
-python scripts/build_index.py
-python scripts/build_registry_page.py
-git checkout -b add-skill-<id> && git commit -am "add skill <id>" && git push -u origin add-skill-<id>
+python scripts/build_index.py                   # refresh registry/INDEX.md
+python scripts/build_registry_page.py            # refresh docs/registry/index.md
+git checkout -b add-skill-<id>
+git add registry/skills/<id>.yaml registry/INDEX.md docs/registry/index.md
+git commit -m "add skill <id>" && git push -u origin add-skill-<id>
 ```
 
 ## 3. What makes a good skill entry
@@ -59,11 +64,15 @@ git checkout -b add-skill-<id> && git commit -am "add skill <id>" && git push -u
 - **A precise `trigger`.** This is how an agent (or a person) knows when to reach for it.
   Write the phrases that should invoke it.
 - **Clear `inputs`/`outputs`.** A planner needs to know what to feed it and what comes back.
-- **A real `source`.** The skill body can live in a git repo (`source.repo` + optional
-  `source.path`) **or** be served by an existing HTTPS endpoint (`source.url`), e.g. a
-  generated `SKILL.md`. Use `source.url` to keep a single source of truth when the body
-  is produced by a web service; the entry here is a pointer. List the `license` so
-  adopters know the terms.
+- **A real `source`.** The source accepts either `repo` or `url`; `path` is optional with
+  `repo`. The skill body can live in a git repo or be served by an existing HTTPS endpoint,
+  such as a generated `SKILL.md`. Use `source.url` to keep a single source of truth when the
+  body is produced by a web service; the entry here is a pointer. List the `license` so
+  adopters know the terms. For a private implementation, set `source.visibility: private`;
+  the entry publishes capability metadata, not a public copy, and the catalog displays
+  `private source` without linking to the implementation. This controls catalog presentation
+  and live-link checks only: public `repo`/`path` YAML fields are not redacted, so never use
+  them to publish a location that must itself remain secret.
 - **Honest `requirements`.** API keys, MCP servers, system access — say what's needed.
 - **No secrets.** Same golden rule as agents: never commit keys or tokens.
 

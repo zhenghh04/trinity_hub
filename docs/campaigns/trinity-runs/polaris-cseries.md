@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "Fixes for NWChem, QMCPACK, and WRF complete all 19 planned Polaris verification checks through automated tooling without direct system access."
+---
 # Closing out Polaris application verification: NWChem, QMCPACK, and WRF
 
 **System:** Polaris · **Type:** Multi-code functional verification · **Outcome:** :material-check-decagram: Success
 
 <figure markdown>
-  ![polaris-cseries system schematic](../../assets/campaigns/polaris-cseries-system.png)
+  ![](../../assets/campaigns/polaris-cseries-system.png)
   <figcaption>One physical system per code: a water molecule, an H2 molecule, an atmospheric grid.</figcaption>
 </figure>
 
@@ -20,7 +24,7 @@ This campaign closed out the last three of a planned set of Polaris application-
 ## Results
 
 <figure markdown>
-  ![polaris-cseries chart](../../assets/campaigns/polaris-cseries.png)
+  ![](../../assets/campaigns/polaris-cseries.png)
   <figcaption>The last three application checks brought Polaris verification to full coverage.</figcaption>
 </figure>
 

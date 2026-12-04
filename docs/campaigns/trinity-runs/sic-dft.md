@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "A first-try 3C-SiC Quantum ESPRESSO calculation converges in eight iterations while flagging smearing and 43.5 kbar residual-pressure caveats."
+---
 # 3C-SiC ground-state energy via Quantum ESPRESSO — and two honestly-flagged caveats
 
 **System:** Polaris · **Type:** DFT calculation (Quantum ESPRESSO) · **Outcome:** :material-atom: Success, with caveats
 
 <figure markdown>
-  ![sic-dft system schematic](../../assets/campaigns/sic-dft-system.png)
+  ![](../../assets/campaigns/sic-dft-system.png)
   <figcaption>3C-SiC's crystal structure: alternating silicon and carbon atoms.</figcaption>
 </figure>
 
@@ -22,7 +26,7 @@ Rather than just declaring success, Trinity flagged two caveats for scientific r
 ## Results
 
 <figure markdown>
-  ![sic-dft chart](../../assets/campaigns/sic-dft.png)
+  ![](../../assets/campaigns/sic-dft.png)
   <figcaption>Illustrative SCF convergence — the run reached high precision in 8 iterations.</figcaption>
 </figure>
 

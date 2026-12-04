@@ -1,3 +1,7 @@
+---
+description: "Connect ALCF, NERSC, OLCF, and Globus, manage token renewal, and set default systems, queues, and allocations."
+---
+
 # Connecting facilities
 
 To run jobs or move data, Trinity needs your permission at each facility. You
@@ -9,11 +13,14 @@ and what you need to renew by hand.
 
 ## Quick reference
 
+Authentication is per facility. See the [available systems](running-jobs.md#supported-systems)
+for the current general-purpose and access-dependent targets.
+
 | Facility / service | How to connect | Renews automatically? |
 |---|---|---|
-| **ALCF** (Polaris, Aurora, Crux, Sophia) | **Connect ALCF** | Yes. The high-assurance file session occasionally needs **Re-authenticate ALCF (high-assurance)**. |
-| **NERSC** (Perlmutter) | **Connect NERSC** | Yes |
-| **OLCF** (Frontier) | **Connect OLCF**, **plus** paste the **OLCF IRI token** and **OLCF S3M token** | **No** for the pasted tokens. Renew them in myOLCF when they expire. |
+| **ALCF** | **Connect ALCF** | Yes. The high-assurance file session occasionally needs **Re-authenticate ALCF (high-assurance)**. |
+| **NERSC** | **Connect NERSC** | Yes |
+| **OLCF** | **Connect OLCF**, **plus** paste the **OLCF IRI token** and **OLCF S3M token** | **No** for the pasted tokens. Renew them in myOLCF when they expire. |
 | **Globus** (data transfer) | **Connect Globus** | Yes |
 
 ## Connect ALCF, NERSC, or OLCF

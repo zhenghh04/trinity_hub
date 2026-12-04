@@ -1,3 +1,6 @@
+---
+description: "Thirteen performance-engineering case studies cover GPU ports, source builds, profiling, numerical validation, and unresolved limitations across DOE systems."
+---
 # Performance engineering case studies
 
 Porting and performance work — moving code across GPU vendors, fixing GPU kernels, building software from source — done end-to-end through Trinity's agentic workflow, with the debugging story and validated numbers, not just a final checkmark.
@@ -8,7 +11,7 @@ Porting and performance work — moving code across GPU vendors, fixing GPU kern
 
     ---
 
-    A 1970s special-function routine gets a from-scratch GPU rewrite, verified bit-identical to the CPU reference at every stage.
+    A 1970s special-function routine gets a from-scratch GPU rewrite, with ||x||² matching the CPU reference to all printed digits at every stage.
 
     [:octicons-arrow-right-24: Read the full case study](bem2d-cuda-port.md)
 

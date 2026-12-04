@@ -1,3 +1,6 @@
+---
+description: "Trace-backed Trinity science, engineering, and paper-reproduction campaigns, including partial results, self-corrections, and searchable campaign records."
+---
 # Science Campaigns
 
 Trinity isn't just a scheduler front-end — it's been run end-to-end on real scientific
@@ -28,9 +31,9 @@ of rigor than one that just reports success.
 
     ---
 
-    A systematic study of 14 physics/chemistry/engineering campaigns across DOE
-    systems, probing how well an autonomous agent self-corrects and knows when to
-    trust its own result.
+    Thirteen science campaign write-ups, plus an ongoing application smoke-test matrix across DOE systems.
+    C9–C11 were scaffolded but are not documented here as completed campaigns; the
+    completed write-ups resume at C12.
 
     [:octicons-arrow-right-24: Browse science campaigns](science-campaigns/index.md)
 

@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "An OpenFold Intel-XPU port replaces two separate CUDA attention call sites and verifies a full GPU forward pass with no silent CPU fallback."
+---
 # Porting an AlphaFold2 reimplementation to Intel GPUs — finding the second hidden kernel
 
 **Port:** PyTorch/CUDA → PyTorch/Intel XPU (SYCL) · **System:** Sunspot · **Status:** :material-dna: Completed
 
 <figure markdown>
-  ![openfold-xpu system schematic](../../assets/campaigns/openfold-xpu-system.png)
+  ![](../../assets/campaigns/openfold-xpu-system.png)
   <figcaption>A folded protein structure, schematically.</figcaption>
 </figure>
 
@@ -22,7 +26,7 @@ The lesson, stated plainly in the writeup: a port that only patches the obvious 
 ## Results
 
 <figure markdown>
-  ![openfold-xpu chart](../../assets/campaigns/openfold-xpu.png)
+  ![](../../assets/campaigns/openfold-xpu.png)
   <figcaption>A single Intel GPU tile edges out a PCIe A100 on this specific inference workload.</figcaption>
 </figure>
 

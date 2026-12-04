@@ -1,3 +1,7 @@
+---
+description: "Organize chats in projects with standing instructions, manage local and remote files, and preview session artifacts."
+---
+
 # Files & projects
 
 A **project** is a folder that holds your chats and files. Projects keep related
@@ -32,6 +36,15 @@ Each project's home page shows:
 5. Click **Create**.
 
 ![New project dialog](../assets/screenshots/v2/projects_new_dialog_crop.png){ width="520" }
+
+!!! note "Project-creation issue status"
+    The project-creation UI issue
+    [#11](https://github.com/zhenghh04/trinity_hub/issues/11) has a **merged**
+    code fix in [agentic_workflows PR #1018](https://github.com/zhenghh04/agentic_workflows/pull/1018).
+    The merge records a code change, not deployment or reporter verification of
+    the fix. Creating a project from chat
+    ([#12](https://github.com/zhenghh04/trinity_hub/issues/12)) remains an open
+    known issue.
 
 !!! example "Good project instructions"
     ```text
@@ -72,7 +85,14 @@ What you can do:
 
 The **Remote** tab browses HPC filesystems through Globus, for example
 `/eagle/<project>` at ALCF. You can navigate, create folders, upload, rename, and
-delete. To move large data, ask in chat:
+delete.
+
+!!! warning "Open Remote-tab issues"
+    Remote folder navigation ([#16](https://github.com/zhenghh04/trinity_hub/issues/16))
+    and file preview ([#19](https://github.com/zhenghh04/trinity_hub/issues/19))
+    remain open known issues. Check these reports if either operation fails.
+
+To move large data, ask in chat:
 
 ```text
 Copy /eagle/MyProject/runs/2026-11-30 to Perlmutter scratch and tell me when

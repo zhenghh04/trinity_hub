@@ -1,9 +1,13 @@
+---
+glightbox: false
+description: "NekRS sustains stable turbulent pipe flow at Reynolds number 19,000 on four Polaris GPUs at about 26 steps per second."
+---
 # Pushing turbulent pipe flow to a higher Reynolds number
 
 **System(s):** Polaris · **Code:** NekRS · **Outcome:** :material-speedometer: Success
 
 <figure markdown>
-  ![t3-2-nekrs-high-re system schematic](../../assets/campaigns/t3-2-nekrs-high-re-system.png)
+  ![](../../assets/campaigns/t3-2-nekrs-high-re-system.png)
   <figcaption>Turbulent flow through a pipe, at higher turbulence.</figcaption>
 </figure>
 
@@ -20,7 +24,7 @@ This campaign pushed the same spectral-element CFD method used in the earlier pi
 ## Results
 
 <figure markdown>
-  ![t3-2-nekrs-high-re chart](../../assets/campaigns/t3-2-nekrs-high-re.png)
+  ![](../../assets/campaigns/t3-2-nekrs-high-re.png)
   <figcaption>Throughput barely changes even though the flow is far more turbulent.</figcaption>
 </figure>
 

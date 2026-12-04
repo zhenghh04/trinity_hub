@@ -1,3 +1,6 @@
+---
+description: "Five paper-reproduction case studies compare rebuilt calculations with published results, documenting completed scopes, pending phases, and reproducibility caveats."
+---
 # Reproducing published science
 
 Reproducing a published paper end-to-end — rebuilding the software, rerunning the calculation, and checking the numbers against what was published — is one of the best stress tests of both a scientific method and an agentic HPC workflow. These are the reproductions with real, checkable results so far; more are in progress.

@@ -1,3 +1,7 @@
+---
+description: "Publish campaign reports, invite domain reviewers, comment on passages, and integrate structured scientific feedback into Trinity."
+---
+
 # Scientist review
 
 **Review** is where domain scientists check the results of a Trinity campaign.

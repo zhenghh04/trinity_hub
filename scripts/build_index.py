@@ -35,9 +35,14 @@ def _load(kind: str) -> list[dict]:
     return sorted(out, key=lambda e: e["id"])
 
 
+def _cell(value: str) -> str:
+    """Normalize whitespace and escape free text for a Markdown table cell."""
+    return " ".join(value.split()).replace("\\", "\\\\").replace("|", "\\|")
+
+
 def _maint(e: dict) -> str:
     m = (e.get("maintainers") or [{}])[0]
-    return m.get("github", "—")
+    return _cell(m.get("github") or m.get("contact") or "—")
 
 
 def main() -> int:
@@ -57,8 +62,8 @@ def main() -> int:
     ]
     for e in agents:
         lines.append("| `{id}` | {name} | {domains} | {protocol} | {status} | {m} |".format(
-            id=e["id"], name=e.get("name", ""),
-            domains=", ".join(e.get("domains") or []),
+            id=e["id"], name=_cell(e.get("name", "")),
+            domains=_cell(", ".join(e.get("domains") or [])),
             protocol=e.get("protocol", ""), status=e.get("status", ""), m=_maint(e)))
     if not agents:
         lines.append("| _none yet_ | | | | | |")
@@ -67,11 +72,14 @@ def main() -> int:
               "| id | name | domains | status | source |",
               "|---|---|---|---|---|"]
     for e in skills:
-        src = (e.get("source") or {}).get("repo") or (e.get("source") or {}).get("url", "")
+        source = e.get("source") or {}
+        src = "private source" if source.get("visibility") == "private" else (
+            source.get("repo") or source.get("url", "")
+        )
         lines.append("| `{id}` | {name} | {domains} | {status} | {src} |".format(
-            id=e["id"], name=e.get("name", ""),
-            domains=", ".join(e.get("domains") or []),
-            status=e.get("status", ""), src=src))
+            id=e["id"], name=_cell(e.get("name", "")),
+            domains=_cell(", ".join(e.get("domains") or [])),
+            status=e.get("status", ""), src=_cell(src)))
     if not skills:
         lines.append("| _none yet_ | | | | |")
 

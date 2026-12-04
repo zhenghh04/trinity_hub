@@ -1,10 +1,15 @@
+---
+glightbox: false
+description: "PtyRAD's reproduction rewrites outdated configurations and matches two of six targets to several significant figures, with four targets still queued."
+---
 # Does an open-source ptychography framework reproduce its own paper?
 
-**Reproducing:** *PtyRAD: A High-Performance and Flexible Ptychographic Reconstruction Framework with Automatic Differentiation* (Lee et al., Microscopy and Microanalysis, 2025). DOI: 10.1093/mam/ozaf070
+**Reproducing:** *PtyRAD: A High-Performance and Flexible Ptychographic Reconstruction Framework with Automatic Differentiation* (Lee et al., Microscopy and Microanalysis, 2025). DOI: 10.1093/mam/ozaf070 ·
+**Type:** Paper reproduction ·
 **System:** Polaris · **Status:** :material-sync: In progress
 
 <figure markdown>
-  ![ptyrad system schematic](../../assets/campaigns/ptyrad-system.png)
+  ![](../../assets/campaigns/ptyrad-system.png)
   <figcaption>An electron probe scanning a sample to form a diffraction pattern.</figcaption>
 </figure>
 
@@ -19,7 +24,7 @@ The framework's configuration format had changed since the paper's original snap
 ## Results
 
 <figure markdown>
-  ![ptyrad chart](../../assets/campaigns/ptyrad.png)
+  ![](../../assets/campaigns/ptyrad.png)
   <figcaption>Two of six reconstruction targets so far match the authors' own reference run to several significant figures.</figcaption>
 </figure>
 
