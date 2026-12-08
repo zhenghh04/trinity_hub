@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-04T05:41:32Z",
+ "generated": "2026-12-08T06:27:26Z",
  "counts": {
-  "apps": 63,
+  "apps": 64,
   "systems": 10,
-  "cards": 266,
-  "smoke": 71,
-  "passed": 71
+  "cards": 270,
+  "smoke": 94,
+  "passed": 94
  },
  "systems": [
   {
@@ -20,7 +20,7 @@
    "name": "Perlmutter",
    "facility": "NERSC",
    "description": "GPU/CPU hybrid supercomputer at NERSC (NVIDIA A100 GPUs + AMD Milan CPUs)",
-   "app_count": 40
+   "app_count": 41
   },
   {
    "id": "aurora",
@@ -34,14 +34,14 @@
    "name": "Frontier",
    "facility": "OLCF",
    "description": "9408-node AMD MI250X exascale GPU system at Oak Ridge National Laboratory",
-   "app_count": 31
+   "app_count": 32
   },
   {
    "id": "tara",
    "name": "Tara",
    "facility": "ALCF",
    "description": "ALCF Tara North — GH200 (Grace-Hopper) inference cluster; cabinet-isolated, max 112-node jobs",
-   "app_count": 28
+   "app_count": 29
   },
   {
    "id": "crux",
@@ -69,7 +69,7 @@
    "name": "Odo",
    "facility": "OLCF",
    "description": "30-node AMD MI250X training system at Oak Ridge National Laboratory (Frontier architecture clone)",
-   "app_count": 13
+   "app_count": 14
   },
   {
    "id": "sophia",
@@ -101,6 +101,30 @@
     "tara": {
      "state": "available",
      "build": "installed"
+    }
+   }
+  },
+  {
+   "key": "agents",
+   "name": "Agent CLIs",
+   "category": "tool",
+   "description": "OpenCode, Codex, and Claude Code command-line agent runtimes for Frontier",
+   "systems": {
+    "frontier": {
+     "state": "available",
+     "build": ""
+    },
+    "odo": {
+     "state": "available",
+     "build": ""
+    },
+    "perlmutter": {
+     "state": "available",
+     "build": ""
+    },
+    "tara": {
+     "state": "available",
+     "build": ""
     }
    }
   },
@@ -195,8 +219,12 @@
      "smoke_cmd": "BerkeleyGW testsuite Si-EPM (real flavor) — empirical-pseudopotential mean field (no external DFT) + epsilon GW dielectric matrix"
     },
     "crux": {
-     "state": "available",
-     "build": "success"
+     "state": "pass",
+     "build": "success",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: max eigenvalue error 2.4e-15 (real and cplx); max epsilon-head error 2.6e-12 (real), 2.7e-12 (cplx)",
+     "smoke_cmd": "Compute-node run of the installed testsuite case $PREFIX/testsuite/Si-EPM, for each\nflavor: epm2bgw.x WFN.in and WFNq.in (serial; real_or_complex 2 for cplx), then\nepsilon.{real,cplx}.x with \"nv_block 3\" on 4 ranks (mpiexec -n 4 --ppn 4,\nOMP_NUM_THREADS=1).\n"
     },
     "frontier": {
      "state": "available",
@@ -235,8 +263,12 @@
      "build": "success"
     },
     "crux": {
-     "state": "available",
-     "build": "working"
+     "state": "pass",
+     "build": "working",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: block2 0.5.3, RHF -2.098545936998, FCI -2.166387448635, DMRG -2.166387448604 Ha, delta 3.09e-11",
+     "smoke_cmd": "PySCF venv python, OMP_NUM_THREADS=4: H4 chain (H-H 1 Angstrom, STO-3G) RHF (conv_tol 1e-12) -> PySCF FCI; block2 DMRGDriver(SU2, n_threads=4) get_qc_mpo -> random MPS (bond dimension 100) -> 10 sweeps (noise 1e-6 for 4 sweeps, then 0)"
     },
     "frontier": {
      "state": "pass",
@@ -255,8 +287,12 @@
      "build": "working"
     },
     "polaris": {
-     "state": "available",
-     "build": "working"
+     "state": "pass",
+     "build": "working",
+     "smoke": "pass",
+     "smoke_date": "2026-12-07",
+     "smoke_result": "PASS: DMRG -2.1663874486280266 Ha, FCI -2.1663874486347625 Ha, absolute error 6.736e-12 Ha (limit 1e-6). This verifies the legacy conda/2025-09-28 environment only, not the target-base rebuild.",
+     "smoke_cmd": "H4/STO-3G serial DMRGDriver(SU2) versus PySCF FCI; legacy venv, four OpenMP threads"
     },
     "sunspot": {
      "state": "available",
@@ -343,8 +379,12 @@
      "smoke_cmd": "cp2k --version"
     },
     "crux": {
-     "state": "in_progress",
-     "build": "needs_build"
+     "state": "pass",
+     "build": "installed",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: H2O -17.220891242897387 Ha (difference 0), SCF converged in 17 steps; regtests correct 16 / 16, 0 failed, 0 wrong, Status OK, 3 min",
+     "smoke_cmd": "unset LD_LIBRARY_PATH PYTHONPATH PYTHONHOME; source <install_path>/cp2k-env.sh; OMP_NUM_THREADS=1 $CP2K_MPIEXEC -launcher fork -n 2 $CP2K_BIN -i h2o.inp -o h2o.out; then python3 $CP2K_REGTEST_TREE/tests/do_regtest.py --mpiranks 2 --ompthreads 1 --mpiexec '$CP2K_MPIEXEC -launcher fork' --restrictdir QS/regtest-{sto,fftw,elpa,wfn-restart,gpw-2-1} --skip_unittests <bindir> psmp"
     },
     "frontier": {
      "state": "pass",
@@ -579,8 +619,12 @@
      "smoke_cmd": "gmx --version"
     },
     "crux": {
-     "state": "in_progress",
-     "build": "needs_build"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: 501 steps, -42.21 kJ/mol per molecule, 295.0 K, drift 0.00161",
+     "smoke_cmd": "gmx_mpi genconf -nbox 2 2 2 on share/gromacs/top/spc216.gro (1728 SPC waters, OPLS-AA),\ngrompp, then mdrun -ntomp 2 on 4 ranks (mpiexec -n 4 --ppn 4 --depth 2 --cpu-bind depth):\nPME, rcoulomb = rvdw = 1.0 nm, DispCorr EnerPres, 500 x 2 fs, v-rescale 300 K.\n"
     },
     "frontier": {
      "state": "pass",
@@ -667,8 +711,12 @@
      "build": "needs_build"
     },
     "crux": {
-     "state": "in_progress",
-     "build": "needs_build"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: 262144 particles, substeps 0-4 done, kick time 4.8509, exit 0",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich; OMP_NUM_THREADS=2 mpiexec -n 1 driver_short-range -s -t 0 -c 064.indat.params (the recipe's smoke params, NG/NP 64)"
     },
     "frontier": {
      "state": "available",
@@ -703,8 +751,12 @@
      "build": "built"
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: residual 0.00277914, 121.65 Gflops, 0.35 s",
+     "smoke_cmd": "xhpl with HPL.dat N=4000, NB=128, P x Q = 2 x 2 on 4 ranks (mpiexec -n 4 --ppn 4, OMP_NUM_THREADS=1)"
     },
     "frontier": {
      "state": "available",
@@ -771,8 +823,12 @@
      "smoke_cmd": "lmp -h"
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: step-250 TotEng -2.2812174 (difference 0 at print precision); Temp, E_pair and Press also identical to the shipped log at steps 0, 50, 100, 150, 200, 250",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich; OMP_NUM_THREADS=2 mpiexec -n 2 lmp -pk kokkos -k on t 2 -sf kk -in in.melt -log log.lammps (in.melt copied from the build's src/lammps/examples/melt)"
     },
     "frontier": {
      "state": "pass",
@@ -911,8 +967,12 @@
      "smoke_cmd": "namd3"
     },
     "crux": {
-     "state": "in_progress",
-     "build": "needs_build"
+     "state": "pass",
+     "build": "installed",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: VDW -1348.2932 vs -1348.2930629 kcal/mol (relative 1.0e-7); switched VDW relative error 1.3e-7; NVE drift 2.4e-4 kcal/mol and stdev 3.7e-4 kcal/mol against mean KE 167.1 kcal/mol; initial T 102.6 K; NVE wallclock 0.43 s",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich; source <install_path>/namd-env.sh; write an 864-atom LJ argon box (eps 0.238 kcal/mol, rmin/2 1.911 A, 34.8 A cube); OMP_NUM_THREADS=1 mpiexec -n 4 --ppn 4 $NAMD_BIN ar_e0.namd (run 0, 12 A cutoff, switching off); then ar_nve.namd (1000 x 2 fs NVE, switchdist 10, cutoff 12, 100 K start)"
     },
     "frontier": {
      "state": "available",
@@ -947,8 +1007,12 @@
      "build": "built"
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: X 6.759103e-05, Y 7.842019e-05, P 6.930129e-05",
+     "smoke_cmd": "copy smoke/eddy_uv (nek5000, eddy_uv.rea, eddy_uv.map), write SESSION.NAME, mpiexec -n 4 --ppn 4 ./nek5000"
     },
     "frontier": {
      "state": "available",
@@ -991,8 +1055,12 @@
      "build": "installed"
     },
     "crux": {
-     "state": "available",
-     "build": "installed"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: vx error 0.00118739, pr 0.0116924, s1 0.0314561, s2 0.0344489; velIter 1, pIter 0, s01Iter 0, s02Iter 0; TESTS passed; 2 MPI tasks, OCCA mode Serial; 214 s wall including the JIT (solve 1.5 s); 271 JIT ELF objects, none needing LibSci",
+     "smoke_cmd": "setup as above (PrgEnv-gnu, cray-mpich, cray-python/3.12.12, cray-libsci unloaded, OCCA_CXX/OCCA_CXXFLAGS); ethier copied from $NEKRS_HOME/examples/ethier; OMP_NUM_THREADS=1 mpiexec -n 2 --ppn 2 /eagle/DLIO/trinity/software/crux/nekrs/23.0-cpe2603/bin/nekrs --setup ethier.par --cimode 3"
     },
     "frontier": {
      "state": "available",
@@ -1039,8 +1107,12 @@
      "build": "built"
     },
     "crux": {
-     "state": "in_progress",
-     "build": "needs_build"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: Total SCF energy -1.116759310192 Ha, nuclear repulsion 0.715104390540 Ha, nproc 3, Total times 0.5 s; h2.out has no util_blas or MPI_Abort message",
+     "smoke_cmd": "setup as above (PrgEnv-gnu, cray-mpich, cray-libsci, NWCHEM_BASIS_LIBRARY, NWCHEM_NWPW_LIBRARY); mpiexec -n 4 --ppn 4 /eagle/DLIO/trinity/software/crux/nwchem/7.2.3-cpe2603/bin/nwchem h2.nw (H2 at H-H 0.74 Angstrom, STO-3G, scf thresh 1e-10)"
     },
     "frontier": {
      "state": "available",
@@ -1087,8 +1159,12 @@
      "build": "installed"
     },
     "crux": {
-     "state": "available",
-     "build": "success"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: Nyx d07aea4 / AMReX 73cfe00, 10 coarse steps, a 0.015625 -> 0.0172590927, EdS invariant spread 4.11e-11 (allowed 2.57e-8)",
+     "smoke_cmd": "cp share/MiniSB/inputs.32 inputs; cp share/MiniSB/ic_sb_32.ascii .; OMP_NUM_THREADS=2 mpiexec -n 4 --ppn 4 --depth 2 --cpu-bind depth nyx_minisb.ex inputs max_step=10 nyx.v=1 amr.v=1 amr.plot_files_output=0 amr.checkpoint_files_output=0"
     },
     "frontier": {
      "state": "available",
@@ -1131,8 +1207,12 @@
      "build": "installed"
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: Time = 0.3s and End reached, ExecutionTime 56.1205 s (ClockTime 59 s), 12225 cells; final cumulative continuity error 3.50267e-09, the same value the build-time validator recorded for this binary",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich cray-python/3.12.12; export MPI_ROOT=$CRAY_MPICH_DIR WM_MPLIB=SYSTEMMPI FOAM_INST_DIR=<install_path parent>; source $FOAM_INST_DIR/OpenFOAM-11/etc/bashrc; cp -a $FOAM_TUTORIALS/incompressibleFluid/pitzDaily .; cd pitzDaily; bash ./Allrun"
     },
     "frontier": {
      "state": "available",
@@ -1219,8 +1299,12 @@
      "smoke_cmd": "python -c \"import openmc\""
     },
     "crux": {
-     "state": "available",
-     "build": "installed"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: combined k = 1.20249 +/- 0.00293 (k - 1.2 = 0.00249), leakage 0",
+     "smoke_cmd": "venv python writes a 2-group infinite-medium multigroup model (mgxs.h5, reflective 20 cm cube, chi entirely in group 0, k_inf = 1.2 by hand and by numpy eigensolve); then OMP_NUM_THREADS=2 mpiexec -n 2 --ppn 2 --depth 2 --cpu-bind depth openmc, eigenvalue mode, 30 batches (10 inactive) x 5000 particles, seed 1"
     },
     "frontier": {
      "state": "pass",
@@ -1290,9 +1374,9 @@
      "state": "pass",
      "build": "built",
      "smoke": "pass",
-     "smoke_date": "2026-07-09",
-     "smoke_result": "1335 atoms, minimized + 20k steps completed (coverage campaign). OpenCL path also validated 2026-05-11 (30.7 ns/day).",
-     "smoke_cmd": "TIP3P water box (Modeller.addSolvent), NVT 20k steps, CPU platform (simulation.py)"
+     "smoke_date": "2026-12-07",
+     "smoke_result": "PASS: 1,503 atoms, finite energies, final potential -19918.849982129388 kJ/mol. Verifies the legacy venv only; the conda/2026-10-01 rebuild remains UNVERIFIED. Historical: OpenCL 30.7 ns/day on 2026-05-11.",
+     "smoke_cmd": "OpenMM 8.5.1 TIP3P water box, minimization + 20,000 CPU NVT steps (runtime-functional-smoke-a)"
     },
     "tara": {
      "state": "available",
@@ -1355,8 +1439,12 @@
      "build": ""
     },
     "crux": {
-     "state": "available",
-     "build": "working"
+     "state": "pass",
+     "build": "working",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: pyscf 2.13.1, E_RHF -1.116759307396 Ha",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich; unset PYTHONPATH PYTHONHOME; PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 /eagle/DLIO/trinity/software/crux/pyscf/venv/bin/python: H2 (H-H 0.74 Angstrom, STO-3G) scf.RHF(mol).run()"
     },
     "frontier": {
      "state": "pass",
@@ -1407,8 +1495,12 @@
      "smoke_cmd": "python --version"
     },
     "crux": {
-     "state": "listed",
-     "build": ""
+     "state": "pass",
+     "build": "",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: torch 2.11.0+cpu, cuda False, matmul 54.0, scipy 1.17.1, MPI (4, 1), mpi_size 2, allreduce 3",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich; LD_LIBRARY_PATH=$CRAY_MPICH_DIR/lib-abi-mpich; OMP_NUM_THREADS=2 mpiexec -n 2 --ppn 2 --depth 2 --cpu-bind depth <conda_env>/bin/python python_smokes.py conda (mpi4py allreduce of rank+1, torch [[1,2],[3,4]] @ itself summed, numpy sum, torch.cuda.is_available() must be False)"
     },
     "odo": {
      "state": "available",
@@ -1466,9 +1558,9 @@
      "state": "pass",
      "build": "installed",
      "smoke": "pass",
-     "smoke_date": "2026-07-09",
-     "smoke_result": "torch 2.8.0; world_size=4; loss 2.31 -> 0.31 over 60 steps (campaign C19)",
-     "smoke_cmd": "torchrun --standalone --nproc_per_node=4 train.py (DDP, NCCL, 4x A100)"
+     "smoke_date": "2026-12-05",
+     "smoke_result": "PASS: Python 3.13.15, PyTorch 2.14.0 (torch CUDA 13.0), cuDNN 9.26.0; all four A100 ranks passed NCCL all-reduce (sum=6), CUDA GEMM, and cuDNN convolution. Polaris job 7953655 exited 0; fresh outputs/functional_smoke.json from run 20261205-185443.",
+     "smoke_cmd": "torchrun --standalone --nproc_per_node=4 script/pytorch_smoke.py (conda/2026-10-01)"
     },
     "sirius": {
      "state": "in_progress",
@@ -1503,8 +1595,12 @@
      "smoke_cmd": "qmcpack"
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS (real and complex): LocalEnergy -10.65021869, deviation -5e-8 (-0.05 sigma); TotalSamples 9; Total Execution time 0.358 s (real) and 0.375 s (complex)",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich cray-python/3.12.12 cray-fftw/3.3.10.11 cray-libsci/26.03.0 cray-hdf5-parallel/1.14.3.9; OMP_NUM_THREADS=1 mpiexec -n 1 qmcpack[_complex] det_qmc_short.in.xml; python3 check_scalars.py -p det_qmc_short -s 0 -e 2 -n 3 --le '-10.65021864 0.000001' --ts '9 0.0'"
     },
     "frontier": {
      "state": "available",
@@ -1563,8 +1659,12 @@
      "smoke_cmd": "pw.x"
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: total energy -93.45213094 Ry (difference 0 at print precision), convergence in 7 iterations, PWSCF 3.74 s CPU / 4.79 s wall on 2 ranks",
+     "smoke_cmd": "module purge; module load PrgEnv-gnu cray-mpich cray-fftw/3.3.10.11 cray-libsci/26.03.0; OMP_NUM_THREADS=1 mpiexec -n 2 pw.x -input pw.in > pw.out (pw.in and the UPF copied from the build run's smoke/ directory, pseudo_dir and outdir rewritten to the run dir)"
     },
     "frontier": {
      "state": "available",
@@ -1719,8 +1819,12 @@
    "description": "TRIQS (Toolbox for Research on Interacting Quantum Systems) core library + TRIQS/CTHYB continuous-time hybridization-expansion quantum impurity solver. CPU-only conda-forge install for Crux EPYC.",
    "systems": {
     "crux": {
-     "state": "available",
-     "build": "working"
+     "state": "pass",
+     "build": "working",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: python 3.11.15, triqs 4.0.1, triqs_cthyb 4.0.0, numpy 2.4.6, mpi size 1. U~0: sign 1, n 0.503/0.493, max deviation from G0 0.019, Im G(iw0) -8.1183 vs G0 -8.1199, -G(beta/2) 0.22487 vs exact 0.22471, 40 s. U=4: sign 1, n 0.509/0.504, Re G(iw0) -8.4e-5, Im G(iw0) -0.0695, -G(beta/2) 0.00116, 13 s. 177 mapped files: 168 under /lus/eagle/projects/DLIO/trinity/software/crux, the rest system libraries.",
+     "smoke_cmd": "module purge; unset LD_LIBRARY_PATH PYTHONPATH PYTHONHOME and every PMI_/PALS_/OMPI_/PMIX_ variable; PATH=<env>/bin:$PATH OPAL_PREFIX=<env> python3.11 triqs_cthyb_aim.py: half-filled single-level Anderson impurity, Wilson (flat) bath D=1, V=0.2, beta=50, h_int = U n_up n_dn, U = 1e-6 and 4; CTHYB n_cycles 400000, length_cycle 50, n_warmup_cycles 20000, random_seed 34788"
     }
    }
   },
@@ -1799,8 +1903,12 @@
      "smoke_cmd": "python -c \"import vllm\""
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "installed",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: 4/4 prompts, 96/96 tokens identical, max |delta logprob| 1.156e-05; torch 2.11.0+cpu, cuda False; vLLM 122 s vs transformers 14.5 s for the same tokens (including engine start-up)",
+     "smoke_cmd": "unset LD_LIBRARY_PATH PYTHONPATH PYTHONHOME; source <install_path>/vllm-env.sh; HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 VLLM_CPU_KVCACHE_SPACE=1 VLLM_ENABLE_V1_MULTIPROCESSING=0 $VLLM_PYTHON vllm_generate.py /eagle/DLIO/trinity/software/crux/vllm/models/SmolLM2-135M 24 0-7 (the last argument sets VLLM_CPU_OMP_THREADS_BIND)"
     },
     "frontier": {
      "state": "available",
@@ -1855,8 +1963,12 @@
      "build": "working"
     },
     "crux": {
-     "state": "available",
-     "build": "installed"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-06",
+     "smoke_result": "PASS: analytic kinetic energy 2.7381796e-07 J, step 0 2.7381796e-07 J, peak field / initial kinetic 0.99949, max total-energy deviation 0.008568 (same-step centering)",
+     "smoke_cmd": "OMP_NUM_THREADS=2 mpiexec -n 4 --ppn 4 --depth 2 --cpu-bind depth warpx.3d.MPI.OMP.DP.PDP.OPMD.EB.QED warpx.in (3D Langmuir oscillation: 32^3 cells over a 40 um periodic box, electrons n0 = 2e24 m^-3 with 2 macroparticles per cell, sinusoidal momentum perturbation epsilon = 0.01, Yee / Esirkepov / energy-conserving gather / Boris, 40 steps, reduced diagnostics PN FE PE every step)"
     },
     "frontier": {
      "state": "available",
@@ -1911,8 +2023,12 @@
      "build": "installed"
     },
     "crux": {
-     "state": "available",
-     "build": "built"
+     "state": "pass",
+     "build": "built",
+     "smoke": "pass",
+     "smoke_date": "2026-12-07",
+     "smoke_result": "PASS: G1 162/162 variables identical; G2 worst W 2.67e-7 of max |W| (limit 1e-5); G3 worst P 1.49e-4 of max |P| (limit 1e-2); peak updraft 7.8345 m/s (run4 7.8342); QCLOUD 2.57e-3 and QRAIN 1.53e-4 kg/kg domain maxima at 10 min; NetCDF CDF-2; against the old prefix's r4a run1 at 10 min, worst P 1.82e-4; 14 s wall for the whole smoke (ideal.exe and three wrf.exe runs). Not bitwise across rank counts: 547 of 8262 variable-frames differ between run1 and run4",
+     "smoke_cmd": "setup as above (PrgEnv-gnu, cray-mpich, cray-hdf5, cray-netcdf, LD_LIBRARY_PATH); test/em_quarter_ss copied from smoke_tree with only &time_control rewritten (10 model minutes, a history frame after every 12 s step, no restart); OMP_NUM_THREADS=1 mpiexec -n 1 --ppn 1 ideal.exe, then mpiexec -n N --ppn N wrf.exe for N = 1 (run1), 4 (run4) and 4 again (run4b)"
     },
     "frontier": {
      "state": "available",
@@ -1934,6 +2050,231 @@
   }
  ],
  "smokes": [
+  {
+   "app": "WRF",
+   "key": "wrf",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-07",
+   "result": "PASS: G1 162/162 variables identical; G2 worst W 2.67e-7 of max |W| (limit 1e-5); G3 worst P 1.49e-4 of max |P| (limit 1e-2); peak updraft 7.8345 m/s (run4 7.8342); QCLOUD 2.57e-3 and QRAIN 1.53e-4 kg/kg domain maxima at 10 min; NetCDF CDF-2; against the old prefix's r4a run1 at 10 min, worst P 1.82e-4; 14 s wall for the whole smoke (ideal.exe and three wrf.exe runs). Not bitwise across rank counts: 547 of 8262 variable-frames differ between run1 and run4",
+   "cmd": "setup as above (PrgEnv-gnu, cray-mpich, cray-hdf5, cray-netcdf, LD_LIBRARY_PATH); test/em_quarter_ss copied from smoke_tree with only &time_control rewritten (10 model minutes, a history frame after every 12 s step, no restart); OMP_NUM_THREADS=1 mpiexec -n 1 --ppn 1 ideal.exe, then mpiexec -n N --ppn N wrf.exe for N = 1 (run1), 4 (run4) and 4 again (run4b)"
+  },
+  {
+   "app": "OpenMM",
+   "key": "openmm",
+   "system": "polaris",
+   "state": "pass",
+   "date": "2026-12-07",
+   "result": "PASS: 1,503 atoms, finite energies, final potential -19918.849982129388 kJ/mol. Verifies the legacy venv only; the conda/2026-10-01 rebuild remains UNVERIFIED. Historical: OpenCL 30.7 ns/day on 2026-05-11.",
+   "cmd": "OpenMM 8.5.1 TIP3P water box, minimization + 20,000 CPU NVT steps (runtime-functional-smoke-a)"
+  },
+  {
+   "app": "block2",
+   "key": "block2",
+   "system": "polaris",
+   "state": "pass",
+   "date": "2026-12-07",
+   "result": "PASS: DMRG -2.1663874486280266 Ha, FCI -2.1663874486347625 Ha, absolute error 6.736e-12 Ha (limit 1e-6). This verifies the legacy conda/2025-09-28 environment only, not the target-base rebuild.",
+   "cmd": "H4/STO-3G serial DMRGDriver(SU2) versus PySCF FCI; legacy venv, four OpenMP threads"
+  },
+  {
+   "app": "Warpx",
+   "key": "warpx",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: analytic kinetic energy 2.7381796e-07 J, step 0 2.7381796e-07 J, peak field / initial kinetic 0.99949, max total-energy deviation 0.008568 (same-step centering)",
+   "cmd": "OMP_NUM_THREADS=2 mpiexec -n 4 --ppn 4 --depth 2 --cpu-bind depth warpx.3d.MPI.OMP.DP.PDP.OPMD.EB.QED warpx.in (3D Langmuir oscillation: 32^3 cells over a 40 um periodic box, electrons n0 = 2e24 m^-3 with 2 macroparticles per cell, sinusoidal momentum perturbation epsilon = 0.01, Yee / Esirkepov / energy-conserving gather / Boris, 40 steps, reduced diagnostics PN FE PE every step)"
+  },
+  {
+   "app": "vLLM (Intel XPU, frameworks-shipped)",
+   "key": "vllm",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: 4/4 prompts, 96/96 tokens identical, max |delta logprob| 1.156e-05; torch 2.11.0+cpu, cuda False; vLLM 122 s vs transformers 14.5 s for the same tokens (including engine start-up)",
+   "cmd": "unset LD_LIBRARY_PATH PYTHONPATH PYTHONHOME; source <install_path>/vllm-env.sh; HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 VLLM_CPU_KVCACHE_SPACE=1 VLLM_ENABLE_V1_MULTIPROCESSING=0 $VLLM_PYTHON vllm_generate.py /eagle/DLIO/trinity/software/crux/vllm/models/SmolLM2-135M 24 0-7 (the last argument sets VLLM_CPU_OMP_THREADS_BIND)"
+  },
+  {
+   "app": "TRIQS",
+   "key": "triqs",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: python 3.11.15, triqs 4.0.1, triqs_cthyb 4.0.0, numpy 2.4.6, mpi size 1. U~0: sign 1, n 0.503/0.493, max deviation from G0 0.019, Im G(iw0) -8.1183 vs G0 -8.1199, -G(beta/2) 0.22487 vs exact 0.22471, 40 s. U=4: sign 1, n 0.509/0.504, Re G(iw0) -8.4e-5, Im G(iw0) -0.0695, -G(beta/2) 0.00116, 13 s. 177 mapped files: 168 under /lus/eagle/projects/DLIO/trinity/software/crux, the rest system libraries.",
+   "cmd": "module purge; unset LD_LIBRARY_PATH PYTHONPATH PYTHONHOME and every PMI_/PALS_/OMPI_/PMIX_ variable; PATH=<env>/bin:$PATH OPAL_PREFIX=<env> python3.11 triqs_cthyb_aim.py: half-filled single-level Anderson impurity, Wilson (flat) bath D=1, V=0.2, beta=50, h_int = U n_up n_dn, U = 1e-6 and 4; CTHYB n_cycles 400000, length_cycle 50, n_warmup_cycles 20000, random_seed 34788"
+  },
+  {
+   "app": "Quantum ESPRESSO",
+   "key": "qe",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: total energy -93.45213094 Ry (difference 0 at print precision), convergence in 7 iterations, PWSCF 3.74 s CPU / 4.79 s wall on 2 ranks",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich cray-fftw/3.3.10.11 cray-libsci/26.03.0; OMP_NUM_THREADS=1 mpiexec -n 2 pw.x -input pw.in > pw.out (pw.in and the UPF copied from the build run's smoke/ directory, pseudo_dir and outdir rewritten to the run dir)"
+  },
+  {
+   "app": "QMCPACK",
+   "key": "qmcpack",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS (real and complex): LocalEnergy -10.65021869, deviation -5e-8 (-0.05 sigma); TotalSamples 9; Total Execution time 0.358 s (real) and 0.375 s (complex)",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich cray-python/3.12.12 cray-fftw/3.3.10.11 cray-libsci/26.03.0 cray-hdf5-parallel/1.14.3.9; OMP_NUM_THREADS=1 mpiexec -n 1 qmcpack[_complex] det_qmc_short.in.xml; python3 check_scalars.py -p det_qmc_short -s 0 -e 2 -n 3 --le '-10.65021864 0.000001' --ts '9 0.0'"
+  },
+  {
+   "app": "Python / Conda (frameworks)",
+   "key": "conda",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: torch 2.11.0+cpu, cuda False, matmul 54.0, scipy 1.17.1, MPI (4, 1), mpi_size 2, allreduce 3",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich; LD_LIBRARY_PATH=$CRAY_MPICH_DIR/lib-abi-mpich; OMP_NUM_THREADS=2 mpiexec -n 2 --ppn 2 --depth 2 --cpu-bind depth <conda_env>/bin/python python_smokes.py conda (mpi4py allreduce of rank+1, torch [[1,2],[3,4]] @ itself summed, numpy sum, torch.cuda.is_available() must be False)"
+  },
+  {
+   "app": "PySCF",
+   "key": "pyscf",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: pyscf 2.13.1, E_RHF -1.116759307396 Ha",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich; unset PYTHONPATH PYTHONHOME; PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 /eagle/DLIO/trinity/software/crux/pyscf/venv/bin/python: H2 (H-H 0.74 Angstrom, STO-3G) scf.RHF(mol).run()"
+  },
+  {
+   "app": "OpenMC",
+   "key": "openmc",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: combined k = 1.20249 +/- 0.00293 (k - 1.2 = 0.00249), leakage 0",
+   "cmd": "venv python writes a 2-group infinite-medium multigroup model (mgxs.h5, reflective 20 cm cube, chi entirely in group 0, k_inf = 1.2 by hand and by numpy eigensolve); then OMP_NUM_THREADS=2 mpiexec -n 2 --ppn 2 --depth 2 --cpu-bind depth openmc, eigenvalue mode, 30 batches (10 inactive) x 5000 particles, seed 1"
+  },
+  {
+   "app": "OpenFOAM",
+   "key": "openfoam",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: Time = 0.3s and End reached, ExecutionTime 56.1205 s (ClockTime 59 s), 12225 cells; final cumulative continuity error 3.50267e-09, the same value the build-time validator recorded for this binary",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich cray-python/3.12.12; export MPI_ROOT=$CRAY_MPICH_DIR WM_MPLIB=SYSTEMMPI FOAM_INST_DIR=<install_path parent>; source $FOAM_INST_DIR/OpenFOAM-11/etc/bashrc; cp -a $FOAM_TUTORIALS/incompressibleFluid/pitzDaily .; cd pitzDaily; bash ./Allrun"
+  },
+  {
+   "app": "Nyx",
+   "key": "nyx",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: Nyx d07aea4 / AMReX 73cfe00, 10 coarse steps, a 0.015625 -> 0.0172590927, EdS invariant spread 4.11e-11 (allowed 2.57e-8)",
+   "cmd": "cp share/MiniSB/inputs.32 inputs; cp share/MiniSB/ic_sb_32.ascii .; OMP_NUM_THREADS=2 mpiexec -n 4 --ppn 4 --depth 2 --cpu-bind depth nyx_minisb.ex inputs max_step=10 nyx.v=1 amr.v=1 amr.plot_files_output=0 amr.checkpoint_files_output=0"
+  },
+  {
+   "app": "NWChem",
+   "key": "nwchem",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: Total SCF energy -1.116759310192 Ha, nuclear repulsion 0.715104390540 Ha, nproc 3, Total times 0.5 s; h2.out has no util_blas or MPI_Abort message",
+   "cmd": "setup as above (PrgEnv-gnu, cray-mpich, cray-libsci, NWCHEM_BASIS_LIBRARY, NWCHEM_NWPW_LIBRARY); mpiexec -n 4 --ppn 4 /eagle/DLIO/trinity/software/crux/nwchem/7.2.3-cpe2603/bin/nwchem h2.nw (H2 at H-H 0.74 Angstrom, STO-3G, scf thresh 1e-10)"
+  },
+  {
+   "app": "NekRS",
+   "key": "nekrs",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: vx error 0.00118739, pr 0.0116924, s1 0.0314561, s2 0.0344489; velIter 1, pIter 0, s01Iter 0, s02Iter 0; TESTS passed; 2 MPI tasks, OCCA mode Serial; 214 s wall including the JIT (solve 1.5 s); 271 JIT ELF objects, none needing LibSci",
+   "cmd": "setup as above (PrgEnv-gnu, cray-mpich, cray-python/3.12.12, cray-libsci unloaded, OCCA_CXX/OCCA_CXXFLAGS); ethier copied from $NEKRS_HOME/examples/ethier; OMP_NUM_THREADS=1 mpiexec -n 2 --ppn 2 /eagle/DLIO/trinity/software/crux/nekrs/23.0-cpe2603/bin/nekrs --setup ethier.par --cimode 3"
+  },
+  {
+   "app": "Nek5000",
+   "key": "nek5000",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: X 6.759103e-05, Y 7.842019e-05, P 6.930129e-05",
+   "cmd": "copy smoke/eddy_uv (nek5000, eddy_uv.rea, eddy_uv.map), write SESSION.NAME, mpiexec -n 4 --ppn 4 ./nek5000"
+  },
+  {
+   "app": "NAMD",
+   "key": "namd",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: VDW -1348.2932 vs -1348.2930629 kcal/mol (relative 1.0e-7); switched VDW relative error 1.3e-7; NVE drift 2.4e-4 kcal/mol and stdev 3.7e-4 kcal/mol against mean KE 167.1 kcal/mol; initial T 102.6 K; NVE wallclock 0.43 s",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich; source <install_path>/namd-env.sh; write an 864-atom LJ argon box (eps 0.238 kcal/mol, rmin/2 1.911 A, 34.8 A cube); OMP_NUM_THREADS=1 mpiexec -n 4 --ppn 4 $NAMD_BIN ar_e0.namd (run 0, 12 A cutoff, switching off); then ar_nve.namd (1000 x 2 fs NVE, switchdist 10, cutoff 12, 100 K start)"
+  },
+  {
+   "app": "LAMMPS",
+   "key": "lammps",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: step-250 TotEng -2.2812174 (difference 0 at print precision); Temp, E_pair and Press also identical to the shipped log at steps 0, 50, 100, 150, 200, 250",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich; OMP_NUM_THREADS=2 mpiexec -n 2 lmp -pk kokkos -k on t 2 -sf kk -in in.melt -log log.lammps (in.melt copied from the build's src/lammps/examples/melt)"
+  },
+  {
+   "app": "HPL",
+   "key": "hpl",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: residual 0.00277914, 121.65 Gflops, 0.35 s",
+   "cmd": "xhpl with HPL.dat N=4000, NB=128, P x Q = 2 x 2 on 4 ranks (mpiexec -n 4 --ppn 4, OMP_NUM_THREADS=1)"
+  },
+  {
+   "app": "HACC (HACCabana)",
+   "key": "hacc",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: 262144 particles, substeps 0-4 done, kick time 4.8509, exit 0",
+   "cmd": "module purge; module load PrgEnv-gnu cray-mpich; OMP_NUM_THREADS=2 mpiexec -n 1 driver_short-range -s -t 0 -c 064.indat.params (the recipe's smoke params, NG/NP 64)"
+  },
+  {
+   "app": "GROMACS",
+   "key": "gromacs",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: 501 steps, -42.21 kJ/mol per molecule, 295.0 K, drift 0.00161",
+   "cmd": "gmx_mpi genconf -nbox 2 2 2 on share/gromacs/top/spc216.gro (1728 SPC waters, OPLS-AA),\ngrompp, then mdrun -ntomp 2 on 4 ranks (mpiexec -n 4 --ppn 4 --depth 2 --cpu-bind depth):\nPME, rcoulomb = rvdw = 1.0 nm, DispCorr EnerPres, 500 x 2 fs, v-rescale 300 K.\n"
+  },
+  {
+   "app": "CP2K",
+   "key": "cp2k",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: H2O -17.220891242897387 Ha (difference 0), SCF converged in 17 steps; regtests correct 16 / 16, 0 failed, 0 wrong, Status OK, 3 min",
+   "cmd": "unset LD_LIBRARY_PATH PYTHONPATH PYTHONHOME; source <install_path>/cp2k-env.sh; OMP_NUM_THREADS=1 $CP2K_MPIEXEC -launcher fork -n 2 $CP2K_BIN -i h2o.inp -o h2o.out; then python3 $CP2K_REGTEST_TREE/tests/do_regtest.py --mpiranks 2 --ompthreads 1 --mpiexec '$CP2K_MPIEXEC -launcher fork' --restrictdir QS/regtest-{sto,fftw,elpa,wfn-restart,gpw-2-1} --skip_unittests <bindir> psmp"
+  },
+  {
+   "app": "block2",
+   "key": "block2",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: block2 0.5.3, RHF -2.098545936998, FCI -2.166387448635, DMRG -2.166387448604 Ha, delta 3.09e-11",
+   "cmd": "PySCF venv python, OMP_NUM_THREADS=4: H4 chain (H-H 1 Angstrom, STO-3G) RHF (conv_tol 1e-12) -> PySCF FCI; block2 DMRGDriver(SU2, n_threads=4) get_qc_mpo -> random MPS (bond dimension 100) -> 10 sweeps (noise 1e-6 for 4 sweeps, then 0)"
+  },
+  {
+   "app": "BerkeleyGW",
+   "key": "berkeleygw",
+   "system": "crux",
+   "state": "pass",
+   "date": "2026-12-06",
+   "result": "PASS: max eigenvalue error 2.4e-15 (real and cplx); max epsilon-head error 2.6e-12 (real), 2.7e-12 (cplx)",
+   "cmd": "Compute-node run of the installed testsuite case $PREFIX/testsuite/Si-EPM, for each\nflavor: epm2bgw.x WFN.in and WFNq.in (serial; real_or_complex 2 for cplx), then\nepsilon.{real,cplx}.x with \"nv_block 3\" on 4 ranks (mpiexec -n 4 --ppn 4,\nOMP_NUM_THREADS=1).\n"
+  },
+  {
+   "app": "PyTorch (XPU)",
+   "key": "pytorch",
+   "system": "polaris",
+   "state": "pass",
+   "date": "2026-12-05",
+   "result": "PASS: Python 3.13.15, PyTorch 2.14.0 (torch CUDA 13.0), cuDNN 9.26.0; all four A100 ranks passed NCCL all-reduce (sum=6), CUDA GEMM, and cuDNN convolution. Polaris job 7953655 exited 0; fresh outputs/functional_smoke.json from run 20261205-185443.",
+   "cmd": "torchrun --standalone --nproc_per_node=4 script/pytorch_smoke.py (conda/2026-10-01)"
+  },
   {
    "app": "Quantum ESPRESSO",
    "key": "qe",
@@ -2421,15 +2762,6 @@
    "cmd": "PySCF RHF (bfd-vtz/bfd ECP) -> h5+XMLs -> qmcpack VMC(20)+DMC(100 blk), 4x A100"
   },
   {
-   "app": "PyTorch (XPU)",
-   "key": "pytorch",
-   "system": "polaris",
-   "state": "pass",
-   "date": "2026-07-09",
-   "result": "torch 2.8.0; world_size=4; loss 2.31 -> 0.31 over 60 steps (campaign C19)",
-   "cmd": "torchrun --standalone --nproc_per_node=4 train.py (DDP, NCCL, 4x A100)"
-  },
-  {
    "app": "PySCF",
    "key": "pyscf",
    "system": "polaris",
@@ -2437,15 +2769,6 @@
    "date": "2026-07-09",
    "result": "E(RHF)=-76.0268, E(MP2)=-76.2308 (Ecorr -0.204), E(B3LYP)=-76.4204 Ha (coverage campaign)",
    "cmd": "H2O cc-pVDZ: RHF + MP2 + B3LYP (pyscf_dft.py), venv python + cudatoolkit-standalone"
-  },
-  {
-   "app": "OpenMM",
-   "key": "openmm",
-   "system": "polaris",
-   "state": "pass",
-   "date": "2026-07-09",
-   "result": "1335 atoms, minimized + 20k steps completed (coverage campaign). OpenCL path also validated 2026-05-11 (30.7 ns/day).",
-   "cmd": "TIP3P water box (Modeller.addSolvent), NVT 20k steps, CPU platform (simulation.py)"
   },
   {
    "app": "OpenMC",

@@ -3,17 +3,17 @@ description: "Explore Trinity software-card entries, system coverage, and hetero
 ---
 # Supported software
 
-*Auto-generated from Trinity's software cards on 2026-12-04T05:41:32Z. Maintainers refresh
+*Auto-generated from Trinity's software cards on 2026-12-08T06:27:26Z. Maintainers refresh
 this page from an authorized Trinity implementation checkout; it cannot be regenerated
 from the public Hub repository alone.*
 
 Trinity maintains build and run knowledge ("software cards") for HPC
-applications across DOE systems. This dashboard shows **63 applications** with
-**266 application/system entries** across **10 systems**, plus **71 recorded
-smoke checks** (71 passing). These checks are heterogeneous: some test imports,
+applications across DOE systems. This dashboard shows **64 applications** with
+**270 application/system entries** across **10 systems**, plus **94 recorded
+smoke checks** (94 passing). These checks are heterogeneous: some test imports,
 interpreter availability, or versions, while others run small scientific problems
 and assess application-specific outputs. A pass establishes only that its recorded
-check passed; the 71/71 snapshot is not a blanket physical-validation claim.
+check passed; the 94/94 snapshot is not a blanket physical-validation claim.
 
 <div class="sw-legend">
   <span class="sw-chip sw-pass">smoke passed</span>
@@ -64,10 +64,10 @@ for the user-facing system inventory and its access qualifications.
 | **Sirius** | ALCF | ALCF staging cluster | 18 |
 | **Sophia** | ALCF | 24-node DGX A100 GPU cluster at Argonne National Laboratory | 11 |
 | **Sunspot** | ALCF | 128-node Intel Data Center GPU Max Series testbed for Aurora at Argonne National Labora… | 19 |
-| **Tara** | ALCF | ALCF Tara North — GH200 (Grace-Hopper) inference cluster; cabinet-isolated, max 112-nod… | 28 |
-| **Perlmutter** | NERSC | GPU/CPU hybrid supercomputer at NERSC (NVIDIA A100 GPUs + AMD Milan CPUs) | 40 |
-| **Frontier** | OLCF | 9408-node AMD MI250X exascale GPU system at Oak Ridge National Laboratory | 31 |
-| **Odo** | OLCF | 30-node AMD MI250X training system at Oak Ridge National Laboratory (Frontier architect… | 13 |
+| **Tara** | ALCF | ALCF Tara North — GH200 (Grace-Hopper) inference cluster; cabinet-isolated, max 112-nod… | 29 |
+| **Perlmutter** | NERSC | GPU/CPU hybrid supercomputer at NERSC (NVIDIA A100 GPUs + AMD Milan CPUs) | 41 |
+| **Frontier** | OLCF | 9408-node AMD MI250X exascale GPU system at Oak Ridge National Laboratory | 32 |
+| **Odo** | OLCF | 30-node AMD MI250X training system at Oak Ridge National Laboratory (Frontier architect… | 14 |
 
 <style>
 .sw-legend { margin: 0.5rem 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
