@@ -1,0 +1,30 @@
+schema: trinity.hub.skill/v1
+id: health-vietnam
+name: Health Vietnam
+owner: Health Vietnam
+maintainers:
+  - github: pluginmd
+    contact: https://github.com/healthvietnam/healthvietnam.com
+description: >-
+  Multilingual public-health reference skills (5 CC-BY-4.0 SKILL.md modules covering medical
+  Q&A research, lab interpretation, nutrition planning, maternal/family wellness, and SEA
+  navigation), plus a zero-auth read-only Streamable HTTP MCP server and 16 WHO Asia-Pacific
+  clinical/nutrition calculators. Educational reference only; not medical advice or diagnosis.
+trigger: >-
+  WHO Asia-Pacific clinical or nutrition calculations, bilingual Vietnamese-English health reference
+  questions, or Southeast Asian healthcare directory queries, e.g. "calculate WHO Asia-Pacific BMI",
+  "look up HbA1c methodology", or "search Vietnamese health topics".
+domains:
+  - healthcare
+  - clinical-reference
+  - nutrition
+  - public-health
+inputs: Free-text health or methodology topic query, calculator metric key and non-identifiable numeric parameters, or language code (vi, en, zh, th, id, lo, km, my).
+outputs: Structured reference summaries, WHO Asia-Pacific calculation outputs with methodology citations, and source links.
+requirements: None for local SKILL.md reading; outbound HTTPS access to https://healthvietnam.com/mcp for live read-only MCP calls (no API key or credentials).
+source:
+  repo: https://github.com/healthvietnam/healthvietnam.com
+  path: skills
+  license: CC-BY-4.0
+status: active
+added: "2026-12"
