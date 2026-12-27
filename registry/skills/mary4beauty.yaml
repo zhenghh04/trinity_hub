@@ -1,0 +1,23 @@
+schema: trinity.hub.skill/v1
+id: mary4beauty
+name: Mary4Beauty
+owner: Mary4Beauty
+maintainers:
+  - github: pnetcloud
+    contact: https://github.com/Mary4Beauty/mary4beauty-skills/issues
+description: >-
+  Help customers find current treatments, prices, first-visit information,
+  directions and booking links on the Mary4Beauty studio website.
+trigger: >-
+  Ask about Mary4Beauty in Fellbach, its first-visit treatment, prices,
+  directions or the official booking page.
+domains: [customer-support, public-information, web-lookup]
+inputs: A question about the studio or its public services, optionally with a preferred language.
+outputs: A sourced reply with current information and any relevant official booking or directions link.
+requirements: A web-capable coding assistant. The upstream skill requires no API key.
+source:
+  repo: https://github.com/Mary4Beauty/mary4beauty-skills
+  path: skills/mary4beauty
+  license: MIT
+status: active
+added: "2026-12"
